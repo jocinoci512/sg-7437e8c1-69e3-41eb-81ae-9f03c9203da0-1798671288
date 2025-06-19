@@ -1,4 +1,3 @@
-
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,26 +9,27 @@ import Footer from "@/components/layout/Footer";
 import { Users, Briefcase, Award, Building } from "lucide-react";
 
 export default function AboutPage() {
-  const teamMembers = [
-    {
-      name: "Dr. Alice Crypto",
-      role: "Chief Executive Officer",
-      bio: "Visionary leader with 15+ years in cybersecurity and blockchain technology.",
-      imageUrl: "/placeholder-person.jpg" // Replace with actual image path
-    },
-    {
-      name: "Bob Chain",
-      role: "Head of Forensics",
-      bio: "Expert in digital forensics and cryptocurrency tracing, solving complex cybercrime cases.",
-      imageUrl: "/placeholder-person.jpg" // Replace with actual image path
-    },
-    {
-      name: "Carol Secure",
-      role: "Chief Technology Officer",
-      bio: "Innovator in AML/CFT solutions and architect of CipherTrace's core platforms.",
-      imageUrl: "/placeholder-person.jpg" // Replace with actual image path
-    }
-  ];
+  // Removed unused teamMembers variable
+  // const teamMembers = [
+  //   {
+  //     name: "Dr. Alice Crypto",
+  //     role: "Chief Executive Officer",
+  //     bio: "Visionary leader with 15+ years in cybersecurity and blockchain technology.",
+  //     imageUrl: "/placeholder-person.jpg" // Replace with actual image path
+  //   },
+  //   {
+  //     name: "Bob Chain",
+  //     role: "Head of Forensics",
+  //     bio: "Expert in digital forensics and cryptocurrency tracing, solving complex cybercrime cases.",
+  //     imageUrl: "/placeholder-person.jpg" // Replace with actual image path
+  //   },
+  //   {
+  //     name: "Carol Secure",
+  //     role: "Chief Technology Officer",
+  //     bio: "Innovator in AML/CFT solutions and architect of CipherTrace's core platforms.",
+  //     imageUrl: "/placeholder-person.jpg" // Replace with actual image path
+  //   }
+  // ];
 
   return (
     <>
