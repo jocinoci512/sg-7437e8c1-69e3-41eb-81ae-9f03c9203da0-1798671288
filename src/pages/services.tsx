@@ -1,4 +1,3 @@
-
 import Head from "next/head";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -7,7 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { ShieldCheck, SearchCode, AlertTriangle, Users, Eye, Zap, Briefcase, CheckSquare, Network } from "lucide-react";
+import { ShieldCheck, SearchCode, AlertTriangle, Eye, Zap, Briefcase, CheckSquare, Network } from "lucide-react";
 
 export default function ServicesPage() {
   const services = [
@@ -149,7 +148,7 @@ export default function ServicesPage() {
                 <p className="text-lg text-slate-600 max-w-xl mx-auto mb-8">
                   Our experts are here to help you find the right solutions for your specific needs.
                 </p>
-                <Button size="xl" asChild className="bg-blue-600 hover:bg-blue-700 text-white">
+                <Button size="lg" asChild className="bg-blue-600 hover:bg-blue-700 text-white">
                   <Link href="/contact?subject=SolutionsInquiry">Contact Us for Solutions</Link>
                 </Button>
               </div>
