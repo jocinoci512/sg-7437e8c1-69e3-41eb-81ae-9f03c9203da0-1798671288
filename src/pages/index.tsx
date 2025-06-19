@@ -1,8 +1,4 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Shield, Search, AlertTriangle, Users, TrendingUp, CheckCircle } from "lucide-react";
-import Head from "next/head"; // Added missing Head import
+import Head from "next/head";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/home/HeroSection";
@@ -10,6 +6,8 @@ import TrustSignals from "@/components/home/TrustSignals";
 import ServicesOverview from "@/components/home/ServicesOverview";
 import HowWeHelp from "@/components/home/HowWeHelp";
 import BlogPreview from "@/components/home/BlogPreview";
+import TestimonialsSection from "@/components/home/TestimonialsSection";
+import SuccessStories from "@/components/home/SuccessStories";
 
 export default function HomePage() {
   return (
@@ -32,6 +30,8 @@ export default function HomePage() {
         <main>
           <HeroSection />
           <TrustSignals />
+          <TestimonialsSection />
+          <SuccessStories />
           <ServicesOverview />
           <HowWeHelp />
           <BlogPreview />
