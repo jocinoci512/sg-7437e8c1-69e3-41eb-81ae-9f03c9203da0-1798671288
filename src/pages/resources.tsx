@@ -1,4 +1,3 @@
-
 import Head from "next/head";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -7,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { Rss, Download, Mail, BookOpen, FileText, Search } from "lucide-react";
+import { Rss, Download, Mail, BookOpen, FileText } from "lucide-react";
 
 // Placeholder data for blog posts and guides
 const blogPosts = [
