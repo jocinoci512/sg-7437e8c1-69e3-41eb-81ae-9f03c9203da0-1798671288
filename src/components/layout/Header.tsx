@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -12,7 +11,7 @@ export default function Header() {
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about" },
     { name: "Services", href: "/services" },
-    { name: "How We Help", href: "/help-individuals" },
+    { name: "How We Help", href: "/how-we-help-individuals" },
     { name: "Resources", href: "/resources" },
     { name: "Contact", href: "/contact" }
   ];
