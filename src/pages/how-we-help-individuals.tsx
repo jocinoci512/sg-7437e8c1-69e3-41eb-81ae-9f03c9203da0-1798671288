@@ -1,8 +1,7 @@
-
 import Head from "next/head";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -19,10 +18,7 @@ import {
   AlertTriangle,
   CheckCircle,
   TrendingUp,
-  Users,
-  Globe,
   FileText,
-  ExternalLink,
   Phone,
   Mail
 } from "lucide-react";
