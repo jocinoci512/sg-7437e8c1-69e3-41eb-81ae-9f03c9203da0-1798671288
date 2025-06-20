@@ -34,12 +34,14 @@ export default function AboutPage() {
   return (
     <>
       <Head>
-        <title>About CipherTrace | Our Mission & History in Blockchain Security</title>
-        <meta name="description" content="Learn about CipherTrace's mission to protect the blockchain economy, our history including the Mastercard acquisition, and our commitment to combating illicit finance while preserving privacy." />
-        <meta name="keywords" content="CipherTrace mission, Mastercard acquisition, blockchain security history, crypto compliance team" />
-        <meta property="og:title" content="About CipherTrace | Our Mission & History" />
+        <title>About CipherTracers | Our Mission & History in Blockchain Security</title>
+        <meta name="description" content="Learn about CipherTracers' mission to protect the blockchain economy, our history including the Mastercard acquisition, and our commitment to combating illicit finance while preserving privacy." />
+        <meta name="keywords" content="CipherTracers mission, Mastercard acquisition, blockchain security history, crypto compliance team" />
+        <meta property="og:title" content="About CipherTracers | Our Mission & History" />
         <meta property="og:description" content="Protecting the blockchain economy by combating illicit finance while preserving privacy." />
-        <link rel="canonical" href="https://ciphertrace.com/about" />
+        <meta property="og:url" content="https://ciphertracers.com/about" />
+        <meta property="og:site_name" content="CipherTracers" />
+        <link rel="canonical" href="https://ciphertracers.com/about" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
@@ -54,7 +56,7 @@ export default function AboutPage() {
                 Pioneering Trust in the Digital Asset Ecosystem
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                CipherTrace, a Mastercard company, is dedicated to making the crypto economy safer and more secure for everyone.
+                CipherTracers, a Mastercard company, is dedicated to making the crypto economy safer and more secure for everyone.
               </p>
             </div>
           </section>

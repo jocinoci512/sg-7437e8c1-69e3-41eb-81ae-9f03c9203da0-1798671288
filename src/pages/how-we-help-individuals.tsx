@@ -180,12 +180,14 @@ export default function HowWeHelpIndividualsPage() {
   return (
     <>
       <Head>
-        <title>CipherTrace Fund Recovery | Crypto Scam Recovery & Asset Tracing</title>
-        <meta name="description" content="CipherTrace helps individuals recover funds from crypto scams, romance scams, investment fraud, and more. Expert blockchain forensics and asset recovery services." />
-        <meta name="keywords" content="crypto scam recovery, fund recovery, blockchain forensics, romance scam help, investment fraud recovery, CipherTrace recovery services" />
-        <meta property="og:title" content="CipherTrace | Professional Fund Recovery Services" />
+        <title>CipherTracers Fund Recovery | Crypto Scam Recovery & Asset Tracing</title>
+        <meta name="description" content="CipherTracers helps individuals recover funds from crypto scams, romance scams, investment fraud, and more. Expert blockchain forensics and asset recovery services." />
+        <meta name="keywords" content="crypto scam recovery, fund recovery, blockchain forensics, romance scam help, investment fraud recovery, CipherTracers recovery services" />
+        <meta property="og:title" content="CipherTracers | Professional Fund Recovery Services" />
         <meta property="og:description" content="Recover your stolen cryptocurrency and assets with our expert blockchain forensics and investigation services." />
-        <link rel="canonical" href="https://ciphertrace.com/how-we-help-individuals" />
+        <meta property="og:url" content="https://ciphertracers.com/how-we-help-individuals" />
+        <meta property="og:site_name" content="CipherTracers" />
+        <link rel="canonical" href="https://ciphertracers.com/how-we-help-individuals" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
@@ -381,8 +383,8 @@ export default function HowWeHelpIndividualsPage() {
                     <h3 className="text-lg font-bold text-slate-900 mb-2">Priority Email</h3>
                     <p className="text-slate-600 mb-4">Fast-track your case with our priority email</p>
                     <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50 w-full" asChild>
-                      <Link href="mailto:emergency@ciphertrace.com">
-                        emergency@ciphertrace.com
+                      <Link href="mailto:emergency@ciphertracers.com">
+                        emergency@ciphertracers.com
                       </Link>
                     </Button>
                   </CardContent>

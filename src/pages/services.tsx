@@ -70,12 +70,14 @@ export default function ServicesPage() {
   return (
     <>
       <Head>
-        <title>CipherTrace Services | AML, Forensics, Threat Intelligence</title>
-        <meta name="description" content="Explore CipherTrace's comprehensive suite of services: Cryptocurrency AML Compliance (Sentry, Traveler), Blockchain Forensics (Inspector), Threat Intelligence (Armada), De-Anonymization, and Ransomware Detection." />
-        <meta name="keywords" content="CipherTrace services, AML Sentry, Traveler FATF, Blockchain Inspector, Armada threat intelligence, crypto de-anonymization, ransomware detection" />
-        <meta property="og:title" content="CipherTrace Services | Advanced Blockchain Security Solutions" />
+        <title>CipherTracers Services | AML, Forensics, Threat Intelligence</title>
+        <meta name="description" content="Explore CipherTracers' comprehensive suite of services: Cryptocurrency AML Compliance (Sentry, Traveler), Blockchain Forensics (Inspector), Threat Intelligence (Armada), De-Anonymization, and Ransomware Detection." />
+        <meta name="keywords" content="CipherTracers services, AML Sentry, Traveler FATF, Blockchain Inspector, Armada threat intelligence, crypto de-anonymization, ransomware detection" />
+        <meta property="og:title" content="CipherTracers Services | Advanced Blockchain Security Solutions" />
         <meta property="og:description" content="Empowering businesses and individuals with cutting-edge tools for crypto AML, forensics, and threat intelligence." />
-        <link rel="canonical" href="https://ciphertrace.com/services" />
+        <meta property="og:url" content="https://ciphertracers.com/services" />
+        <meta property="og:site_name" content="CipherTracers" />
+        <link rel="canonical" href="https://ciphertracers.com/services" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
@@ -90,7 +92,7 @@ export default function ServicesPage() {
                 Securing the Crypto Economy, Together
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                CipherTrace provides a comprehensive suite of industry-leading solutions to protect your digital assets and ensure compliance.
+                CipherTracers provides a comprehensive suite of industry-leading solutions to protect your digital assets and ensure compliance.
               </p>
             </div>
           </section>
