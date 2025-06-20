@@ -1,4 +1,3 @@
-
 import Head from "next/head";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -15,12 +14,14 @@ export default function ContactPage() {
   return (
     <>
       <Head>
-        <title>Contact CipherTrace | Get in Touch for Crypto Security Solutions</title>
-        <meta name="description" content="Contact CipherTrace for inquiries about our blockchain analytics, AML compliance, and crypto security services. Report scams and connect with our team." />
-        <meta name="keywords" content="contact CipherTrace, crypto security support, blockchain analytics inquiry, report crypto scam, CipherTrace email" />
-        <meta property="og:title" content="Contact CipherTrace | Secure Your Crypto Future" />
+        <title>Contact CipherTracers | Get in Touch for Crypto Security Solutions</title>
+        <meta name="description" content="Contact CipherTracers for inquiries about our blockchain analytics, AML compliance, and crypto security services. Report scams and connect with our team." />
+        <meta name="keywords" content="contact CipherTracers, crypto security support, blockchain analytics inquiry, report crypto scam, CipherTracers email" />
+        <meta property="og:title" content="Contact CipherTracers | Secure Your Crypto Future" />
         <meta property="og:description" content="Reach out to our team for expert solutions in cryptocurrency intelligence and security." />
-        <link rel="canonical" href="https://ciphertrace.com/contact" />
+        <meta property="og:url" content="https://ciphertracers.com/contact" />
+        <meta property="og:site_name" content="CipherTracers" />
+        <link rel="canonical" href="https://ciphertracers.com/contact" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
@@ -91,8 +92,8 @@ export default function ContactPage() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-slate-700">For general inquiries, support, or partnership opportunities:</p>
-                      <a href="mailto:contact@ciphertrace.com" className="text-blue-600 hover:text-blue-700 font-medium text-lg break-all">
-                        contact@ciphertrace.com
+                      <a href="mailto:contact@ciphertracers.com" className="text-blue-600 hover:text-blue-700 font-medium text-lg break-all">
+                        contact@ciphertracers.com
                       </a>
                     </CardContent>
                   </Card>
@@ -107,8 +108,8 @@ export default function ContactPage() {
                     <CardContent>
                       <p className="text-slate-700 mb-2">Follow us for the latest updates and insights:</p>
                       <Button variant="outline" asChild>
-                        <Link href="https://twitter.com/CipherTrace" target="_blank" rel="noopener noreferrer">
-                          @CipherTrace on Twitter <ExternalLink className="ml-2 h-4 w-4" />
+                        <Link href="https://twitter.com/CipherTracers" target="_blank" rel="noopener noreferrer">
+                          @CipherTracers on Twitter <ExternalLink className="ml-2 h-4 w-4" />
                         </Link>
                       </Button>
                     </CardContent>
@@ -138,7 +139,7 @@ export default function ContactPage() {
                         </Button>
                       </div>
                        <p className="text-xs text-slate-500 mt-3">
-                        Note: CipherTrace provides intelligence tools but does not directly handle individual scam recovery cases. Reporting to authorities is a crucial first step.
+                        Note: CipherTracers provides intelligence tools but does not directly handle individual scam recovery cases. Reporting to authorities is a crucial first step.
                       </p>
                     </CardContent>
                   </Card>
