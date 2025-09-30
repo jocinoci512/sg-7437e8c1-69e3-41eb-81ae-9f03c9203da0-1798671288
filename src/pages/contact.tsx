@@ -33,7 +33,7 @@ export default function ContactPage() {
       window.localStorage.setItem("site_messages", JSON.stringify(list));
       setSubmitting(false);
       alert("Thanks! Your message has been submitted.");
-      e.currentTarget.reset();
+      (e.currentTarget as HTMLFormElement).reset();
     } catch {
       setSubmitting(false);
       alert("Could not save your message locally. Please try again.");
@@ -89,21 +89,21 @@ export default function ContactPage() {
                     <form onSubmit={handleSubmit} aria-label="Contact form" className="space-y-6">
                       <div>
                         <Label htmlFor="name">Full Name</Label>
-                        <Input id="name" type="text" placeholder="John Doe" className="mt-1" />
+                        <Input id="name" name="name" type="text" placeholder="John Doe" className="mt-1" required />
                       </div>
                       <div>
                         <Label htmlFor="email">Email Address</Label>
-                        <Input id="email" type="email" placeholder="john.doe@example.com" className="mt-1" />
+                        <Input id="email" name="email" type="email" placeholder="john.doe@example.com" className="mt-1" required />
                       </div>
                       <div>
                         <Label htmlFor="subject">Subject</Label>
-                        <Input id="subject" type="text" placeholder="Inquiry about AML solutions" className="mt-1" />
+                        <Input id="subject" name="subject" type="text" placeholder="Inquiry about AML solutions" className="mt-1" required />
                       </div>
                       <div>
                         <Label htmlFor="message">Message</Label>
-                        <Textarea id="message" placeholder="Your message..." rows={5} className="mt-1" />
+                        <Textarea id="message" name="message" placeholder="Your message..." rows={5} className="mt-1" required />
                       </div>
-                      <Button type="submit" size="lg" className="w-full bg-blue-600 hover:bg-blue-700">
+                      <Button type="submit" size="lg" className="w-full bg-blue-600 hover:bg-blue-700" disabled={submitting}>
                         Submit Inquiry <Send className="ml-2 h-4 w-4" />
                       </Button>
                     </form>

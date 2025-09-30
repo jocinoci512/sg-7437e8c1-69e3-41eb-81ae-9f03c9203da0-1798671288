@@ -10,7 +10,7 @@ interface MessageItem {
   subject?: string;
   message: string;
   createdAt: string;
-  source?: "contact" | "chat" | "other";
+  source?: "contact" | "report-scam" | "chat" | "other";
 }
 
 export function MessagesSection() {

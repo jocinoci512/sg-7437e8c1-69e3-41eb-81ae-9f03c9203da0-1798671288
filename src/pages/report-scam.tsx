@@ -7,8 +7,38 @@
     import { Badge } from "@/components/ui/badge";
     import { Button } from "@/components/ui/button";
     import { AlertTriangle, FileText, Shield, Phone, Mail } from "lucide-react";
+    import { useState } from "react";
 
     export default function ReportScamPage() {
+      const [submitting, setSubmitting] = useState(false);
+
+      const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        const payload = {
+          id: crypto.randomUUID(),
+          name: String(formData.get("name") || ""),
+          email: String(formData.get("email") || ""),
+          phone: String(formData.get("phone") || ""),
+          subject: "Scam Report",
+          message: String(formData.get("details") || ""),
+          createdAt: new Date().toISOString(),
+          source: "report-scam" as const
+        };
+        try {
+          const raw = window.localStorage.getItem("site_messages");
+          const list = raw ? JSON.parse(raw) : [];
+          list.push(payload);
+          window.localStorage.setItem("site_messages", JSON.stringify(list));
+          setSubmitting(false);
+          alert("Your scam report has been submitted. We will contact you shortly.");
+          (e.currentTarget as HTMLFormElement).reset();
+        } catch {
+          setSubmitting(false);
+          alert("Could not save your report locally. Please try again.");
+        }
+      };
+
       return (
         <>
           <Head>
@@ -82,6 +112,49 @@
                         <Button asChild variant="outline" className="w-full">
                           <Link href="mailto:emergency@ciphertracers.com">emergency@ciphertracers.com</Link>
                         </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Report Form */}
+                  <div className="mt-12">
+                    <div className="text-center mb-6">
+                      <Badge variant="secondary" className="mb-2 bg-blue-100 text-blue-700">Secure Report Form</Badge>
+                      <h2 className="text-2xl md:text-3xl font-bold text-slate-900">Submit Your Scam Details</h2>
+                      <p className="text-slate-600">Provide as much detail as possible. This will help our team begin tracing immediately.</p>
+                    </div>
+                    <Card>
+                      <CardContent className="p-6">
+                        <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-6" aria-label="Scam report form">
+                          <div className="space-y-4">
+                            <div>
+                              <label htmlFor="name" className="block text-sm font-medium text-slate-700">Full Name</label>
+                              <input id="name" name="name" type="text" className="mt-1 w-full border rounded-md px-3 py-2" placeholder="Jane Doe" required />
+                            </div>
+                            <div>
+                              <label htmlFor="email" className="block text-sm font-medium text-slate-700">Email</label>
+                              <input id="email" name="email" type="email" className="mt-1 w-full border rounded-md px-3 py-2" placeholder="jane@example.com" required />
+                            </div>
+                            <div>
+                              <label htmlFor="phone" className="block text-sm font-medium text-slate-700">Phone (optional)</label>
+                              <input id="phone" name="phone" type="tel" className="mt-1 w-full border rounded-md px-3 py-2" placeholder="+1 555 123 4567" />
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div>
+                              <label htmlFor="details" className="block text-sm font-medium text-slate-700">Details</label>
+                              <textarea id="details" name="details" rows={8} className="mt-1 w-full border rounded-md px-3 py-2" placeholder="Describe what happened. Include transaction IDs, exchange names, amounts, dates, usernames, website URLs, etc." required />
+                            </div>
+                            <div className="flex gap-3">
+                              <Button type="submit" className="bg-blue-600 hover:bg-blue-700" disabled={submitting}>
+                                {submitting ? "Submitting..." : "Submit Report"}
+                              </Button>
+                              <Button asChild variant="outline">
+                                <Link href="/how-we-help-individuals">Learn About Recovery</Link>
+                              </Button>
+                            </div>
+                          </div>
+                        </form>
                       </CardContent>
                     </Card>
                   </div>
