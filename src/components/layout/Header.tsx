@@ -1,87 +1,20 @@
-import { useState } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Shield } from "lucide-react";
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const navigation = [
-    { name: "Home", href: "/" },
-    { name: "About Us", href: "/about" },
-    { name: "Services", href: "/services" },
-    { name: "How We Help", href: "/how-we-help-individuals" },
-    { name: "Resources", href: "/resources" },
-    { name: "Contact", href: "/contact" }
-  ];
-
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
-      <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center space-x-2">
-            <Shield className="h-8 w-8 text-blue-600" />
-            <span className="text-xl font-bold text-slate-900">CipherTrace</span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="hidden md:flex items-center space-x-4">
-            <Button variant="outline" asChild>
-              <Link href="/contact">Report a Scam</Link>
-            </Button>
-            <Button asChild>
-              <Link href="/services">Explore Services</Link>
-            </Button>
-          </div>
-
-          {/* Mobile Navigation */}
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Toggle menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <nav className="flex flex-col space-y-4 mt-8">
-                {navigation.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="text-lg font-medium text-slate-600 hover:text-blue-600 transition-colors"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-                <div className="flex flex-col space-y-2 pt-4 border-t">
-                  <Button variant="outline" asChild>
-                    <Link href="/contact" onClick={() => setIsOpen(false)}>
-                      Report a Scam
-                    </Link>
-                  </Button>
-                  <Button asChild>
-                    <Link href="/services" onClick={() => setIsOpen(false)}>
-                      Explore Services
-                    </Link>
-                  </Button>
-                </div>
-              </nav>
-            </SheetContent>
-          </Sheet>
+    <header className="border-b bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+      <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <Link href="/" className="font-bold text-slate-900 text-lg">CipherTrace</Link>
+        <nav className="hidden md:flex items-center gap-6 text-slate-700">
+          <Link href="/about" className="hover:text-slate-900">About</Link>
+          <Link href="/services" className="hover:text-slate-900">Services</Link>
+          <Link href="/how-we-help-individuals" className="hover:text-slate-900">How We Help</Link>
+          <Link href="/resources" className="hover:text-slate-900">Resources</Link>
+          <Link href="/contact" className="hover:text-slate-900">Contact</Link>
+        </nav>
+        <div className="flex items-center gap-3">
+          <Link href="/report-scam" className="px-3 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 text-sm">Report a Scam</Link>
+          <Link href="/services" className="px-3 py-2 rounded-md border border-slate-300 hover:bg-slate-50 text-sm">Explore Services</Link>
         </div>
       </div>
     </header>

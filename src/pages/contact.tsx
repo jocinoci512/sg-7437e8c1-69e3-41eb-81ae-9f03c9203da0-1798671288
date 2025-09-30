@@ -9,8 +9,37 @@ import { Badge } from "@/components/ui/badge";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Mail, MessageSquare, Send, Twitter, ExternalLink, AlertOctagon } from "lucide-react";
+import { useState } from "react";
 
 export default function ContactPage() {
+  const [submitting, setSubmitting] = useState(false);
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      id: crypto.randomUUID(),
+      name: String(formData.get("name") || ""),
+      email: String(formData.get("email") || ""),
+      phone: String(formData.get("phone") || ""),
+      subject: String(formData.get("subject") || "Contact form"),
+      message: String(formData.get("message") || ""),
+      createdAt: new Date().toISOString(),
+      source: "contact" as const
+    };
+    try {
+      const raw = window.localStorage.getItem("site_messages");
+      const list = raw ? JSON.parse(raw) : [];
+      list.push(payload);
+      window.localStorage.setItem("site_messages", JSON.stringify(list));
+      setSubmitting(false);
+      alert("Thanks! Your message has been submitted.");
+      e.currentTarget.reset();
+    } catch {
+      setSubmitting(false);
+      alert("Could not save your message locally. Please try again.");
+    }
+  };
+
   return (
     <>
       <Head>
@@ -57,7 +86,7 @@ export default function ContactPage() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <form className="space-y-6">
+                    <form onSubmit={handleSubmit} aria-label="Contact form" className="space-y-6">
                       <div>
                         <Label htmlFor="name">Full Name</Label>
                         <Input id="name" type="text" placeholder="John Doe" className="mt-1" />

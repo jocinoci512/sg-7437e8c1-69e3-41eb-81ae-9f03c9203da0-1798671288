@@ -7,8 +7,8 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import AdminLayout from "@/components/admin/AdminLayout";
-import MessagesSection from "@/components/admin/MessagesSection";
 import AnalyticsSection from "@/components/admin/AnalyticsSection";
+import { MessagesSection } from "@/components/admin/MessagesSection";
 import { Shield, Mail, BarChart3, Settings } from "lucide-react";
 
 export default function AdminDashboard() {
