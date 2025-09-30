@@ -19,16 +19,16 @@
         s.async = true;
         s.src = `https://cdn.livechatinc.com/tracking.js`;
         s.onload = () => {
-          // @ts-expect-error
+          // @ts-expect-error LC_API is loaded from an external script
           if (window.LC_API) {
-            // @ts-expect-error
+            // @ts-expect-error LC_API is loaded from an external script
             window.LC_API.on_after_load = function() {};
           }
         };
         document.body.appendChild(s);
-        // @ts-expect-error
+        // @ts-expect-error __lc is a global from an external script
         window.__lc = window.__lc || {};
-        // @ts-expect-error
+        // @ts-expect-error __lc is a global from an external script
         window.__lc.license = Number(license);
 
         return () => {
