@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Mail, MessageSquare, Search, Filter, Eye, Archive, Trash2, Reply } from "lucide-react";
@@ -87,7 +86,6 @@ const mockMessages: Message[] = [
 export default function MessagesSection() {
   const [messages, setMessages] = useState<Message[]>(mockMessages);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedMessage, setSelectedMessage] = useState<Message | null>(null);
 
   const filteredMessages = messages.filter(message =>
     message.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -278,7 +276,6 @@ export default function MessagesSection() {
                               variant="ghost" 
                               size="sm"
                               onClick={() => {
-                                setSelectedMessage(message);
                                 if (message.status === "new") {
                                   markAsRead(message.id);
                                 }

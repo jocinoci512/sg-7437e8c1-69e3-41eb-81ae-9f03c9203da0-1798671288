@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { Shield, Twitter, Linkedin, Mail } from "lucide-react";
 
@@ -68,6 +67,15 @@ export default function Footer() {
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link href="/privacy" className="text-sm text-slate-400 hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="text-sm text-slate-400 hover:text-white transition-colors">Terms of Service</Link>
+          </div>
+        </div>
+        <div className="mt-8 pt-8 border-t border-slate-700 text-center text-slate-400">
+          <p>&copy; {new Date().getFullYear()} ciphertracers.com. All rights reserved.</p>
+          <p className="text-sm mt-2">A Mastercard Company.</p>
+          <div className="mt-4">
+            <Link href="/admin" className="text-xs text-slate-500 hover:text-slate-400 transition-colors">
+              Admin Login
+            </Link>
           </div>
         </div>
       </div>
