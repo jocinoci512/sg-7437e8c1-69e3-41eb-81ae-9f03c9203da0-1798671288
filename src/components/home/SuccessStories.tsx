@@ -1,7 +1,6 @@
-
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { TrendingUp, Shield, Users, Globe, CheckCircle, Award, Heart, DollarSign, AlertTriangle, Recovery } from "lucide-react";
+import { TrendingUp, Shield, Users, Globe, CheckCircle, Award, Heart, DollarSign, AlertTriangle, ShieldCheck } from "lucide-react";
 
 const successStories = [
   {
@@ -55,7 +54,7 @@ const successStories = [
     scamType: "Lottery Scam Recovery"
   },
   {
-    icon: Recovery,
+    icon: ShieldCheck,
     title: "Estate Scam Prevention",
     location: "Spain 🇪🇸",
     amount: "€19M",
