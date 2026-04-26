@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { AlertCircle, CheckCircle2, ArrowLeft, ArrowRight, ShieldCheck, FileText, Database, Send, Save } from "lucide-react";
+import { AlertCircle, CheckCircle2, ArrowLeft, ArrowRight, ShieldCheck, FileText, Database, Send, Save, MessageCircle, Copy } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 const FRAUD_TYPES = [
@@ -31,12 +31,24 @@ const CURRENCIES = ["USD", "EUR", "GBP", "AUD", "CAD", "JPY", "CNY", "BTC", "ETH
 
 const STORAGE_KEY = "fraud_report_draft";
 
+// Generate unique reference ID
+const generateReferenceId = (): string => {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  const random = Math.random().toString(36).substring(2, 7).toUpperCase();
+  return `CR-${year}${month}${day}-${random}`;
+};
+
 export default function ReportScamPage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [autoSaved, setAutoSaved] = useState(false);
+  const [referenceId, setReferenceId] = useState("");
+  const [copiedRef, setCopiedRef] = useState(false);
 
   // Form data state
   const [formData, setFormData] = useState({
@@ -155,13 +167,25 @@ export default function ReportScamPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const copyReferenceId = () => {
+    navigator.clipboard.writeText(referenceId);
+    setCopiedRef(true);
+    setTimeout(() => setCopiedRef(false), 2000);
+  };
+
   const handleSubmit = async () => {
     setSubmitting(true);
     setError("");
 
+    // Generate reference ID
+    const newReferenceId = generateReferenceId();
+    setReferenceId(newReferenceId);
+
     try {
       const emailContent = `
 NEW FRAUD CASE REPORT
+
+REFERENCE ID: ${newReferenceId}
 
 === PERSONAL INFORMATION ===
 Full Name: ${formData.fullName}
@@ -187,6 +211,7 @@ ${formData.additionalDetails || "None provided"}
 
 ---
 Submitted: ${new Date().toLocaleString()}
+Reference ID: ${newReferenceId}
       `.trim();
 
       const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
@@ -202,7 +227,7 @@ Submitted: ${new Date().toLocaleString()}
         },
         body: JSON.stringify({
           access_key: web3formsKey,
-          subject: `Fraud Case Report: ${formData.fraudType} - ${formData.amountLost} ${formData.currency}`,
+          subject: `Fraud Case Report [${newReferenceId}]: ${formData.fraudType} - ${formData.amountLost} ${formData.currency}`,
           from_name: formData.fullName,
           email: formData.email,
           message: emailContent,
@@ -213,9 +238,10 @@ Submitted: ${new Date().toLocaleString()}
       const result = await response.json();
 
       if (result.success) {
-        // Save to localStorage as backup
+        // Save to localStorage as backup with reference ID
         const payload = {
           id: crypto.randomUUID(),
+          referenceId: newReferenceId,
           ...formData,
           createdAt: new Date().toISOString(),
           source: "fraud_report"
@@ -244,6 +270,13 @@ Submitted: ${new Date().toLocaleString()}
       console.error("Fraud report error:", err);
     }
   };
+
+  // WhatsApp contact URL
+  const whatsappNumber = "12162183599"; // +1 (216) 218-3599 without special characters
+  const whatsappMessage = referenceId 
+    ? `Hello, I just submitted a fraud case. My reference ID is ${referenceId}.`
+    : "Hello, I need help reporting a crypto fraud case.";
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <>
@@ -296,12 +329,28 @@ Submitted: ${new Date().toLocaleString()}
                     <span>Auto-Saved Progress</span>
                   </div>
                 </div>
+
+                {/* WhatsApp Contact Button */}
+                <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <Button asChild size="lg" className="bg-white text-blue-600 hover:bg-blue-50 min-w-[200px]">
+                    <Link href="#form">Report Fraud Case</Link>
+                  </Button>
+                  <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10 min-w-[200px]">
+                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                      <MessageCircle className="mr-2 h-5 w-5" />
+                      Chat on WhatsApp
+                    </a>
+                  </Button>
+                </div>
+                <p className="text-sm text-blue-200 mt-4">
+                  📱 Prefer instant messaging? Contact us on WhatsApp: +1 (216) 218-3599
+                </p>
               </div>
             </div>
           </section>
 
           {/* Form Section */}
-          <section className="py-16 md:py-20">
+          <section id="form" className="py-16 md:py-20">
             <div className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8">
               {!submitted ? (
                 <Card className="shadow-2xl border-slate-200">
@@ -647,7 +696,7 @@ Submitted: ${new Date().toLocaleString()}
                   </CardContent>
                 </Card>
               ) : (
-                /* Success Message */
+                /* Success Message with Reference ID */
                 <Card className="shadow-2xl border-green-200 bg-gradient-to-br from-green-50 to-white">
                   <CardContent className="p-12 text-center">
                     <div className="flex justify-center mb-6">
@@ -658,9 +707,36 @@ Submitted: ${new Date().toLocaleString()}
                     <h2 className="text-3xl font-bold text-slate-900 mb-4">
                       Report Submitted Successfully!
                     </h2>
+                    
+                    {/* Reference ID Display */}
+                    <div className="bg-blue-50 border-2 border-blue-300 rounded-lg p-6 mb-6 max-w-md mx-auto">
+                      <p className="text-sm font-medium text-slate-600 mb-2">Your Case Reference ID</p>
+                      <div className="flex items-center justify-center gap-3">
+                        <code className="text-2xl font-bold text-blue-600 tracking-wide">
+                          {referenceId}
+                        </code>
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          onClick={copyReferenceId}
+                          className="hover:bg-blue-100"
+                        >
+                          {copiedRef ? (
+                            <CheckCircle2 className="h-5 w-5 text-green-600" />
+                          ) : (
+                            <Copy className="h-5 w-5 text-blue-600" />
+                          )}
+                        </Button>
+                      </div>
+                      <p className="text-xs text-slate-500 mt-2">
+                        {copiedRef ? "Copied to clipboard!" : "Click to copy"}
+                      </p>
+                    </div>
+
                     <p className="text-lg text-slate-600 mb-8 max-w-2xl mx-auto">
-                      Thank you for reporting this fraud case. We have received your submission and our blockchain forensics team will review it within 24-48 hours.
+                      Thank you for reporting this fraud case. Save your reference ID <strong>{referenceId}</strong> to track your case status.
                     </p>
+
                     <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8 max-w-2xl mx-auto">
                       <p className="text-slate-700 mb-2">
                         <strong>What happens next:</strong>
@@ -670,8 +746,26 @@ Submitted: ${new Date().toLocaleString()}
                         <li>✅ Our team will analyze your case and blockchain transactions</li>
                         <li>✅ We will contact you with our findings and recovery options</li>
                         <li>✅ No upfront fees - we only charge if we successfully recover your funds</li>
+                        <li>✅ Use reference ID <strong>{referenceId}</strong> in all communications</li>
                       </ul>
                     </div>
+
+                    {/* WhatsApp Contact Section */}
+                    <div className="bg-green-50 border border-green-200 rounded-lg p-6 mb-8 max-w-2xl mx-auto">
+                      <p className="text-slate-700 font-semibold mb-3">
+                        Need Immediate Assistance?
+                      </p>
+                      <Button asChild size="lg" className="bg-green-600 hover:bg-green-700">
+                        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                          <MessageCircle className="mr-2 h-5 w-5" />
+                          Chat with Us on WhatsApp
+                        </a>
+                      </Button>
+                      <p className="text-sm text-slate-600 mt-3">
+                        Contact us directly at <strong>+1 (216) 218-3599</strong>
+                      </p>
+                    </div>
+
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                       <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">
                         <Link href="/">Return to Home</Link>
