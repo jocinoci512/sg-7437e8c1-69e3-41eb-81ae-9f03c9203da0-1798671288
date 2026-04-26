@@ -10,33 +10,92 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Mail, MessageSquare, Send, Twitter, ExternalLink, AlertOctagon } from "lucide-react";
 import { useState } from "react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 
 export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setSubmitting(true);
+    setError("");
+
     const formData = new FormData(e.currentTarget);
-    const payload = {
-      id: crypto.randomUUID(),
-      name: String(formData.get("name") || ""),
-      email: String(formData.get("email") || ""),
-      phone: String(formData.get("phone") || ""),
-      subject: String(formData.get("subject") || "Contact form"),
-      message: String(formData.get("message") || ""),
-      createdAt: new Date().toISOString(),
-      source: "contact" as const
-    };
+    const name = String(formData.get("name") || "");
+    const email = String(formData.get("email") || "");
+    const subject = String(formData.get("subject") || "");
+    const message = String(formData.get("message") || "");
+
     try {
-      const raw = window.localStorage.getItem("site_messages");
-      const list = raw ? JSON.parse(raw) : [];
-      list.push(payload);
-      window.localStorage.setItem("site_messages", JSON.stringify(list));
+      const emailContent = `
+NEW CONTACT FORM SUBMISSION
+
+Name: ${name}
+Email: ${email}
+Subject: ${subject}
+
+Message:
+${message}
+
+---
+Submitted: ${new Date().toLocaleString()}
+      `.trim();
+
+      const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+
+      if (!web3formsKey) {
+        throw new Error("Email service not configured. Please contact support directly at contact@ciphertracers.com");
+      }
+
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          subject: `Contact Form: ${subject}`,
+          from_name: name,
+          email: email,
+          message: emailContent,
+          to_email: "contact@ciphertracers.com"
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        const payload = {
+          id: crypto.randomUUID(),
+          name,
+          email,
+          subject,
+          message,
+          createdAt: new Date().toISOString(),
+          source: "contact"
+        };
+
+        try {
+          const raw = window.localStorage.getItem("site_messages");
+          const list = raw ? JSON.parse(raw) : [];
+          list.push(payload);
+          window.localStorage.setItem("site_messages", JSON.stringify(list));
+        } catch (storageError) {
+          console.error("LocalStorage save failed:", storageError);
+        }
+
+        setSubmitted(true);
+        setSubmitting(false);
+      } else {
+        throw new Error(result.message || "Failed to send message");
+      }
+    } catch (err) {
       setSubmitting(false);
-      alert("Thanks! Your message has been submitted.");
-      (e.currentTarget as HTMLFormElement).reset();
-    } catch {
-      setSubmitting(false);
-      alert("Could not save your message locally. Please try again.");
+      setError(err instanceof Error ? err.message : "Failed to send message. Please try again or email us directly at contact@ciphertracers.com");
+      console.error("Contact form error:", err);
     }
   };
 
@@ -53,7 +112,7 @@ export default function ContactPage() {
         <link rel="canonical" href="https://ciphertracers.com/contact" />
       </Head>
 
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
         <Header />
 
         <main>
@@ -82,11 +141,25 @@ export default function ContactPage() {
                       Send Us a Message
                     </CardTitle>
                     <CardDescription>
-                      Fill out the form below, and we&apos;ll get back to you as soon as possible.
+                      Fill out the form below, and we will get back to you as soon as possible.
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <form onSubmit={handleSubmit} aria-label="Contact form" className="space-y-6">
+                    {error && (
+                      <Alert variant="destructive" className="mb-4">
+                        <AlertCircle className="h-4 w-4" />
+                        <AlertDescription>{error}</AlertDescription>
+                      </Alert>
+                    )}
+                    {submitted && (
+                      <Alert className="mb-4 border-green-200 bg-green-50">
+                        <CheckCircle2 className="h-4 w-4 text-green-600" />
+                        <AlertDescription className="text-green-800">
+                          Thank you! Your message has been sent successfully. We will respond within 24-48 hours.
+                        </AlertDescription>
+                      </Alert>
+                    )}
+                    <form onSubmit={handleSubmit} className="space-y-6">
                       <div>
                         <Label htmlFor="name">Full Name</Label>
                         <Input id="name" name="name" type="text" placeholder="John Doe" className="mt-1" required />
@@ -97,14 +170,14 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <Label htmlFor="subject">Subject</Label>
-                        <Input id="subject" name="subject" type="text" placeholder="Inquiry about AML solutions" className="mt-1" required />
+                        <Input id="subject" name="subject" type="text" placeholder="Inquiry about services" className="mt-1" required />
                       </div>
                       <div>
                         <Label htmlFor="message">Message</Label>
                         <Textarea id="message" name="message" placeholder="Your message..." rows={5} className="mt-1" required />
                       </div>
                       <Button type="submit" size="lg" className="w-full bg-blue-600 hover:bg-blue-700" disabled={submitting}>
-                        Submit Inquiry <Send className="ml-2 h-4 w-4" />
+                        {submitting ? "Sending..." : "Submit Inquiry"} <Send className="ml-2 h-4 w-4" />
                       </Button>
                     </form>
                   </CardContent>
