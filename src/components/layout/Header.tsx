@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Menu, MessageCircle } from "lucide-react";
 
 export default function Header() {
-  const whatsappUrl = "https://wa.me/12162183599?text=Hello%2C%20I%20need%20help%20with%20a%20crypto%20fraud%20case.";
+  const whatsappUrl = "https://wa.me/19402384915?text=Hello%2C%20I%20need%20help%20with%20a%20crypto%20fraud%20case.";
 
   return (
     <header className="border-b bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 sticky top-0 z-50">

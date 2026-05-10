@@ -272,11 +272,16 @@ Reference ID: ${newReferenceId}
   };
 
   // WhatsApp contact URL
-  const whatsappNumber = "12162183599"; // +1 (216) 218-3599 without special characters
+  const whatsappNumber = "19402384915"; // +1 (940) 238-4915 without special characters
   const whatsappMessage = referenceId 
     ? `Hello, I just submitted a fraud case. My reference ID is ${referenceId}.`
     : "Hello, I need help reporting a crypto fraud case.";
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+  // Contact URLs for different platforms
+  const phoneNumber = "+19402384915";
+  const smsUrl = `sms:${phoneNumber}${referenceId ? `&body=${encodeURIComponent(`My reference ID is ${referenceId}`)}` : ''}`;
+  const telUrl = `tel:${phoneNumber}`;
 
   return (
     <>
@@ -343,7 +348,7 @@ Reference ID: ${newReferenceId}
                   </Button>
                 </div>
                 <p className="text-sm text-blue-200 mt-4">
-                  📱 Prefer instant messaging? Contact us on WhatsApp: +1 (216) 218-3599
+                  📱 Contact us: WhatsApp • iMessage • SMS • Call: <strong className="text-white">+1 (940) 238-4915</strong>
                 </p>
               </div>
             </div>
@@ -755,14 +760,27 @@ Reference ID: ${newReferenceId}
                       <p className="text-slate-700 font-semibold mb-3">
                         Need Immediate Assistance?
                       </p>
-                      <Button asChild size="lg" className="bg-green-600 hover:bg-green-700">
-                        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                          <MessageCircle className="mr-2 h-5 w-5" />
-                          Chat with Us on WhatsApp
-                        </a>
-                      </Button>
-                      <p className="text-sm text-slate-600 mt-3">
-                        Contact us directly at <strong>+1 (216) 218-3599</strong>
+                      <div className="flex flex-col sm:flex-row gap-3 mb-4">
+                        <Button asChild size="lg" className="bg-green-600 hover:bg-green-700 flex-1">
+                          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                            <MessageCircle className="mr-2 h-5 w-5" />
+                            WhatsApp
+                          </a>
+                        </Button>
+                        <Button asChild size="lg" variant="outline" className="border-green-600 text-green-600 hover:bg-green-50 flex-1">
+                          <a href={smsUrl}>
+                            <MessageCircle className="mr-2 h-5 w-5" />
+                            iMessage/SMS
+                          </a>
+                        </Button>
+                        <Button asChild size="lg" variant="outline" className="border-green-600 text-green-600 hover:bg-green-50 flex-1">
+                          <a href={telUrl}>
+                            📞 Call
+                          </a>
+                        </Button>
+                      </div>
+                      <p className="text-sm text-slate-600 text-center">
+                        Contact us directly at <strong>+1 (940) 238-4915</strong>
                       </p>
                     </div>
 
