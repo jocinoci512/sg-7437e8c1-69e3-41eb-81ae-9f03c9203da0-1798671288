@@ -1,4 +1,6 @@
 import { GetServerSideProps } from "next";
+import fs from "fs";
+import path from "path";
 
 const SITE_URL = "https://ciphertracers.com";
 
@@ -28,12 +30,44 @@ ${pages
 </urlset>`;
 };
 
+// Function to get all blog posts from the blog directory
+const getBlogPosts = (): SitemapPage[] => {
+  const blogDirectory = path.join(process.cwd(), "public", "blog");
+  
+  // Check if blog directory exists
+  if (!fs.existsSync(blogDirectory)) {
+    return [];
+  }
+
+  try {
+    const files = fs.readdirSync(blogDirectory);
+    
+    return files
+      .filter((file) => file.endsWith(".html") || file.endsWith(".md"))
+      .map((file) => {
+        const filePath = path.join(blogDirectory, file);
+        const stats = fs.statSync(filePath);
+        const slug = file.replace(/\.(html|md)$/, "");
+
+        return {
+          url: `${SITE_URL}/blog/${slug}`,
+          lastmod: stats.mtime.toISOString(),
+          changefreq: "monthly" as const,
+          priority: 0.7,
+        };
+      });
+  } catch (error) {
+    console.error("Error reading blog directory:", error);
+    return [];
+  }
+};
+
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   // Get current date in ISO format
   const currentDate = new Date().toISOString();
 
-  // Define all pages with their SEO metadata
-  const pages: SitemapPage[] = [
+  // Define static pages with their SEO metadata
+  const staticPages: SitemapPage[] = [
     {
       url: `${SITE_URL}/`,
       lastmod: currentDate,
@@ -90,8 +124,14 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     },
   ];
 
+  // Get dynamic blog posts
+  const blogPosts = getBlogPosts();
+
+  // Combine static pages and blog posts
+  const allPages = [...staticPages, ...blogPosts];
+
   // Generate the XML sitemap
-  const sitemap = generateSiteMap(pages);
+  const sitemap = generateSiteMap(allPages);
 
   // Set response headers
   res.setHeader("Content-Type", "text/xml");
