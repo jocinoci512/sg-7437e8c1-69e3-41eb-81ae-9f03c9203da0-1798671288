@@ -40,14 +40,14 @@ export default function AdminDashboard() {
   const [blogFormData, setBlogFormData] = useState({
     title: "",
     slug: "",
-    excerpt: "",
     content: "",
     featured_image: "",
     category: "",
-    author: "CipherTrace Team",
+    author_name: "CipherTrace Team",
     seo_title: "",
     seo_description: "",
-    status: "draft" as "draft" | "published"
+    seo_keywords: "",
+    status: "draft" as "draft" | "published" | "unpublished"
   });
   const [blogLoading, setBlogLoading] = useState(true);
 
@@ -91,8 +91,8 @@ export default function AdminDashboard() {
   const loadContentSections = async () => {
     setContentLoading(true);
     const result = await cmsContentService.getAllContent();
-    if (result.success && result.data) {
-      setContentSections(result.data);
+    if (result) {
+      setContentSections(result);
     }
     setContentLoading(false);
   };
@@ -100,8 +100,8 @@ export default function AdminDashboard() {
   const loadBlogPosts = async () => {
     setBlogLoading(true);
     const result = await cmsBlogService.getAllBlogPosts();
-    if (result.success && result.data) {
-      setBlogPosts(result.data);
+    if (result) {
+      setBlogPosts(result);
     }
     setBlogLoading(false);
   };
@@ -109,25 +109,25 @@ export default function AdminDashboard() {
   const loadMediaItems = async () => {
     setMediaLoading(true);
     const result = await cmsMediaService.getAllMedia();
-    if (result.success && result.data) {
-      setMediaItems(result.data);
+    if (result) {
+      setMediaItems(result);
     }
     setMediaLoading(false);
   };
 
   const loadSeoPages = async () => {
     setSeoLoading(true);
-    const result = await cmsSeoService.getAllSeoSettings();
-    if (result.success && result.data) {
-      setSeoPages(result.data);
+    const result = await cmsSeoService.getAllSEO();
+    if (result) {
+      setSeoPages(result);
     }
     setSeoLoading(false);
   };
 
   // Content Management Functions
   const handleUpdateContent = async (content: WebsiteContent) => {
-    const result = await cmsContentService.updateContent(content.id, {
-      content_value: content.content_value
+    const result = await cmsContentService.updateContentSection(content.id, {
+      content_text: content.content_text
     });
     
     if (result.success) {
@@ -225,13 +225,13 @@ export default function AdminDashboard() {
     setBlogFormData({
       title: "",
       slug: "",
-      excerpt: "",
       content: "",
       featured_image: "",
       category: "",
-      author: "CipherTrace Team",
+      author_name: "CipherTrace Team",
       seo_title: "",
       seo_description: "",
+      seo_keywords: "",
       status: "draft"
     });
   };
@@ -241,14 +241,14 @@ export default function AdminDashboard() {
     setBlogFormData({
       title: post.title,
       slug: post.slug,
-      excerpt: post.excerpt || "",
       content: post.content,
       featured_image: post.featured_image || "",
       category: post.category || "",
-      author: post.author,
+      author_name: post.author_name || "CipherTrace Team",
       seo_title: post.seo_title || "",
       seo_description: post.seo_description || "",
-      status: post.status
+      seo_keywords: post.seo_keywords || "",
+      status: (post.status as "draft" | "published" | "unpublished") || "draft"
     });
   };
 
@@ -276,10 +276,10 @@ export default function AdminDashboard() {
     setUploadingMedia(false);
   };
 
-  const handleDeleteMedia = async (id: string, filePath: string) => {
+  const handleDeleteMedia = async (id: string) => {
     if (!confirm("Delete this image from media library?")) return;
     
-    const result = await cmsMediaService.deleteMedia(id, filePath);
+    const result = await cmsMediaService.deleteMedia(id);
     
     if (result.success) {
       toast({
@@ -298,11 +298,12 @@ export default function AdminDashboard() {
 
   // SEO Management Functions
   const handleUpdateSeo = async (seo: PageSEO) => {
-    const result = await cmsSeoService.updateSeoSettings(seo.page_slug, {
-      meta_title: seo.meta_title,
-      meta_description: seo.meta_description,
-      meta_keywords: seo.meta_keywords,
-      og_image: seo.og_image
+    const result = await cmsSeoService.upsertPageSEO({
+      page_slug: seo.page_slug,
+      seo_title: seo.seo_title,
+      seo_description: seo.seo_description,
+      seo_keywords: seo.seo_keywords || undefined,
+      og_image: seo.og_image || undefined
     });
     
     if (result.success) {
@@ -438,14 +439,14 @@ export default function AdminDashboard() {
                               <h3 className="font-medium text-slate-900">{section.section_key}</h3>
                               <p className="text-sm text-slate-600">Page: {section.page_name}</p>
                             </div>
-                            <Badge variant="secondary">{section.content_type}</Badge>
+                            <Badge variant="secondary">{section.section_type}</Badge>
                           </div>
                           
                           {selectedContent?.id === section.id ? (
                             <div className="space-y-3">
                               <Textarea
-                                value={selectedContent.content_value || ""}
-                                onChange={(e) => setSelectedContent({ ...selectedContent, content_value: e.target.value })}
+                                value={selectedContent.content_text || ""}
+                                onChange={(e) => setSelectedContent({ ...selectedContent, content_text: e.target.value })}
                                 rows={4}
                                 className="w-full"
                               />
@@ -469,7 +470,7 @@ export default function AdminDashboard() {
                             </div>
                           ) : (
                             <div className="space-y-3">
-                              <p className="text-sm text-slate-700">{section.content_value}</p>
+                              <p className="text-sm text-slate-700">{section.content_text}</p>
                               <Button 
                                 onClick={() => setSelectedContent(section)}
                                 size="sm"
@@ -524,19 +525,7 @@ export default function AdminDashboard() {
                       </div>
 
                       <div>
-                        <Label htmlFor="blog-excerpt">Excerpt</Label>
-                        <Textarea
-                          id="blog-excerpt"
-                          value={blogFormData.excerpt}
-                          onChange={(e) => setBlogFormData({ ...blogFormData, excerpt: e.target.value })}
-                          placeholder="Brief summary of the post"
-                          rows={2}
-                          className="mt-1"
-                        />
-                      </div>
-
-                      <div>
-                        <Label htmlFor="blog-content">Main Content *</Label>
+                        <Label htmlFor="blog-content">Main Content (HTML/Markdown) *</Label>
                         <Textarea
                           id="blog-content"
                           value={blogFormData.content}
@@ -562,8 +551,8 @@ export default function AdminDashboard() {
                           <Label htmlFor="blog-author">Author</Label>
                           <Input
                             id="blog-author"
-                            value={blogFormData.author}
-                            onChange={(e) => setBlogFormData({ ...blogFormData, author: e.target.value })}
+                            value={blogFormData.author_name}
+                            onChange={(e) => setBlogFormData({ ...blogFormData, author_name: e.target.value })}
                             className="mt-1"
                           />
                         </div>
@@ -602,12 +591,23 @@ export default function AdminDashboard() {
                           />
                         </div>
                       </div>
+                      
+                      <div>
+                        <Label htmlFor="seo-keywords">SEO Keywords</Label>
+                        <Input
+                          id="seo-keywords"
+                          value={blogFormData.seo_keywords}
+                          onChange={(e) => setBlogFormData({ ...blogFormData, seo_keywords: e.target.value })}
+                          placeholder="crypto, scams, recovery (comma separated)"
+                          className="mt-1"
+                        />
+                      </div>
 
                       <div className="flex items-center gap-2">
                         <Label htmlFor="blog-status">Status:</Label>
                         <Select 
                           value={blogFormData.status} 
-                          onValueChange={(value: "draft" | "published") => setBlogFormData({ ...blogFormData, status: value })}
+                          onValueChange={(value: "draft" | "published" | "unpublished") => setBlogFormData({ ...blogFormData, status: value })}
                         >
                           <SelectTrigger className="w-40">
                             <SelectValue />
@@ -615,6 +615,7 @@ export default function AdminDashboard() {
                           <SelectContent>
                             <SelectItem value="draft">Draft</SelectItem>
                             <SelectItem value="published">Published</SelectItem>
+                            <SelectItem value="unpublished">Unpublished</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -777,7 +778,7 @@ export default function AdminDashboard() {
                                   size="sm"
                                   variant="outline"
                                   className="text-red-600 hover:text-red-700"
-                                  onClick={() => handleDeleteMedia(item.id, item.file_path)}
+                                  onClick={() => handleDeleteMedia(item.id)}
                                 >
                                   <Trash2 className="h-3 w-3" />
                                 </Button>
@@ -814,8 +815,7 @@ export default function AdminDashboard() {
                         <div key={seo.id} className="border rounded-lg p-4 space-y-3">
                           <div className="flex items-center justify-between">
                             <div>
-                              <h3 className="font-medium text-slate-900">{seo.page_name}</h3>
-                              <p className="text-sm text-slate-600">/{seo.page_slug}</p>
+                              <h3 className="font-medium text-slate-900">/{seo.page_slug}</h3>
                             </div>
                           </div>
                           
@@ -824,16 +824,16 @@ export default function AdminDashboard() {
                               <div>
                                 <Label>Meta Title</Label>
                                 <Input
-                                  value={selectedSeo.meta_title || ""}
-                                  onChange={(e) => setSelectedSeo({ ...selectedSeo, meta_title: e.target.value })}
+                                  value={selectedSeo.seo_title || ""}
+                                  onChange={(e) => setSelectedSeo({ ...selectedSeo, seo_title: e.target.value })}
                                   className="mt-1"
                                 />
                               </div>
                               <div>
                                 <Label>Meta Description</Label>
                                 <Textarea
-                                  value={selectedSeo.meta_description || ""}
-                                  onChange={(e) => setSelectedSeo({ ...selectedSeo, meta_description: e.target.value })}
+                                  value={selectedSeo.seo_description || ""}
+                                  onChange={(e) => setSelectedSeo({ ...selectedSeo, seo_description: e.target.value })}
                                   rows={2}
                                   className="mt-1"
                                 />
@@ -841,8 +841,8 @@ export default function AdminDashboard() {
                               <div>
                                 <Label>Keywords (comma-separated)</Label>
                                 <Input
-                                  value={selectedSeo.meta_keywords || ""}
-                                  onChange={(e) => setSelectedSeo({ ...selectedSeo, meta_keywords: e.target.value })}
+                                  value={selectedSeo.seo_keywords || ""}
+                                  onChange={(e) => setSelectedSeo({ ...selectedSeo, seo_keywords: e.target.value })}
                                   className="mt-1"
                                 />
                               </div>
@@ -874,10 +874,10 @@ export default function AdminDashboard() {
                             </div>
                           ) : (
                             <div className="space-y-2">
-                              <p className="text-sm text-slate-700"><strong>Title:</strong> {seo.meta_title}</p>
-                              <p className="text-sm text-slate-700"><strong>Description:</strong> {seo.meta_description}</p>
-                              {seo.meta_keywords && (
-                                <p className="text-sm text-slate-700"><strong>Keywords:</strong> {seo.meta_keywords}</p>
+                              <p className="text-sm text-slate-700"><strong>Title:</strong> {seo.seo_title}</p>
+                              <p className="text-sm text-slate-700"><strong>Description:</strong> {seo.seo_description}</p>
+                              {seo.seo_keywords && (
+                                <p className="text-sm text-slate-700"><strong>Keywords:</strong> {seo.seo_keywords}</p>
                               )}
                               <Button 
                                 onClick={() => setSelectedSeo(seo)}
