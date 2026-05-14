@@ -288,6 +288,13 @@ Reference ID: ${newReferenceId}
       <Head>
         <title>Report a Crypto Scam | CipherTrace Fraud Case Submission</title>
         <meta name="description" content="Report your cryptocurrency fraud case to CipherTrace. Our blockchain forensics team will investigate and help recover your stolen crypto assets." />
+        <meta name="keywords" content="report crypto scam, cryptocurrency fraud report, blockchain forensics case, crypto recovery service, stolen crypto recovery, fraud investigation" />
+        <meta property="og:title" content="Report a Crypto Scam | CipherTrace Fraud Investigation" />
+        <meta property="og:description" content="Submit your crypto fraud case securely. Our forensic team provides 24-48 hour response with no upfront fees." />
+        <meta property="og:url" content="https://ciphertracers.com/report-scam" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="CipherTrace" />
+        <link rel="canonical" href="https://ciphertracers.com/report-scam" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
