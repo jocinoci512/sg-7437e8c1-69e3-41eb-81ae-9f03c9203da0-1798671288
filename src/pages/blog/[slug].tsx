@@ -2,26 +2,24 @@ import { GetServerSideProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import fs from "fs";
-import path from "path";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import type { Tables } from "@/integrations/supabase/types";
+
+type BlogPost = Tables<"blog_posts">;
 
 interface BlogPostProps {
-  content: string;
-  title: string;
-  description: string;
-  publishDate: string;
-  slug: string;
+  post: BlogPost | null;
   exists: boolean;
 }
 
-export default function BlogPost({ content, title, description, publishDate, slug, exists }: BlogPostProps) {
+export default function BlogPostPage({ post, exists }: BlogPostProps) {
   const router = useRouter();
 
-  if (!exists) {
+  if (!exists || !post) {
     return (
       <>
         <Head>
@@ -32,7 +30,7 @@ export default function BlogPost({ content, title, description, publishDate, slu
           <Header />
           <main className="container mx-auto max-w-4xl px-4 py-20 text-center">
             <h1 className="text-4xl font-bold text-slate-900 mb-4">Blog Post Not Found</h1>
-            <p className="text-slate-600 mb-8">The blog post you're looking for doesn't exist.</p>
+            <p className="text-slate-600 mb-8">The blog post you're looking for doesn't exist or hasn't been published yet.</p>
             <Button asChild>
               <Link href="/">Return to Home</Link>
             </Button>
@@ -46,16 +44,17 @@ export default function BlogPost({ content, title, description, publishDate, slu
   return (
     <>
       <Head>
-        <title>{title} | CipherTrace Blog</title>
-        <meta name="description" content={description} />
-        <meta name="keywords" content="cryptocurrency, blockchain, security, CipherTrace, crypto scams, fraud prevention" />
-        <meta property="og:title" content={`${title} | CipherTrace Blog`} />
-        <meta property="og:description" content={description} />
-        <meta property="og:url" content={`https://ciphertracers.com/blog/${slug}`} />
+        <title>{post.seo_title || post.title} | CipherTrace Blog</title>
+        <meta name="description" content={post.seo_description || post.title} />
+        <meta name="keywords" content={post.seo_keywords || "cryptocurrency, blockchain, security, CipherTrace"} />
+        <meta property="og:title" content={`${post.seo_title || post.title} | CipherTrace Blog`} />
+        <meta property="og:description" content={post.seo_description || post.title} />
+        <meta property="og:url" content={`https://ciphertracers.com/blog/${post.slug}`} />
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="CipherTrace" />
-        <meta property="article:published_time" content={publishDate} />
-        <link rel="canonical" href={`https://ciphertracers.com/blog/${slug}`} />
+        {post.featured_image && <meta property="og:image" content={post.featured_image} />}
+        <meta property="article:published_time" content={post.publish_date || post.created_at} />
+        <link rel="canonical" href={`https://ciphertracers.com/blog/${post.slug}`} />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
@@ -75,17 +74,28 @@ export default function BlogPost({ content, title, description, publishDate, slu
           {/* Blog Post Content */}
           <article className="container mx-auto max-w-4xl px-4">
             <div className="bg-white rounded-lg shadow-lg p-8 md:p-12">
+              {/* Featured Image */}
+              {post.featured_image && (
+                <div className="mb-8 -mx-8 md:-mx-12 -mt-8 md:-mt-12">
+                  <img 
+                    src={post.featured_image} 
+                    alt={post.title}
+                    className="w-full h-64 md:h-96 object-cover rounded-t-lg"
+                  />
+                </div>
+              )}
+
               {/* Blog Header */}
               <header className="mb-8 pb-8 border-b border-slate-200">
                 <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-                  {title}
+                  {post.title}
                 </h1>
                 
                 <div className="flex flex-wrap gap-4 text-sm text-slate-600">
                   <div className="flex items-center">
                     <Calendar className="h-4 w-4 mr-2 text-blue-600" />
-                    <time dateTime={publishDate}>
-                      {new Date(publishDate).toLocaleDateString("en-US", {
+                    <time dateTime={post.publish_date || post.created_at}>
+                      {new Date(post.publish_date || post.created_at).toLocaleDateString("en-US", {
                         year: "numeric",
                         month: "long",
                         day: "numeric",
@@ -94,15 +104,20 @@ export default function BlogPost({ content, title, description, publishDate, slu
                   </div>
                   <div className="flex items-center">
                     <User className="h-4 w-4 mr-2 text-blue-600" />
-                    <span>CipherTrace Team</span>
+                    <span>{post.author_name || "CipherTrace Team"}</span>
                   </div>
+                  {post.category && (
+                    <div className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">
+                      {post.category}
+                    </div>
+                  )}
                 </div>
               </header>
 
               {/* Blog Content */}
               <div 
                 className="blog-content prose prose-slate max-w-none prose-headings:font-bold prose-h2:text-3xl prose-h2:mt-8 prose-h2:mb-4 prose-h3:text-2xl prose-h3:mt-6 prose-h3:mb-3 prose-p:text-slate-700 prose-p:leading-relaxed prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline prose-strong:text-slate-900 prose-ul:my-4 prose-ol:my-4 prose-li:text-slate-700"
-                dangerouslySetInnerHTML={{ __html: content }}
+                dangerouslySetInnerHTML={{ __html: post.content }}
               />
 
               {/* Call to Action */}
@@ -157,84 +172,32 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
   if (!slug) {
     return {
       props: {
-        content: "",
-        title: "Blog Post Not Found",
-        description: "",
-        publishDate: new Date().toISOString(),
-        slug: "",
+        post: null,
         exists: false,
       },
     };
   }
 
-  // Try to read the blog post file (HTML or MD)
-  const blogDirectory = path.join(process.cwd(), "public", "blog");
-  const htmlFilePath = path.join(blogDirectory, `${slug}.html`);
-  const mdFilePath = path.join(blogDirectory, `${slug}.md`);
+  // Fetch blog post from database
+  const { data: post, error } = await supabase
+    .from("blog_posts")
+    .select("*")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .single();
 
-  let filePath = "";
-  let exists = false;
-
-  if (fs.existsSync(htmlFilePath)) {
-    filePath = htmlFilePath;
-    exists = true;
-  } else if (fs.existsSync(mdFilePath)) {
-    filePath = mdFilePath;
-    exists = true;
-  }
-
-  if (!exists) {
+  if (error || !post) {
     return {
       props: {
-        content: "",
-        title: "Blog Post Not Found",
-        description: "",
-        publishDate: new Date().toISOString(),
-        slug,
+        post: null,
         exists: false,
       },
     };
-  }
-
-  // Read the file
-  const fileContent = fs.readFileSync(filePath, "utf-8");
-  const stats = fs.statSync(filePath);
-
-  // Extract title and description from HTML meta tags
-  let title = slug.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
-  let description = "";
-
-  // Parse HTML to extract meta tags
-  const titleMatch = fileContent.match(/<title>(.*?)<\/title>/i);
-  if (titleMatch) {
-    title = titleMatch[1].replace(" | CipherTrace Blog", "").replace(" | CipherTrace", "");
-  }
-
-  const descriptionMatch = fileContent.match(/<meta name="description" content="(.*?)"/i);
-  if (descriptionMatch) {
-    description = descriptionMatch[1];
-  }
-
-  // Extract body content (remove HTML head and body tags for clean rendering)
-  let content = fileContent;
-  const bodyMatch = fileContent.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-  if (bodyMatch) {
-    content = bodyMatch[1];
-  }
-
-  // Remove the article wrapper if present and keep only the section content
-  const sectionMatch = content.match(/<section[^>]*>([\s\S]*?)<\/section>/i);
-  if (sectionMatch) {
-    content = sectionMatch[1];
   }
 
   return {
     props: {
-      content,
-      title,
-      description,
-      publishDate: stats.mtime.toISOString(),
-      slug,
+      post,
       exists: true,
     },
   };
