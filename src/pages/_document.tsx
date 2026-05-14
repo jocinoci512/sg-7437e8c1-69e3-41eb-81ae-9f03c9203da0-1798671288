@@ -4,18 +4,22 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        {/* 
-          CRITICAL: DO NOT REMOVE THIS SCRIPT
-          The Softgen AI monitoring script is essential for core app functionality.
-          The application will not function without it.
-        */}
-        <script 
-          src="https://cdn.softgen.ai/script.js" 
-          async 
-          data-softgen-monitoring="true"
-        />
+        {/* Google Site Verification */}
+        <meta name="google-site-verification" content="S384xREiSNxO1dCu-mL0KO1rmFwKF0NPesWNM4tz9oQ" />
+        
+        {/* Favicon */}
+        <link rel="icon" href="/favicon.ico" />
+        
+        {/* SEO Meta Tags */}
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="CipherTrace" />
+        <meta name="copyright" content="CipherTrace - A Mastercard Company" />
+        
+        {/* Open Graph Meta Tags */}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="CipherTrace" />
       </Head>
-      <body className="antialiased">
+      <body>
         <Main />
         <NextScript />
       </body>
