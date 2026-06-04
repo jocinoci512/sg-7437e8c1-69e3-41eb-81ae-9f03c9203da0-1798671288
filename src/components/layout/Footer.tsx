@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Shield, Twitter, Linkedin, Mail, Phone, MessageCircle } from "lucide-react";
 
 export default function Footer() {
-  const phoneNumber = "+1 (940) 238-4915";
-  const whatsappUrl = "https://wa.me/19402384915?text=Hello%2C%20I%20need%20help%20with%20crypto%20security.";
-  const telUrl = "tel:+19402384915";
+  const phoneNumber = "+1 (940) 619-2058";
+  const whatsappUrl = "https://wa.me/19406192058?text=Hello%2C%20I%20need%20help%20with%20crypto%20security.";
+  const telUrl = "tel:+19406192058";
 
   return (
     <footer className="bg-slate-900 text-white">
