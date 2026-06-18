@@ -45,10 +45,10 @@ export default function Header() {
   // Load blog posts on mount
   useEffect(() => {
     const loadBlogPosts = async () => {
-      const result = await getAllBlogPosts();
-      if (result.success && result.data) {
+      const data = await getAllBlogPosts();
+      if (data) {
         // Only include published posts
-        setBlogPosts(result.data.filter(post => post.status === "published"));
+        setBlogPosts(data.filter(post => post.status === "published"));
       }
     };
     loadBlogPosts();
