@@ -100,9 +100,9 @@ Submitted: ${new Date().toLocaleString()}
   };
 
   // Contact URLs
-  const phoneNumber = "+19406192058";
-  const displayPhone = "+1 (940) 619-2058";
-  const whatsappUrl = `https://wa.me/19406192058?text=${encodeURIComponent("Hello, I need help with crypto fraud case support.")}`;
+  const phoneNumber = "+12146899293";
+  const displayPhone = "+1 (214) 689-9293";
+  const whatsappUrl = `https://wa.me/12146899293?text=${encodeURIComponent("Hello, I need help with crypto fraud case support.")}`;
   const smsUrl = `sms:${phoneNumber}`;
   const telUrl = `tel:${phoneNumber}`;
 
