@@ -180,13 +180,13 @@ export default function HowWeHelpIndividualsPage() {
   return (
     <>
       <Head>
-        <title>CipherStracers Fund Recovery | Crypto Scam Recovery & Asset Tracing</title>
-        <meta name="description" content="CipherStracers helps individuals recover funds from crypto scams, romance scams, investment fraud, and more. Expert blockchain forensics and asset recovery services." />
-        <meta name="keywords" content="crypto scam recovery, fund recovery, blockchain forensics, romance scam help, investment fraud recovery, CipherStracers recovery services" />
-        <meta property="og:title" content="CipherStracers | Professional Fund Recovery Services" />
+        <title>Cipher Trace Fund Recovery | Crypto Scam Recovery & Asset Tracing</title>
+        <meta name="description" content="Cipher Trace helps individuals recover funds from crypto scams, romance scams, investment fraud, and more. Expert blockchain forensics and asset recovery services." />
+        <meta name="keywords" content="crypto scam recovery, fund recovery, blockchain forensics, romance scam help, investment fraud recovery, Cipher Trace recovery services" />
+        <meta property="og:title" content="Cipher Trace | Professional Fund Recovery Services" />
         <meta property="og:description" content="Recover your stolen cryptocurrency and assets with our expert blockchain forensics and investigation services." />
         <meta property="og:url" content="https://cipherstracers.com/how-we-help-individuals" />
-        <meta property="og:site_name" content="CipherStracers" />
+        <meta property="og:site_name" content="Cipher Trace" />
         <link rel="canonical" href="https://cipherstracers.com/how-we-help-individuals" />
       </Head>
 
@@ -204,7 +204,7 @@ export default function HowWeHelpIndividualsPage() {
                 Recover Your Stolen Funds
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto mb-8">
-                CipherStracers specializes in helping individuals recover funds lost to cryptocurrency scams, romance fraud, investment schemes, and other financial crimes. Our advanced blockchain forensics have recovered over $2.8 billion for victims worldwide.
+                Cipher Trace specializes in helping individuals recover funds lost to cryptocurrency scams, romance fraud, investment schemes, and other financial crimes. Our advanced blockchain forensics have recovered over $2.8 billion for victims worldwide.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" className="bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 text-lg">
@@ -442,7 +442,7 @@ export default function HowWeHelpIndividualsPage() {
                       </div>
                     </div>
                     <p className="text-slate-700 mb-4 italic">
-                      "Lost $85,000 to a romance scam. CipherStracers traced the Bitcoin transactions and helped law enforcement recover 78% of my funds. I can't thank them enough."
+                      "Lost $85,000 to a romance scam. Cipher Trace traced the Bitcoin transactions and helped law enforcement recover 78% of my funds. I can't thank them enough."
                     </p>
                     <Badge className="bg-green-100 text-green-700">
                       Recovered: $66,300
@@ -460,7 +460,7 @@ export default function HowWeHelpIndividualsPage() {
                       </div>
                     </div>
                     <p className="text-slate-700 mb-4 italic">
-                      "Fake investment platform stole £120,000. CipherStracers' blockchain forensics identified the scammers and froze their accounts. Got most of my money back."
+                      "Fake investment platform stole £120,000. Cipher Trace's blockchain forensics identified the scammers and froze their accounts. Got most of my money back."
                     </p>
                     <Badge className="bg-green-100 text-green-700">
                       Recovered: £95,000
@@ -478,7 +478,7 @@ export default function HowWeHelpIndividualsPage() {
                       </div>
                     </div>
                     <p className="text-slate-700 mb-4 italic">
-                      "Government impersonation scam cost me €45,000. CipherStracers worked with German authorities to track down the criminals and recover my Ethereum."
+                      "Government impersonation scam cost me €45,000. Cipher Trace worked with German authorities to track down the criminals and recover my Ethereum."
                     </p>
                     <Badge className="bg-green-100 text-green-700">
                       Recovered: €38,000

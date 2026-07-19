@@ -76,10 +76,10 @@ Submitted: ${new Date().toLocaleString()}
           },
           body: JSON.stringify({
             access_key: web3formsKey,
-            subject: "Confirmation: Your Message to CipherStracers",
-            from_name: "CipherStracers Support",
+            subject: "Confirmation: Your Message to Cipher Trace",
+            from_name: "Cipher Trace Support",
             email: "support@cipherstracers.com",
-            message: `Dear ${name},\n\nThank you for contacting CipherStracers. We have received your message and will respond within 24-48 hours.\n\nYour message details:\nSubject: ${subject}\n\nOur team is reviewing your inquiry and will get back to you at ${email} as soon as possible.\n\nBest regards,\nCipherStracers Team\nsupport@cipherstracers.com`,
+            message: `Dear ${name},\n\nThank you for contacting Cipher Trace. We have received your message and will respond within 24-48 hours.\n\nYour message details:\nSubject: ${subject}\n\nOur team is reviewing your inquiry and will get back to you at ${email} as soon as possible.\n\nBest regards,\nCipher Trace Team\nsupport@cipherstracers.com`,
             to_email: email
           }),
         });
@@ -125,13 +125,13 @@ Submitted: ${new Date().toLocaleString()}
   return (
     <>
       <Head>
-        <title>Contact CipherTracers | Get in Touch for Crypto Security Solutions</title>
-        <meta name="description" content="Contact CipherTracers for inquiries about our blockchain analytics, AML compliance, and crypto security services. Report scams and connect with our team." />
-        <meta name="keywords" content="contact CipherTracers, crypto security support, blockchain analytics inquiry, report crypto scam, CipherTracers email" />
-        <meta property="og:title" content="Contact CipherTracers | Secure Your Crypto Future" />
+        <title>Contact Cipher Trace | Get in Touch for Crypto Security Solutions</title>
+        <meta name="description" content="Contact Cipher Trace for inquiries about our blockchain analytics, AML compliance, and crypto security services. Report scams and connect with our team." />
+        <meta name="keywords" content="contact Cipher Trace, crypto security support, blockchain analytics inquiry, report crypto scam, Cipher Trace email" />
+        <meta property="og:title" content="Contact Cipher Trace | Secure Your Crypto Future" />
         <meta property="og:description" content="Reach out to our team for expert solutions in cryptocurrency intelligence and security." />
         <meta property="og:url" content="https://cipherstracers.com/contact" />
-        <meta property="og:site_name" content="CipherTracers" />
+        <meta property="og:site_name" content="Cipher Trace" />
         <link rel="canonical" href="https://cipherstracers.com/contact" />
       </Head>
 
@@ -356,7 +356,7 @@ Submitted: ${new Date().toLocaleString()}
                         </Button>
                       </div>
                        <p className="text-xs text-slate-500 mt-3">
-                        Note: CipherTracers provides intelligence tools but does not directly handle individual scam recovery cases. Reporting to authorities is a crucial first step.
+                        Note: Cipher Trace provides intelligence tools but does not directly handle individual scam recovery cases. Reporting to authorities is a crucial first step.
                       </p>
                     </CardContent>
                   </Card>
