@@ -15,7 +15,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import Link from "next/link";
-import { Menu, MessageCircle, Search, FileText, Briefcase } from "lucide-react";
+import { Menu, MessageCircle, Search, FileText, Briefcase, Home, Info, Settings, Users, Star, Phone, FileQuestion, Shield } from "lucide-react";
 import { useState, useEffect } from "react";
 import { getAllBlogPosts } from "@/services/cmsBlogService";
 import type { Tables } from "@/integrations/supabase/types";
@@ -36,6 +36,7 @@ export default function Header() {
   const whatsappUrl = "https://wa.me/12146899293?text=Hello%2C%20I%20need%20help%20with%20a%20crypto%20fraud%20case.";
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [searchResults, setSearchResults] = useState<{
     blogs: BlogPost[];
@@ -197,29 +198,38 @@ export default function Header() {
 
         {/* Mobile Menu */}
         <div className="lg:hidden">
-          <Sheet>
+          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="sm">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px]">
-              <nav className="flex flex-col gap-4 mt-8">
+            <SheetContent side="right" className="w-[320px] sm:w-[380px] overflow-y-auto">
+              <div className="flex flex-col h-full">
+                {/* Header */}
+                <div className="mb-6 pb-4 border-b">
+                  <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <Shield className="h-5 w-5 text-blue-600" />
+                    Menu
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-1">Navigate through Cipher Trace</p>
+                </div>
+
                 {/* Mobile Search */}
-                <div className="mb-4">
+                <div className="mb-6">
                   <Popover>
                     <PopoverTrigger asChild>
                       <div className="relative w-full">
                         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400" />
                         <Input
-                          placeholder="Search..."
-                          className="w-full pl-9 pr-4 bg-slate-50"
+                          placeholder="Search blog posts & services..."
+                          className="w-full pl-9 pr-4 bg-slate-50 border-slate-200"
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
                         />
                       </div>
                     </PopoverTrigger>
-                    <PopoverContent className="w-[260px] p-0" align="start">
+                    <PopoverContent className="w-[280px] sm:w-[340px] p-0" align="start">
                       <Command>
                         <CommandList>
                           {!searchQuery.trim() && (
@@ -236,10 +246,12 @@ export default function Header() {
                                   key={post.id}
                                   onSelect={() => {
                                     window.location.href = `/blog/${post.slug}`;
+                                    setMobileMenuOpen(false);
                                   }}
+                                  className="cursor-pointer"
                                 >
-                                  <FileText className="mr-2 h-4 w-4" />
-                                  <span className="truncate">{post.title}</span>
+                                  <FileText className="mr-2 h-4 w-4 text-blue-600" />
+                                  <span className="truncate text-sm">{post.title}</span>
                                 </CommandItem>
                               ))}
                             </CommandGroup>
@@ -252,10 +264,12 @@ export default function Header() {
                                   key={service.title}
                                   onSelect={() => {
                                     window.location.href = `/${service.slug}`;
+                                    setMobileMenuOpen(false);
                                   }}
+                                  className="cursor-pointer"
                                 >
-                                  <Briefcase className="mr-2 h-4 w-4" />
-                                  <span className="truncate">{service.title}</span>
+                                  <Briefcase className="mr-2 h-4 w-4 text-blue-600" />
+                                  <span className="truncate text-sm">{service.title}</span>
                                 </CommandItem>
                               ))}
                             </CommandGroup>
@@ -266,24 +280,122 @@ export default function Header() {
                   </Popover>
                 </div>
 
-                <Link href="/" className="text-slate-700 hover:text-slate-900 py-2 border-b">Home</Link>
-                <Link href="/about" className="text-slate-700 hover:text-slate-900 py-2 border-b">About Us</Link>
-                <Link href="/services" className="text-slate-700 hover:text-slate-900 py-2 border-b">Services</Link>
-                <Link href="/about#team" className="text-slate-700 hover:text-slate-900 py-2 border-b">Teams</Link>
-                <Link href="/reviews" className="text-slate-700 hover:text-slate-900 py-2 border-b font-medium">Testimonials</Link>
-                <Link href="/contact" className="text-slate-700 hover:text-slate-900 py-2 border-b">Contact Us</Link>
-                <div className="flex flex-col gap-3 mt-4">
-                  <Button asChild className="bg-green-600 hover:bg-green-700 w-full">
-                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                      <MessageCircle className="h-4 w-4 mr-2" />
+                {/* Navigation Links */}
+                <nav className="flex-1 space-y-1">
+                  {/* Main Navigation Section */}
+                  <div className="mb-6">
+                    <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-3">
+                      Main Navigation
+                    </h3>
+                    <div className="space-y-1">
+                      <Link 
+                        href="/" 
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-3 px-3 py-3 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 active:scale-95"
+                      >
+                        <Home className="h-5 w-5 text-blue-600" />
+                        <span className="font-medium">Home</span>
+                      </Link>
+                      <Link 
+                        href="/about" 
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-3 px-3 py-3 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 active:scale-95"
+                      >
+                        <Info className="h-5 w-5 text-blue-600" />
+                        <span className="font-medium">About Us</span>
+                      </Link>
+                      <Link 
+                        href="/services" 
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-3 px-3 py-3 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 active:scale-95"
+                      >
+                        <Settings className="h-5 w-5 text-blue-600" />
+                        <span className="font-medium">Services</span>
+                      </Link>
+                      <Link 
+                        href="/about#team" 
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-3 px-3 py-3 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 active:scale-95"
+                      >
+                        <Users className="h-5 w-5 text-blue-600" />
+                        <span className="font-medium">Teams</span>
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Resources Section */}
+                  <div className="mb-6">
+                    <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-3">
+                      Resources
+                    </h3>
+                    <div className="space-y-1">
+                      <Link 
+                        href="/reviews" 
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-3 px-3 py-3 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 active:scale-95"
+                      >
+                        <Star className="h-5 w-5 text-amber-500" />
+                        <div className="flex-1">
+                          <span className="font-medium">Testimonials</span>
+                          <p className="text-xs text-slate-500">Client success stories</p>
+                        </div>
+                      </Link>
+                      <Link 
+                        href="/resources" 
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-3 px-3 py-3 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 active:scale-95"
+                      >
+                        <FileQuestion className="h-5 w-5 text-blue-600" />
+                        <div className="flex-1">
+                          <span className="font-medium">Blog & Resources</span>
+                          <p className="text-xs text-slate-500">Security guides & articles</p>
+                        </div>
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Support Section */}
+                  <div className="mb-6">
+                    <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-3">
+                      Support
+                    </h3>
+                    <div className="space-y-1">
+                      <Link 
+                        href="/contact" 
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-3 px-3 py-3 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 active:scale-95"
+                      >
+                        <Phone className="h-5 w-5 text-blue-600" />
+                        <div className="flex-1">
+                          <span className="font-medium">Contact Us</span>
+                          <p className="text-xs text-slate-500">Get in touch with our team</p>
+                        </div>
+                      </Link>
+                    </div>
+                  </div>
+                </nav>
+
+                {/* Action Buttons - Sticky at Bottom */}
+                <div className="pt-4 mt-auto border-t space-y-3">
+                  <Button 
+                    asChild 
+                    className="w-full bg-green-600 hover:bg-green-700 h-12 text-base font-medium shadow-md hover:shadow-lg transition-all duration-200"
+                  >
+                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)}>
+                      <MessageCircle className="h-5 w-5 mr-2" />
                       Chat on WhatsApp
                     </a>
                   </Button>
-                  <Button asChild className="bg-blue-600 hover:bg-blue-700 w-full">
-                    <Link href="/report-scam">Report Fraud Case</Link>
+                  <Button 
+                    asChild 
+                    className="w-full bg-blue-600 hover:bg-blue-700 h-12 text-base font-medium shadow-md hover:shadow-lg transition-all duration-200"
+                  >
+                    <Link href="/report-scam" onClick={() => setMobileMenuOpen(false)}>
+                      Report Fraud Case
+                    </Link>
                   </Button>
                 </div>
-              </nav>
+              </div>
             </SheetContent>
           </Sheet>
         </div>
