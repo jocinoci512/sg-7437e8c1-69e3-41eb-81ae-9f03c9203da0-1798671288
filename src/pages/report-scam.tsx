@@ -33,7 +33,6 @@ const CURRENCIES = ["USD", "EUR", "GBP", "AUD", "CAD", "JPY", "CNY", "BTC", "ETH
 
 const STORAGE_KEY = "fraud_report_draft";
 
-// Generate unique reference ID
 const generateReferenceId = (): string => {
   const date = new Date();
   const year = date.getFullYear();
@@ -54,33 +53,24 @@ export default function ReportScamPage() {
   const [copiedRef, setCopiedRef] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
-  // Form data state
   const [formData, setFormData] = useState({
-    // Step 1: Personal Information
     fullName: "",
     email: "",
     phone: "",
     country: "",
-    
-    // Step 2: Fraud Details
     fraudType: "",
     amountLost: "",
     currency: "",
     dateOfIncident: "",
     platformName: "",
     platformUrl: "",
-    
-    // Step 3: Technical Details
     walletAddress: "",
     transactionIds: "",
     scammerContact: "",
     evidenceDescription: "",
-    
-    // Step 4: Additional Information
     additionalDetails: ""
   });
 
-  // Load saved data from localStorage on mount
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -96,9 +86,8 @@ export default function ReportScamPage() {
     }
   }, []);
 
-  // Auto-save to localStorage whenever formData or currentStep changes
   useEffect(() => {
-    if (submitted) return; // Don't save after successful submission
+    if (submitted) return;
     
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -114,7 +103,6 @@ export default function ReportScamPage() {
     }
   }, [formData, currentStep, submitted]);
 
-  // Clear saved data
   const clearSavedData = () => {
     try {
       localStorage.removeItem(STORAGE_KEY);
@@ -145,7 +133,6 @@ export default function ReportScamPage() {
 
   const updateField = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
-    // Clear error when user types
     if (fieldErrors[field]) {
       setFieldErrors(prev => {
         const newErrors = { ...prev };
@@ -155,7 +142,6 @@ export default function ReportScamPage() {
     }
   };
 
-  // Validate individual fields
   const validateField = (field: string, value: string): string | null => {
     if (field === "fullName" && value.trim().length < 2) {
       return "Name must be at least 2 characters";
@@ -264,7 +250,6 @@ export default function ReportScamPage() {
     setSubmitting(true);
     setError("");
 
-    // Generate reference ID
     const newReferenceId = generateReferenceId();
     setReferenceId(newReferenceId);
 
@@ -307,7 +292,6 @@ Reference ID: ${newReferenceId}
         throw new Error("Email service not configured. Please contact support directly at support@cipherstracers.com");
       }
 
-      // Send email notification to support
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -318,8 +302,7 @@ Reference ID: ${newReferenceId}
           subject: `Fraud Case Report [${newReferenceId}]: ${formData.fraudType} - ${formData.amountLost} ${formData.currency}`,
           from_name: formData.fullName,
           email: formData.email,
-          message: emailContent,
-          to_email: "support@cipherstracers.com"
+          message: emailContent
         }),
       });
 
@@ -329,7 +312,6 @@ Reference ID: ${newReferenceId}
         throw new Error(result.message || "Failed to send email notification");
       }
 
-      // Send confirmation email to client
       await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -340,12 +322,10 @@ Reference ID: ${newReferenceId}
           subject: `Fraud Case Confirmation - Reference ID: ${newReferenceId}`,
           from_name: "Cipher Trace Support",
           email: "support@cipherstracers.com",
-          message: `Dear ${formData.fullName},\n\nThank you for submitting your fraud case report to Cipher Trace.\n\nYour Case Reference ID: ${newReferenceId}\n\nPlease save this reference ID for tracking your case status.\n\nWhat happens next:\n✓ Our blockchain forensics team will review your case within 24-48 hours\n✓ We will analyze the blockchain transactions and evidence you provided\n✓ You will receive an email at ${formData.email} with our findings and recovery options\n✓ No upfront fees - we only charge if we successfully recover your funds\n\nCase Summary:\nFraud Type: ${formData.fraudType}\nAmount Lost: ${formData.amountLost} ${formData.currency}\nDate of Incident: ${formData.dateOfIncident}\n\nIf you have any questions, please contact us at support@cipherstracers.com or call +1 (214) 689-9293.\n\nBest regards,\nCipher Trace Fraud Investigation Team\nsupport@cipherstracers.com`,
-          to_email: formData.email
+          message: `Dear ${formData.fullName},\n\nThank you for submitting your fraud case report to Cipher Trace.\n\nYour Case Reference ID: ${newReferenceId}\n\nPlease save this reference ID for tracking your case status.\n\nWhat happens next:\n✓ Our blockchain forensics team will review your case within 24-48 hours\n✓ We will analyze the blockchain transactions and evidence you provided\n✓ You will receive an email at ${formData.email} with our findings and recovery options\n✓ No upfront fees - we only charge if we successfully recover your funds\n\nCase Summary:\nFraud Type: ${formData.fraudType}\nAmount Lost: ${formData.amountLost} ${formData.currency}\nDate of Incident: ${formData.dateOfIncident}\n\nIf you have any questions, please contact us at support@cipherstracers.com or call +1 (214) 689-9293.\n\nBest regards,\nCipher Trace Fraud Investigation Team\nsupport@cipherstracers.com`
         }),
       });
 
-      // Save to Supabase as backup
       const { error: dbError } = await supabase
         .from("fraud_reports")
         .insert({
@@ -369,7 +349,6 @@ Reference ID: ${newReferenceId}
 
       if (dbError) {
         console.error("Failed to save to database:", dbError);
-        // Don't fail submission if database save fails
         toast({
           title: "Warning",
           description: "Case submitted but failed to save backup copy. Your case was still submitted successfully.",
@@ -377,7 +356,6 @@ Reference ID: ${newReferenceId}
         });
       }
 
-      // Clear the draft from localStorage
       localStorage.removeItem(STORAGE_KEY);
 
       setSubmitted(true);
@@ -403,14 +381,12 @@ Reference ID: ${newReferenceId}
     }
   };
 
-  // WhatsApp contact URL
   const whatsappNumber = "12146899293";
   const whatsappMessage = referenceId 
     ? `Hello, I just submitted a fraud case. My reference ID is ${referenceId}.`
     : "Hello, I need help reporting a crypto fraud case.";
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
-  // Contact URLs for different platforms
   const phoneNumber = "+12146899293";
   const smsUrl = `sms:${phoneNumber}${referenceId ? `&body=${encodeURIComponent(`My reference ID is ${referenceId}`)}` : ''}`;
   const telUrl = `tel:${phoneNumber}`;
@@ -433,7 +409,6 @@ Reference ID: ${newReferenceId}
         <Header />
 
         <main>
-          {/* Auto-save indicator */}
           {autoSaved && !submitted && (
             <div className="fixed top-20 right-4 z-50 animate-in fade-in slide-in-from-top-2">
               <Alert className="border-green-200 bg-green-50 shadow-lg">
@@ -445,7 +420,6 @@ Reference ID: ${newReferenceId}
             </div>
           )}
 
-          {/* Hero Section */}
           <section className="relative py-16 md:py-20 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
             <div className="container mx-auto max-w-5xl px-4 md:px-6 lg:px-8">
               <div className="text-center">
@@ -459,7 +433,7 @@ Reference ID: ${newReferenceId}
                 <p className="text-xl text-blue-100 mb-6 max-w-3xl mx-auto">
                   Submit your fraud case details securely. Our blockchain forensics team will review your case and contact you within 24-48 hours.
                 </p>
-                <div className="flex items-center justify-center gap-4 text-sm">
+                <div className="flex items-center justify-center gap-4 text-sm flex-wrap">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4" />
                     <span>100% Confidential</span>
@@ -474,7 +448,6 @@ Reference ID: ${newReferenceId}
                   </div>
                 </div>
 
-                {/* WhatsApp Contact Button */}
                 <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                   <Button asChild size="lg" className="bg-white text-blue-600 hover:bg-blue-50 min-w-[200px]">
                     <Link href="#form">Report Fraud Case</Link>
@@ -493,7 +466,6 @@ Reference ID: ${newReferenceId}
             </div>
           </section>
 
-          {/* Form Section */}
           <section id="form" className="py-16 md:py-20">
             <div className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8">
               {!submitted ? (
@@ -513,7 +485,6 @@ Reference ID: ${newReferenceId}
                       )}
                     </div>
                     
-                    {/* Progress Stepper */}
                     <div className="flex items-center justify-between">
                       {[1, 2, 3, 4].map((step) => (
                         <div key={step} className="flex items-center flex-1">
@@ -550,7 +521,6 @@ Reference ID: ${newReferenceId}
                       </Alert>
                     )}
 
-                    {/* Step 1: Personal Information */}
                     {currentStep === 1 && (
                       <div className="space-y-6">
                         <div className="grid md:grid-cols-2 gap-6">
@@ -632,7 +602,6 @@ Reference ID: ${newReferenceId}
                       </div>
                     )}
 
-                    {/* Step 2: Fraud Details */}
                     {currentStep === 2 && (
                       <div className="space-y-6">
                         <div>
@@ -733,7 +702,6 @@ Reference ID: ${newReferenceId}
                       </div>
                     )}
 
-                    {/* Step 3: Technical Details */}
                     {currentStep === 3 && (
                       <div className="space-y-6">
                         <div>
@@ -749,10 +717,10 @@ Reference ID: ${newReferenceId}
                         </div>
 
                         <div>
-                          <Label htmlFor="transactionIds">Transaction IDs/Hashes (one per line)</Label>
+                          <Label htmlFor="transactionIds">Transaction IDs/Hashes</Label>
                           <Textarea
                             id="transactionIds"
-                            placeholder="0x123abc..., 0x456def..."
+                            placeholder="Enter transaction IDs or hashes, one per line"
                             value={formData.transactionIds}
                             onChange={(e) => updateField("transactionIds", e.target.value)}
                             className="mt-1 font-mono text-sm"
@@ -761,10 +729,10 @@ Reference ID: ${newReferenceId}
                         </div>
 
                         <div>
-                          <Label htmlFor="scammerContact">Scammer Contact Information (email, phone, social media, etc.)</Label>
+                          <Label htmlFor="scammerContact">Scammer Contact Information</Label>
                           <Textarea
                             id="scammerContact"
-                            placeholder="Email: scammer@fake.com, Telegram: @scammer123, Website: https://scam-site.com"
+                            placeholder="Email, phone, social media, website, or any other contact information"
                             value={formData.scammerContact}
                             onChange={(e) => updateField("scammerContact", e.target.value)}
                             className="mt-1"
@@ -798,7 +766,6 @@ Reference ID: ${newReferenceId}
                       </div>
                     )}
 
-                    {/* Step 4: Review & Submit */}
                     {currentStep === 4 && (
                       <div className="space-y-6">
                         <div>
@@ -842,7 +809,6 @@ Reference ID: ${newReferenceId}
                       </div>
                     )}
 
-                    {/* Navigation Buttons */}
                     <div className="flex items-center justify-between mt-8 pt-6 border-t">
                       <Button
                         variant="outline"
@@ -875,7 +841,8 @@ Reference ID: ${newReferenceId}
                             </>
                           ) : (
                             <>
-                              Submit Report <Send className="ml-2 h-4 w-4" />
+                              Submit Report
+                              <Send className="ml-2 h-4 w-4" />
                             </>
                           )}
                         </Button>
@@ -884,7 +851,6 @@ Reference ID: ${newReferenceId}
                   </CardContent>
                 </Card>
               ) : (
-                /* Success Message with Reference ID */}
                 <Card className="shadow-2xl border-green-200 bg-gradient-to-br from-green-50 to-white">
                   <CardContent className="p-12 text-center">
                     <div className="flex justify-center mb-6">
@@ -896,7 +862,6 @@ Reference ID: ${newReferenceId}
                       Report Submitted Successfully!
                     </h2>
                     
-                    {/* Reference ID Display */}
                     <div className="bg-blue-50 border-2 border-blue-300 rounded-lg p-6 mb-6 max-w-md mx-auto">
                       <p className="text-sm font-medium text-slate-600 mb-2">Your Case Reference ID</p>
                       <div className="flex items-center justify-center gap-3">
@@ -938,7 +903,6 @@ Reference ID: ${newReferenceId}
                       </ul>
                     </div>
 
-                    {/* WhatsApp Contact Section */}
                     <div className="bg-green-50 border border-green-200 rounded-lg p-6 mb-8 max-w-2xl mx-auto">
                       <p className="text-slate-700 font-semibold mb-3">
                         Need Immediate Assistance?
@@ -981,7 +945,6 @@ Reference ID: ${newReferenceId}
             </div>
           </section>
 
-          {/* Trust Section */}
           <section className="py-12 bg-slate-900 text-white">
             <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
