@@ -111,6 +111,12 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/track-case`,
+      lastmod: currentDate,
+      changefreq: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/case-studies`,
       lastmod: currentDate,
       changefreq: "weekly",

@@ -5,7 +5,7 @@ export default function Document() {
     <Html lang="en">
       <Head>
         {/* Google Site Verification */}
-        <meta name="google-site-verification" content="S384xREiSNxO1dCu-mL0KO1rmFwKF0NPesWNM4tz9oQ" />
+        <meta name="google-site-verification" content="XIK4-m4pFLr_Vs5QkOXff7agGxIjSSHPOqymgLaNFGI" />
         
         {/* Favicon */}
         <link rel="icon" href="/favicon.ico" />
