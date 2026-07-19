@@ -23,7 +23,7 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
     return (
       <>
         <Head>
-          <title>Blog Post Not Found | CipherTrace</title>
+          <title>Blog Post Not Found | Cipher Trace</title>
           <meta name="robots" content="noindex" />
         </Head>
         <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
@@ -44,10 +44,10 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
   return (
     <>
       <Head>
-        <title>{post.seo_title || post.title} | CipherStracers Blog</title>
+        <title>{post.seo_title || post.title} | Cipher Trace Blog</title>
         <meta name="description" content={post.seo_description || post.content.substring(0, 160)} />
         <meta name="keywords" content={post.seo_keywords || "cryptocurrency, blockchain, security"} />
-        <meta property="og:title" content={`${post.seo_title || post.title} | CipherStracers Blog`} />
+        <meta property="og:title" content={`${post.seo_title || post.title} | Cipher Trace Blog`} />
         <meta property="og:description" content={post.seo_description || post.content.substring(0, 160)} />
         <meta property="og:image" content={post.featured_image || "https://cipherstracers.com/og-image.jpg"} />
         <meta property="article:published_time" content={post.publish_date || post.created_at} />
@@ -101,7 +101,7 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
                   </div>
                   <div className="flex items-center text-sm text-slate-600">
                     <User className="h-4 w-4 mr-2" />
-                    <span>{post.author_name || "CipherStracers Team"}</span>
+                    <span>{post.author_name || "Cipher Trace Team"}</span>
                   </div>
                   {post.category && (
                     <div className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">
@@ -124,7 +124,7 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
                     Need Help with Crypto Security?
                   </h3>
                   <p className="text-slate-600">
-                    Contact CipherStracers for expert blockchain intelligence and fraud investigation services.
+                    Contact Cipher Trace for expert blockchain intelligence and fraud investigation services.
                   </p>
                   <div className="flex flex-wrap justify-center gap-3">
                     <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">

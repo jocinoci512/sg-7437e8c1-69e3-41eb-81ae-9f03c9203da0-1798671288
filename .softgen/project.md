@@ -1,9 +1,9 @@
 ---
-title: "CipherStracers Project Brief"
+title: "Cipher Trace Project Brief"
 ---
 
 # Vision
-CipherStracers provides world-class blockchain intelligence to combat fraud and protect assets, helping individuals recover from crypto scams and businesses maintain AML compliance. The platform represents authority, security, and global scale.
+Cipher Trace provides world-class blockchain intelligence to combat fraud and protect assets, helping individuals recover from crypto scams and businesses maintain AML compliance. The platform represents authority, security, and global scale.
 
 # Design
 --primary: 221 83% 53% (royal blue)
@@ -25,4 +25,3 @@ Style direction: Professional, modern fintech, high contrast. Use clean cards, s
 - Secure forms integrated into a local admin message dashboard
 - Global trust signals with real-time stats and metrics
 - High-conversion reviews page featuring video evidence
- 

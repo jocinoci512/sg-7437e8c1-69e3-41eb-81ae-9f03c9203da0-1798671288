@@ -43,7 +43,7 @@ export default function AdminDashboard() {
     content: "",
     featured_image: "",
     category: "",
-    author_name: "CipherStracers Team",
+    author_name: "Cipher Trace Team",
     seo_title: "",
     seo_description: "",
     seo_keywords: "",
@@ -67,7 +67,7 @@ export default function AdminDashboard() {
       setIsAuthenticated(true);
       toast({
         title: "Login Successful",
-        description: "Welcome to the CMS dashboard",
+        description: "Welcome to the Cipher Trace CMS dashboard",
       });
     } else {
       toast({
@@ -228,7 +228,7 @@ export default function AdminDashboard() {
       content: "",
       featured_image: "",
       category: "",
-      author_name: "CipherStracers Team",
+      author_name: "Cipher Trace Team",
       seo_title: "",
       seo_description: "",
       seo_keywords: "",
@@ -244,7 +244,7 @@ export default function AdminDashboard() {
       content: post.content,
       featured_image: post.featured_image || "",
       category: post.category || "",
-      author_name: post.author_name || "CipherStracers Team",
+      author_name: post.author_name || "Cipher Trace Team",
       seo_title: post.seo_title || "",
       seo_description: post.seo_description || "",
       seo_keywords: post.seo_keywords || "",
@@ -326,7 +326,7 @@ export default function AdminDashboard() {
     return (
       <>
         <Head>
-          <title>Admin Login - CipherTracers</title>
+          <title>Admin Login - Cipher Trace</title>
           <meta name="robots" content="noindex, nofollow" />
         </Head>
 
@@ -338,7 +338,7 @@ export default function AdminDashboard() {
               </div>
               <CardTitle className="text-2xl">Admin Access</CardTitle>
               <CardDescription>
-                Secure login to CipherTracers CMS dashboard
+                Secure login to Cipher Trace CMS dashboard
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -379,7 +379,7 @@ export default function AdminDashboard() {
   return (
     <>
       <Head>
-        <title>CMS Dashboard - CipherTracers</title>
+        <title>CMS Dashboard - Cipher Trace</title>
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 

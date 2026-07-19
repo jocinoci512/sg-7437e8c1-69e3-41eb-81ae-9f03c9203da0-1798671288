@@ -57,10 +57,10 @@ export default function ResourcesPage() {
   return (
     <>
       <Head>
-        <title>CipherStracers Resources | Crypto Security Blog & Guides</title>
-        <meta name="description" content="Access CipherStracers' blog for articles on scam prevention, blockchain security, and downloadable guides to enhance your crypto knowledge." />
-        <meta name="keywords" content="crypto security blog, blockchain guides, scam prevention tips, CipherStracers resources, crypto education" />
-        <meta property="og:title" content="CipherStracers Resources | Blog & Downloadable Guides" />
+        <title>Cipher Trace Resources | Crypto Security Blog & Guides</title>
+        <meta name="description" content="Access Cipher Trace's blog for articles on scam prevention, blockchain security, and downloadable guides to enhance your crypto knowledge." />
+        <meta name="keywords" content="crypto security blog, blockchain guides, scam prevention tips, Cipher Trace resources, crypto education" />
+        <meta property="og:title" content="Cipher Trace Resources | Blog & Downloadable Guides" />
         <meta property="og:description" content="Stay informed with our expert articles and practical guides on cryptocurrency security." />
         <link rel="canonical" href="https://cipherstracers.com/resources" />
       </Head>
@@ -160,7 +160,7 @@ export default function ResourcesPage() {
               <Mail className="h-12 w-12 mb-4 mx-auto" />
               <h2 className="text-3xl font-bold mb-4">Stay Updated</h2>
               <p className="text-xl text-blue-100 mb-8">
-                Subscribe to our newsletter for the latest CipherStracers news, product updates, and crypto security insights.
+                Subscribe to our newsletter for the latest Cipher Trace news, product updates, and crypto security insights.
               </p>
               <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
                 <Input 
