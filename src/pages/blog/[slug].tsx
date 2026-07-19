@@ -44,17 +44,14 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
   return (
     <>
       <Head>
-        <title>{post.seo_title || post.title} | CipherTrace Blog</title>
-        <meta name="description" content={post.seo_description || post.title} />
-        <meta name="keywords" content={post.seo_keywords || "cryptocurrency, blockchain, security, CipherTrace"} />
-        <meta property="og:title" content={`${post.seo_title || post.title} | CipherTrace Blog`} />
-        <meta property="og:description" content={post.seo_description || post.title} />
-        <meta property="og:url" content={`https://ciphertracers.com/blog/${post.slug}`} />
-        <meta property="og:type" content="article" />
-        <meta property="og:site_name" content="CipherTrace" />
-        {post.featured_image && <meta property="og:image" content={post.featured_image} />}
+        <title>{post.seo_title || post.title} | CipherStracers Blog</title>
+        <meta name="description" content={post.seo_description || post.content.substring(0, 160)} />
+        <meta name="keywords" content={post.seo_keywords || "cryptocurrency, blockchain, security"} />
+        <meta property="og:title" content={`${post.seo_title || post.title} | CipherStracers Blog`} />
+        <meta property="og:description" content={post.seo_description || post.content.substring(0, 160)} />
+        <meta property="og:image" content={post.featured_image || "https://cipherstracers.com/og-image.jpg"} />
         <meta property="article:published_time" content={post.publish_date || post.created_at} />
-        <link rel="canonical" href={`https://ciphertracers.com/blog/${post.slug}`} />
+        <link rel="canonical" href={`https://cipherstracers.com/blog/${post.slug}`} />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
@@ -102,9 +99,9 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
                       })}
                     </time>
                   </div>
-                  <div className="flex items-center">
-                    <User className="h-4 w-4 mr-2 text-blue-600" />
-                    <span>{post.author_name || "CipherTrace Team"}</span>
+                  <div className="flex items-center text-sm text-slate-600">
+                    <User className="h-4 w-4 mr-2" />
+                    <span>{post.author_name || "CipherStracers Team"}</span>
                   </div>
                   {post.category && (
                     <div className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">
@@ -126,8 +123,8 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
                   <h3 className="text-xl font-bold text-slate-900 mb-2">
                     Need Help with Crypto Security?
                   </h3>
-                  <p className="text-slate-700 mb-4">
-                    Contact CipherTrace for expert blockchain intelligence and fraud investigation services.
+                  <p className="text-slate-600">
+                    Contact CipherStracers for expert blockchain intelligence and fraud investigation services.
                   </p>
                   <div className="flex flex-wrap justify-center gap-3">
                     <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">

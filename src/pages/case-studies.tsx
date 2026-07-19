@@ -19,7 +19,7 @@ const caseStudies = [
     duration: "47 days",
     status: "Recovered",
     dateRange: "Jan 2024 - Mar 2024",
-    overview: "Victim met scammer on dating app, lost $127K over 6 months through multiple crypto transfers. CipherTrace tracked funds across 8 exchanges and 3 countries.",
+    overview: "Victim met scammer on dating app, lost $127K over 6 months through multiple crypto transfers. CipherStracers tracked funds across 8 exchanges and 3 countries.",
     challenge: "Funds were split across multiple wallets and exchanges, with some sent through privacy coins (Monero). The scammer used sophisticated layering techniques.",
     approach: [
       "Analyzed all transaction IDs and wallet addresses provided by victim",
