@@ -1,4 +1,4 @@
- 
+/* eslint-disable @typescript-eslint/no-empty-object-type */
 export type Json =
   | string
   | number
@@ -99,6 +99,135 @@ export type Database = {
           title?: string
           updated_at?: string | null
           view_count?: number | null
+        }
+        Relationships: []
+      }
+      contact_submissions: {
+        Row: {
+          company: string | null
+          created_at: string | null
+          email: string
+          email_sent: boolean | null
+          id: string
+          ip_address: string | null
+          message: string
+          name: string
+          phone: string | null
+          status: string
+          subject: string
+          updated_at: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string | null
+          email: string
+          email_sent?: boolean | null
+          id?: string
+          ip_address?: string | null
+          message: string
+          name: string
+          phone?: string | null
+          status?: string
+          subject: string
+          updated_at?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          company?: string | null
+          created_at?: string | null
+          email?: string
+          email_sent?: boolean | null
+          id?: string
+          ip_address?: string | null
+          message?: string
+          name?: string
+          phone?: string | null
+          status?: string
+          subject?: string
+          updated_at?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
+      fraud_reports: {
+        Row: {
+          amount_lost: string
+          country: string
+          created_at: string | null
+          crypto_address: string | null
+          currency: string
+          date_of_incident: string
+          description: string
+          email: string
+          email_sent: boolean | null
+          evidence_files: string | null
+          exchange_notified: boolean | null
+          fraud_type: string
+          full_name: string
+          id: string
+          ip_address: string | null
+          phone: string
+          police_report_filed: boolean | null
+          police_report_number: string | null
+          reference_id: string
+          scammer_contact: string | null
+          status: string
+          transaction_hash: string | null
+          updated_at: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          amount_lost: string
+          country: string
+          created_at?: string | null
+          crypto_address?: string | null
+          currency: string
+          date_of_incident: string
+          description: string
+          email: string
+          email_sent?: boolean | null
+          evidence_files?: string | null
+          exchange_notified?: boolean | null
+          fraud_type: string
+          full_name: string
+          id?: string
+          ip_address?: string | null
+          phone: string
+          police_report_filed?: boolean | null
+          police_report_number?: string | null
+          reference_id: string
+          scammer_contact?: string | null
+          status?: string
+          transaction_hash?: string | null
+          updated_at?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          amount_lost?: string
+          country?: string
+          created_at?: string | null
+          crypto_address?: string | null
+          currency?: string
+          date_of_incident?: string
+          description?: string
+          email?: string
+          email_sent?: boolean | null
+          evidence_files?: string | null
+          exchange_notified?: boolean | null
+          fraud_type?: string
+          full_name?: string
+          id?: string
+          ip_address?: string | null
+          phone?: string
+          police_report_filed?: boolean | null
+          police_report_number?: string | null
+          reference_id?: string
+          scammer_contact?: string | null
+          status?: string
+          transaction_hash?: string | null
+          updated_at?: string | null
+          user_agent?: string | null
         }
         Relationships: []
       }
