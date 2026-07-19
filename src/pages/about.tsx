@@ -77,7 +77,7 @@ export default function AboutPage() {
                 </div>
                 <div className="relative h-64 md:h-80 rounded-lg overflow-hidden shadow-xl">
                   {/* You can ask the user to upload an image for this section */}
-                  <Image src="https://images.unsplash.com/photo-1639754390422-a97d07219757?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="CipherTrace Mission Abstract" layout="fill" objectFit="cover" />
+                  <Image src="https://images.unsplash.com/photo-1639754390422-a97d07219757?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="CipherStracers Mission Abstract" layout="fill" objectFit="cover" />
                    <div className="absolute inset-0 bg-blue-600 opacity-30"></div>
                 </div>
               </div>
