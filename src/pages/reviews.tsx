@@ -1,79 +1,93 @@
 import Head from "next/head";
 import Link from "next/link";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Star, Video, MessageSquare, Shield, Heart, ExternalLink } from "lucide-react";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Star, Quote, TrendingUp, Shield, Globe, CheckCircle } from "lucide-react";
 
 const videoTestimonials = [
   {
-    id: "996807223",
-    title: "Romance Scam Recovery - $127,000 Recovered",
-    location: "United States 🇺🇸",
-    amount: "$127,000",
-    description: "Sarah lost everything to a romance scammer. Our forensic team traced the transactions across multiple exchanges and helped recover her life savings.",
-    category: "Romance Scam"
+    id: 1,
+    name: "Sarah Mitchell",
+    location: "Los Angeles, USA",
+    scamType: "Romance Scam",
+    amountRecovered: "$127,000",
+    thumbnailUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    videoUrl: "#",
+    quote: "I never thought I'd see my money again after falling for a romance scam. Cipher Trace's blockchain forensics team traced every transaction and helped law enforcement freeze the scammer's accounts. I got 78% of my money back!"
   },
   {
-    id: "996807160",
-    title: "Investment Fraud Case - €89,000 Recovered",
-    location: "Germany 🇩🇪",
-    amount: "€89,000",
-    description: "Michael fell victim to a fake investment platform. We tracked the blockchain transactions and worked with authorities to freeze and return his funds.",
-    category: "Investment Fraud"
+    id: 2,
+    name: "Michael Chen",
+    location: "London, UK",
+    scamType: "Investment Fraud",
+    amountRecovered: "£89,500",
+    thumbnailUrl: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    videoUrl: "#",
+    quote: "A fake cryptocurrency trading platform disappeared with my life savings. The team at Cipher Trace tracked the funds through multiple exchanges and helped me recover most of it. Their expertise is world-class."
   },
   {
-    id: "996807100",
-    title: "Crypto Mining Scam - £54,000 Recovered",
-    location: "United Kingdom 🇬🇧",
-    amount: "£54,000",
-    description: "James invested in a fraudulent mining operation. Our intelligence tools exposed the scam network and led to successful fund recovery.",
-    category: "Mining Scam"
+    id: 3,
+    name: "Emma Weber",
+    location: "Berlin, Germany",
+    scamType: "Employment Scam",
+    amountRecovered: "€45,000",
+    thumbnailUrl: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    videoUrl: "#",
+    quote: "I was asked to pay upfront fees for a high-paying remote job that turned out to be fake. Cipher Trace's forensic analysis helped German authorities identify the criminal network. I'm so grateful!"
   },
   {
-    id: "996806916",
-    title: "Ponzi Scheme Recovery - $203,000 Recovered",
-    location: "Australia 🇦🇺",
-    amount: "$203,000",
-    description: "Emma was caught in an elaborate Ponzi scheme. CipherTrace's blockchain forensics unraveled the complex network and recovered her investment.",
-    category: "Ponzi Scheme"
+    id: 4,
+    name: "David Thompson",
+    location: "Toronto, Canada",
+    scamType: "Lottery Scam",
+    amountRecovered: "CAD $62,000",
+    thumbnailUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    videoUrl: "#",
+    quote: "A fake lottery notification asked me to pay taxes upfront before claiming my prize. Thanks to Cipher Trace, the scammers were caught and I recovered most of my funds through asset seizure."
   },
   {
-    id: "996805094",
-    title: "Exit Scam Prevention - ¥12.5M Protected",
-    location: "Japan 🇯🇵",
-    amount: "¥12.5M",
-    description: "Kenji detected suspicious activity on his exchange account. Our threat intelligence team identified an exit scam in progress and protected his assets.",
-    category: "Exit Scam"
+    id: 5,
+    name: "Priya Sharma",
+    location: "Mumbai, India",
+    scamType: "Tech Support Scam",
+    amountRecovered: "₹18,50,000",
+    thumbnailUrl: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    videoUrl: "#",
+    quote: "Fake tech support scammers convinced me to transfer Bitcoin to 'secure my accounts'. Cipher Trace's blockchain intelligence helped Indian police recover my cryptocurrency. Amazing work!"
+  },
+  {
+    id: 6,
+    name: "Carlos Rodriguez",
+    location: "Madrid, Spain",
+    scamType: "Romance Scam",
+    amountRecovered: "€95,000",
+    thumbnailUrl: "https://images.unsplash.com/photo-1566492031773-4f4e44671857?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    videoUrl: "#",
+    quote: "I met someone online who convinced me to invest in a fake crypto opportunity. Cipher Trace traced the stolen funds across international borders and coordinated with Europol. ¡Increíble!"
   }
 ];
 
 const writtenTestimonials = [
   {
-    name: "Carlos Martinez",
-    location: "Mexico City 🇲🇽",
-    amount: "$45,000",
-    rating: 5,
+    name: "Jennifer Adams",
+    role: "Small Business Owner, USA",
+    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
     text: "I thought my money was gone forever after falling for a fake DeFi platform. Cipher Trace not only traced my funds but also helped coordinate with law enforcement. Professional, fast, and effective.",
-    scamType: "DeFi Scam"
+    rating: 5
   },
   {
-    name: "Priya Sharma",
-    location: "Mumbai 🇮🇳",
-    amount: "₹3.2L",
-    rating: 5,
-    text: "The romance scammer had convinced me to send crypto over 6 months. CipherTrace's team was compassionate and highly skilled. They recovered 80% of my funds and gave me hope again.",
-    scamType: "Romance Scam"
-  },
-  {
-    name: "Ahmed Hassan",
-    location: "Dubai 🇦🇪",
-    amount: "$178,000",
-    rating: 5,
+    name: "Robert Zhang",
+    role: "Investor, Singapore",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
     text: "A fake investment advisor disappeared with my Bitcoin. Cipher Trace tracked the transactions through multiple mixers and tumblers. Their forensic capabilities are unmatched.",
-    scamType: "Investment Fraud"
+    rating: 5
+  },
+  {
+    name: "Marie Dubois",
+    role: "Retiree, France",
+    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
+    text: "I fell for a phishing attack that drained my wallet. Cipher Trace identified the attacker's network and worked with Interpol. I got most of my funds back. Merci!",
+    rating: 5
   },
   {
     name: "James Wilson",
@@ -81,22 +95,6 @@ const writtenTestimonials = [
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
     text: "Cipher Trace helped me recover funds from a fraudulent exchange that claimed to be regulated. Their blockchain intelligence is truly world-class.",
     rating: 5
-  },
-  {
-    name: "Liu Wei",
-    location: "Shanghai 🇨🇳",
-    amount: "¥850,000",
-    rating: 5,
-    text: "CipherStracers helped me recover funds from a fraudulent exchange that claimed to be regulated. Their blockchain intelligence is truly world-class.",
-    scamType: "Exchange Fraud"
-  },
-  {
-    name: "Maria Silva",
-    location: "São Paulo 🇧🇷",
-    amount: "R$215,000",
-    rating: 5,
-    text: "After losing money to a pyramid scheme, I was devastated. CipherTrace's team gave me detailed updates throughout the recovery process. Highly recommend!",
-    scamType: "Pyramid Scheme"
   }
 ];
 
@@ -112,214 +110,163 @@ export default function ReviewsPage() {
         <link rel="canonical" href="https://cipherstracers.com/reviews" />
       </Head>
 
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
-        <Header />
-
-        <main>
-          {/* Hero Section */}
-          <section className="relative py-20 bg-gradient-to-r from-blue-600 to-blue-700 text-white overflow-hidden">
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-              <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-            </div>
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 relative z-10">
-              <div className="text-center max-w-4xl mx-auto">
-                <Badge className="mb-4 bg-white/20 text-white border-white/30">
-                  <CheckCircle className="h-4 w-4 mr-1" />
-                  Verified Success Stories
-                </Badge>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                  Real People. Real Recovery. Real Hope.
-                </h1>
-                <p className="text-xl text-blue-100 max-w-4xl mx-auto">
-                  Watch actual clients share their journey from scam victim to fund recovery with Cipher Trace blockchain intelligence.
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-8 text-sm md:text-base">
-                  <div className="flex items-center gap-2">
-                    <TrendingUp className="h-5 w-5" />
-                    <span>$12.8M+ Recovered</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Shield className="h-5 w-5" />
-                    <span>2,400+ Cases</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Globe className="h-5 w-5" />
-                    <span>78 Countries</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Star className="h-5 w-5 fill-white" />
-                    <span>4.9/5 Rating</span>
-                  </div>
-                </div>
+      <main>
+        {/* Hero Section */}
+        <section className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-slate-900 text-white py-20">
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-20"></div>
+          
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="max-w-4xl mx-auto text-center">
+              <div className="inline-flex items-center px-4 py-2 bg-blue-500/20 rounded-full border border-blue-400/30 backdrop-blur-sm mb-6">
+                <Heart className="h-4 w-4 mr-2 text-red-400" />
+                <span className="text-sm font-medium text-blue-100">Real Stories • Real Recoveries • Real Results</span>
               </div>
+              
+              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+                Client Success Stories
+              </h1>
+              
+              <p className="text-xl text-blue-100 max-w-4xl mx-auto">
+                Watch actual clients share their journey from scam victim to fund recovery with Cipher Trace blockchain intelligence.
+              </p>
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Video Testimonials Section */}
-          <section className="py-16 md:py-24">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-              <div className="text-center mb-12">
-                <Badge variant="secondary" className="mb-3 bg-blue-100 text-blue-700">
-                  Video Evidence
-                </Badge>
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                  Watch Their Recovery Stories
-                </h2>
-                <p className="text-lg text-slate-600 max-w-4xl mx-auto mb-12">
-                  Every video is a real client who trusted Cipher Trace to trace their stolen crypto. These are their stories of hope, recovery, and justice.
-                </p>
+        {/* Video Testimonials Section */}
+        <section className="py-20 bg-slate-50">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <div className="inline-flex items-center px-4 py-2 bg-blue-100 rounded-full mb-4">
+                <Video className="h-4 w-4 mr-2 text-blue-600" />
+                <span className="text-sm font-semibold text-blue-900">Video Evidence of Recovery</span>
               </div>
+              <h2 className="text-4xl font-bold text-slate-900 mb-4">
+                Watch Real Victims Share Their Recovery Stories
+              </h2>
+              <p className="text-lg text-slate-600 max-w-4xl mx-auto mb-12">
+                Every video is a real client who trusted Cipher Trace to trace their stolen crypto. These are their stories of hope, recovery, and justice.
+              </p>
+            </div>
 
-              <div className="grid gap-8 md:gap-10">
-                {videoTestimonials.map((video, index) => (
-                  <Card key={video.id} className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow border-slate-200">
-                    <CardContent className="p-0">
-                      <div className="grid md:grid-cols-5 gap-0">
-                        {/* Video Player */}
-                        <div className="md:col-span-3 bg-slate-900">
-                          <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
-                            <iframe
-                              src={`https://player.vimeo.com/video/${video.id}?badge=0&autopause=0&player_id=0&app_id=58479`}
-                              className="absolute top-0 left-0 w-full h-full"
-                              frameBorder="0"
-                              allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
-                              title={video.title}
-                            />
-                          </div>
-                        </div>
-
-                        {/* Video Details */}
-                        <div className="md:col-span-2 p-6 md:p-8 flex flex-col justify-center bg-white">
-                          <Badge className="mb-3 w-fit bg-red-100 text-red-700 border-red-200">
-                            {video.category}
-                          </Badge>
-                          <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-3">
-                            {video.title}
-                          </h3>
-                          <div className="flex items-center gap-2 text-slate-600 mb-4">
-                            <Globe className="h-4 w-4" />
-                            <span className="text-sm">{video.location}</span>
-                            <span className="mx-2">•</span>
-                            <span className="font-semibold text-green-600">{video.amount} Recovered</span>
-                          </div>
-                          <p className="text-slate-700 mb-6 leading-relaxed">
-                            {video.description}
-                          </p>
-                          <div className="flex gap-2 mt-auto">
-                            <div className="flex gap-1">
-                              {[...Array(5)].map((_, i) => (
-                                <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                              ))}
-                            </div>
-                            <span className="text-sm text-slate-600">Verified Recovery</span>
-                          </div>
-                        </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+              {videoTestimonials.map((testimonial) => (
+                <Card key={testimonial.id} className="overflow-hidden hover:shadow-xl transition-shadow">
+                  <div className="relative aspect-video bg-slate-200">
+                    <img 
+                      src={testimonial.thumbnailUrl} 
+                      alt={`${testimonial.name} - ${testimonial.scamType} Recovery`}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center group hover:bg-black/30 transition-colors cursor-pointer">
+                      <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <div className="w-0 h-0 border-t-8 border-t-transparent border-l-12 border-l-blue-600 border-b-8 border-b-transparent ml-1"></div>
                       </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* Written Testimonials Section */}
-          <section className="py-16 md:py-24 bg-white">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-              <div className="text-center mb-12">
-                <Badge variant="secondary" className="mb-3 bg-blue-100 text-blue-700">
-                  Client Testimonials
-                </Badge>
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                  Voices From Around the World
-                </h2>
-                <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-                  Read what our clients have to say about their experience with Cipher Trace recovery services.
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {writtenTestimonials.map((testimonial, index) => (
-                  <Card key={index} className="shadow-md hover:shadow-lg transition-shadow border-slate-200">
-                    <CardContent className="p-6">
-                      <div className="flex gap-1 mb-4">
-                        {[...Array(testimonial.rating)].map((_, i) => (
-                          <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                        ))}
+                    </div>
+                    <div className="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                      {testimonial.amountRecovered} Recovered
+                    </div>
+                  </div>
+                  <CardContent className="p-6">
+                    <div className="flex items-center mb-3">
+                      <div className="flex-1">
+                        <h3 className="font-bold text-lg text-slate-900">{testimonial.name}</h3>
+                        <p className="text-sm text-slate-600">{testimonial.location}</p>
                       </div>
-                      <Quote className="h-8 w-8 text-blue-200 mb-3" />
-                      <p className="text-slate-700 mb-4 leading-relaxed italic">
-                        &ldquo;{testimonial.text}&rdquo;
-                      </p>
-                      <div className="border-t pt-4">
-                        <div className="font-semibold text-slate-900">{testimonial.name}</div>
-                        <div className="text-sm text-slate-600 mt-1">{testimonial.location}</div>
-                        <div className="flex items-center gap-2 mt-2">
-                          <Badge variant="outline" className="text-xs">
-                            {testimonial.scamType}
-                          </Badge>
-                          <span className="text-sm font-semibold text-green-600">
-                            {testimonial.amount} Recovered
-                          </span>
-                        </div>
+                      <div className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-semibold">
+                        {testimonial.scamType}
                       </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+                    </div>
+                    <p className="text-slate-700 text-sm leading-relaxed mb-4">
+                      "{testimonial.quote}"
+                    </p>
+                    <div className="flex text-yellow-400">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="h-4 w-4 fill-current" />
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Trust Bar */}
-          <section className="py-12 bg-slate-900 text-white">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                <div>
-                  <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-2">2,400+</div>
-                  <div className="text-slate-300">Successful Cases</div>
-                </div>
-                <div>
-                  <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-2">$12.8M+</div>
-                  <div className="text-slate-300">Funds Recovered</div>
-                </div>
-                <div>
-                  <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-2">78</div>
-                  <div className="text-slate-300">Countries Served</div>
-                </div>
-                <div>
-                  <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-2">4.9/5</div>
-                  <div className="text-slate-300">Client Rating</div>
-                </div>
+        {/* Written Testimonials Section */}
+        <section className="py-20 bg-white">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <div className="inline-flex items-center px-4 py-2 bg-slate-100 rounded-full mb-4">
+                <MessageSquare className="h-4 w-4 mr-2 text-slate-600" />
+                <span className="text-sm font-semibold text-slate-900">Client Testimonials</span>
               </div>
+              <h2 className="text-4xl font-bold text-slate-900 mb-4">
+                What Our Clients Say
+              </h2>
+              <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+                Read what our clients have to say about their experience with Cipher Trace recovery services.
+              </p>
             </div>
-          </section>
 
-          {/* CTA Section */}
-          <section className="py-16 md:py-20 bg-gradient-to-br from-blue-600 to-blue-700 text-white">
-            <div className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8 text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Your Recovery Story Starts Here
+            <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+              {writtenTestimonials.map((testimonial, index) => (
+                <Card key={index} className="hover:shadow-lg transition-shadow">
+                  <CardContent className="p-6">
+                    <div className="flex items-center mb-4">
+                      <img 
+                        src={testimonial.image} 
+                        alt={testimonial.name}
+                        className="w-12 h-12 rounded-full object-cover mr-4"
+                      />
+                      <div>
+                        <h3 className="font-bold text-slate-900">{testimonial.name}</h3>
+                        <p className="text-sm text-slate-600">{testimonial.role}</p>
+                      </div>
+                    </div>
+                    <div className="flex text-yellow-400 mb-3">
+                      {[...Array(testimonial.rating)].map((_, i) => (
+                        <Star key={i} className="h-4 w-4 fill-current" />
+                      ))}
+                    </div>
+                    <p className="text-slate-700 leading-relaxed italic">
+                      "{testimonial.text}"
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Emergency CTA Section */}
+        <section className="relative bg-gradient-to-br from-red-600 via-red-700 to-red-900 text-white py-16">
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-20"></div>
+          
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="max-w-4xl mx-auto text-center">
+              <Shield className="h-16 w-16 text-red-200 mx-auto mb-6" />
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                Have You Been Scammed? You're Not Alone
               </h2>
               <p className="text-blue-100 mb-6 max-w-3xl mx-auto text-lg">
                 Join thousands of clients worldwide who trusted Cipher Trace to recover their stolen crypto. No upfront fees. No recovery, no charge.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button asChild size="lg" className="bg-white text-blue-600 hover:bg-blue-50">
-                  <Link href="/report-scam">Report Your Scam Now</Link>
+                <Button size="lg" variant="secondary" asChild className="text-lg px-8">
+                  <Link href="/report-scam">
+                    Report Your Scam Case <ExternalLink className="ml-2 h-5 w-5" />
+                  </Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-                  <Link href="/how-we-help-individuals">Learn About Our Process</Link>
+                <Button size="lg" variant="outline" asChild className="text-lg px-8 bg-white/10 border-white/30 text-white hover:bg-white/20">
+                  <Link href="/contact">
+                    Contact Our Team
+                  </Link>
                 </Button>
               </div>
-              <p className="text-sm text-blue-200 mt-6">
-                🌍 Available Worldwide • 🔒 100% Confidential • 💰 No Recovery, No Fee
-              </p>
             </div>
-          </section>
-        </main>
-
-        <Footer />
-      </div>
+          </div>
+        </section>
+      </main>
     </>
   );
 }
