@@ -1,4 +1,4 @@
- 
+/* eslint-disable @typescript-eslint/no-empty-object-type */
 export type Json =
   | string
   | number
@@ -102,6 +102,50 @@ export type Database = {
         }
         Relationships: []
       }
+      case_status_updates: {
+        Row: {
+          created_at: string | null
+          fraud_report_id: string
+          id: string
+          is_visible_to_client: boolean | null
+          new_status: string
+          previous_status: string | null
+          reference_id: string
+          update_note: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          fraud_report_id: string
+          id?: string
+          is_visible_to_client?: boolean | null
+          new_status: string
+          previous_status?: string | null
+          reference_id: string
+          update_note?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          fraud_report_id?: string
+          id?: string
+          is_visible_to_client?: boolean | null
+          new_status?: string
+          previous_status?: string | null
+          reference_id?: string
+          update_note?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "case_status_updates_fraud_report_id_fkey"
+            columns: ["fraud_report_id"]
+            isOneToOne: false
+            referencedRelation: "fraud_reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contact_submissions: {
         Row: {
           company: string | null
@@ -147,6 +191,51 @@ export type Database = {
           subject?: string
           updated_at?: string | null
           user_agent?: string | null
+        }
+        Relationships: []
+      }
+      email_logs: {
+        Row: {
+          body: string
+          created_at: string | null
+          email_type: string
+          error_message: string | null
+          id: string
+          recipient_email: string
+          record_id: string
+          record_type: string
+          reference_id: string | null
+          sent_at: string | null
+          status: string
+          subject: string
+        }
+        Insert: {
+          body: string
+          created_at?: string | null
+          email_type: string
+          error_message?: string | null
+          id?: string
+          recipient_email: string
+          record_id: string
+          record_type: string
+          reference_id?: string | null
+          sent_at?: string | null
+          status?: string
+          subject: string
+        }
+        Update: {
+          body?: string
+          created_at?: string | null
+          email_type?: string
+          error_message?: string | null
+          id?: string
+          recipient_email?: string
+          record_id?: string
+          record_type?: string
+          reference_id?: string | null
+          sent_at?: string | null
+          status?: string
+          subject?: string
         }
         Relationships: []
       }
@@ -376,7 +465,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_case_timeline: {
+        Args: { case_reference_id: string }
+        Returns: {
+          event_description: string
+          event_type: string
+          status: string
+          update_time: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
