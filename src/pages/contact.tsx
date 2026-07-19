@@ -68,6 +68,22 @@ Submitted: ${new Date().toLocaleString()}
       const result = await response.json();
 
       if (result.success) {
+        // Send confirmation email to client
+        await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            access_key: web3formsKey,
+            subject: "Confirmation: Your Message to CipherStracers",
+            from_name: "CipherStracers Support",
+            email: "support@cipherstracers.com",
+            message: `Dear ${name},\n\nThank you for contacting CipherStracers. We have received your message and will respond within 24-48 hours.\n\nYour message details:\nSubject: ${subject}\n\nOur team is reviewing your inquiry and will get back to you at ${email} as soon as possible.\n\nBest regards,\nCipherStracers Team\nsupport@cipherstracers.com`,
+            to_email: email
+          }),
+        });
+
         const payload = {
           id: crypto.randomUUID(),
           name,

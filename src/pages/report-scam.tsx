@@ -238,6 +238,22 @@ Reference ID: ${newReferenceId}
       const result = await response.json();
 
       if (result.success) {
+        // Send confirmation email to client
+        await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            access_key: web3formsKey,
+            subject: `Fraud Case Confirmation - Reference ID: ${newReferenceId}`,
+            from_name: "CipherStracers Support",
+            email: "support@cipherstracers.com",
+            message: `Dear ${formData.fullName},\n\nThank you for submitting your fraud case report to CipherStracers.\n\nYour Case Reference ID: ${newReferenceId}\n\nPlease save this reference ID for tracking your case status.\n\nWhat happens next:\n✓ Our blockchain forensics team will review your case within 24-48 hours\n✓ We will analyze the blockchain transactions and evidence you provided\n✓ You will receive an email at ${formData.email} with our findings and recovery options\n✓ No upfront fees - we only charge if we successfully recover your funds\n\nCase Summary:\nFraud Type: ${formData.fraudType}\nAmount Lost: ${formData.amountLost} ${formData.currency}\nDate of Incident: ${formData.dateOfIncident}\n\nIf you have any questions, please contact us at support@cipherstracers.com or call +1 (214) 689-9293.\n\nBest regards,\nCipherStracers Fraud Investigation Team\nsupport@cipherstracers.com`,
+            to_email: formData.email
+          }),
+        });
+
         // Save to localStorage as backup with reference ID
         const payload = {
           id: crypto.randomUUID(),
