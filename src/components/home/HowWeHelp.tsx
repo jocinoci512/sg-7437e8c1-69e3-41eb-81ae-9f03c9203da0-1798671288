@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -48,7 +47,7 @@ export default function HowWeHelp() {
           </h2>
           <p className="text-lg text-slate-600 max-w-3xl mx-auto">
             Whether you're a victim of crypto fraud or want to protect your investments, 
-            CipherTrace provides the tools and expertise to secure your digital assets.
+            CipherStracers provides the tools and expertise to secure your digital assets.
           </p>
         </div>
 
