@@ -19,7 +19,7 @@ const caseStudies = [
     duration: "47 days",
     status: "Recovered",
     dateRange: "Jan 2024 - Mar 2024",
-    overview: "Victim met scammer on dating app, lost $127K over 6 months through multiple crypto transfers. CipherStracers tracked funds across 8 exchanges and 3 countries.",
+    overview: "Victim met scammer on dating app, lost $127K over 6 months through multiple crypto transfers. Cipher Trace tracked funds across 8 exchanges and 3 countries.",
     challenge: "Funds were split across multiple wallets and exchanges, with some sent through privacy coins (Monero). The scammer used sophisticated layering techniques.",
     approach: [
       "Analyzed all transaction IDs and wallet addresses provided by victim",
@@ -144,13 +144,13 @@ export default function CaseStudiesPage() {
   return (
     <>
       <Head>
-        <title>CipherStracers Case Studies | Real-World Blockchain Intelligence Success Stories</title>
-        <meta name="description" content="Explore real-world case studies showcasing how CipherStracers' blockchain intelligence helped solve major cryptocurrency crimes, from darknet markets to ransomware attacks." />
-        <meta name="keywords" content="CipherStracers case studies, blockchain forensics examples, crypto crime investigation, cryptocurrency tracing success stories" />
-        <meta property="og:title" content="CipherStracers Case Studies | Proven Blockchain Intelligence" />
+        <title>Cipher Trace Case Studies | Real-World Blockchain Intelligence Success Stories</title>
+        <meta name="description" content="Explore real-world case studies showcasing how Cipher Trace's blockchain intelligence helped solve major cryptocurrency crimes, from darknet markets to ransomware attacks." />
+        <meta name="keywords" content="Cipher Trace case studies, blockchain forensics examples, crypto crime investigation, cryptocurrency tracing success stories" />
+        <meta property="og:title" content="Cipher Trace Case Studies | Proven Blockchain Intelligence" />
         <meta property="og:description" content="Real success stories of how our blockchain analytics helped law enforcement and businesses combat crypto crime." />
         <meta property="og:url" content="https://cipherstracers.com/case-studies" />
-        <meta property="og:site_name" content="CipherStracers" />
+        <meta property="og:site_name" content="Cipher Trace" />
         <link rel="canonical" href="https://cipherstracers.com/case-studies" />
       </Head>
 
@@ -174,7 +174,7 @@ export default function CaseStudiesPage() {
                   Case Studies: How We Recover Stolen Crypto
                 </h1>
                 <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                  Discover how CipherStracers' advanced blockchain intelligence has helped law enforcement agencies, financial institutions, and businesses solve complex cryptocurrency crimes worldwide.
+                  Discover how Cipher Trace's advanced blockchain intelligence has helped law enforcement agencies, financial institutions, and businesses solve complex cryptocurrency crimes worldwide.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-8 text-sm">
                   <div className="flex items-center gap-2">

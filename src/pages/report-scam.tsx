@@ -247,9 +247,9 @@ Reference ID: ${newReferenceId}
           body: JSON.stringify({
             access_key: web3formsKey,
             subject: `Fraud Case Confirmation - Reference ID: ${newReferenceId}`,
-            from_name: "CipherStracers Support",
+            from_name: "Cipher Trace Support",
             email: "support@cipherstracers.com",
-            message: `Dear ${formData.fullName},\n\nThank you for submitting your fraud case report to CipherStracers.\n\nYour Case Reference ID: ${newReferenceId}\n\nPlease save this reference ID for tracking your case status.\n\nWhat happens next:\n✓ Our blockchain forensics team will review your case within 24-48 hours\n✓ We will analyze the blockchain transactions and evidence you provided\n✓ You will receive an email at ${formData.email} with our findings and recovery options\n✓ No upfront fees - we only charge if we successfully recover your funds\n\nCase Summary:\nFraud Type: ${formData.fraudType}\nAmount Lost: ${formData.amountLost} ${formData.currency}\nDate of Incident: ${formData.dateOfIncident}\n\nIf you have any questions, please contact us at support@cipherstracers.com or call +1 (214) 689-9293.\n\nBest regards,\nCipherStracers Fraud Investigation Team\nsupport@cipherstracers.com`,
+            message: `Dear ${formData.fullName},\n\nThank you for submitting your fraud case report to Cipher Trace.\n\nYour Case Reference ID: ${newReferenceId}\n\nPlease save this reference ID for tracking your case status.\n\nWhat happens next:\n✓ Our blockchain forensics team will review your case within 24-48 hours\n✓ We will analyze the blockchain transactions and evidence you provided\n✓ You will receive an email at ${formData.email} with our findings and recovery options\n✓ No upfront fees - we only charge if we successfully recover your funds\n\nCase Summary:\nFraud Type: ${formData.fraudType}\nAmount Lost: ${formData.amountLost} ${formData.currency}\nDate of Incident: ${formData.dateOfIncident}\n\nIf you have any questions, please contact us at support@cipherstracers.com or call +1 (214) 689-9293.\n\nBest regards,\nCipher Trace Fraud Investigation Team\nsupport@cipherstracers.com`,
             to_email: formData.email
           }),
         });
@@ -302,14 +302,14 @@ Reference ID: ${newReferenceId}
   return (
     <>
       <Head>
-        <title>Report a Crypto Scam | CipherStracers Fraud Case Submission</title>
-        <meta name="description" content="Report your cryptocurrency fraud case to CipherStracers. Our blockchain forensics team will investigate and help recover your stolen crypto assets." />
+        <title>Report a Crypto Scam | Cipher Trace Fraud Case Submission</title>
+        <meta name="description" content="Report your cryptocurrency fraud case to Cipher Trace. Our blockchain forensics team will investigate and help recover your stolen crypto assets." />
         <meta name="keywords" content="report crypto scam, cryptocurrency fraud report, blockchain forensics case, crypto recovery service, stolen crypto recovery, fraud investigation" />
-        <meta property="og:title" content="Report a Crypto Scam | CipherStracers Fraud Investigation" />
+        <meta property="og:title" content="Report a Crypto Scam | Cipher Trace Fraud Investigation" />
         <meta property="og:description" content="Submit your crypto fraud case securely. Our forensic team provides 24-48 hour response with no upfront fees." />
         <meta property="og:url" content="https://cipherstracers.com/report-scam" />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="CipherStracers" />
+        <meta property="og:site_name" content="Cipher Trace" />
         <link rel="canonical" href="https://cipherstracers.com/report-scam" />
       </Head>
 

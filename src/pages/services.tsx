@@ -70,13 +70,13 @@ export default function ServicesPage() {
   return (
     <>
       <Head>
-        <title>CipherTracers Services | AML, Forensics, Threat Intelligence</title>
-        <meta name="description" content="Explore CipherTracers' comprehensive suite of services: Cryptocurrency AML Compliance (Sentry, Traveler), Blockchain Forensics (Inspector), Threat Intelligence (Armada), De-Anonymization, and Ransomware Detection." />
-        <meta name="keywords" content="CipherTracers services, AML Sentry, Traveler FATF, Blockchain Inspector, Armada threat intelligence, crypto de-anonymization, ransomware detection" />
-        <meta property="og:title" content="CipherTracers Services | Advanced Blockchain Security Solutions" />
+        <title>Cipher Trace Services | AML, Forensics, Threat Intelligence</title>
+        <meta name="description" content="Explore Cipher Trace's comprehensive suite of services: Cryptocurrency AML Compliance (Sentry, Traveler), Blockchain Forensics (Inspector), Threat Intelligence (Armada), De-Anonymization, and Ransomware Detection." />
+        <meta name="keywords" content="Cipher Trace services, AML Sentry, Traveler FATF, Blockchain Inspector, Armada threat intelligence, crypto de-anonymization, ransomware detection" />
+        <meta property="og:title" content="Cipher Trace Services | Advanced Blockchain Security Solutions" />
         <meta property="og:description" content="Empowering businesses and individuals with cutting-edge tools for crypto AML, forensics, and threat intelligence." />
         <meta property="og:url" content="https://cipherstracers.com/services" />
-        <meta property="og:site_name" content="CipherTracers" />
+        <meta property="og:site_name" content="Cipher Trace" />
         <link rel="canonical" href="https://cipherstracers.com/services" />
       </Head>
 
@@ -89,7 +89,7 @@ export default function ServicesPage() {
             <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
               <Badge variant="secondary" className="mb-4 bg-white/20 text-white border-white/30">Our Services</Badge>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                CipherStracers Solutions
+                Cipher Trace Solutions
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
                 Industry-leading blockchain intelligence and AML compliance tools for financial institutions, exchanges, and law enforcement.

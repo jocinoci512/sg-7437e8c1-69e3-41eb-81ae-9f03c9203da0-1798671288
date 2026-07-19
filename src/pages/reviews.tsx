@@ -56,7 +56,7 @@ const writtenTestimonials = [
     location: "Mexico City 🇲🇽",
     amount: "$45,000",
     rating: 5,
-    text: "I thought my money was gone forever after falling for a fake DeFi platform. CipherStracers not only traced my funds but also helped coordinate with law enforcement. Professional, fast, and effective.",
+    text: "I thought my money was gone forever after falling for a fake DeFi platform. Cipher Trace not only traced my funds but also helped coordinate with law enforcement. Professional, fast, and effective.",
     scamType: "DeFi Scam"
   },
   {
@@ -72,7 +72,7 @@ const writtenTestimonials = [
     location: "Dubai 🇦🇪",
     amount: "$178,000",
     rating: 5,
-    text: "A fake investment advisor disappeared with my Bitcoin. CipherStracers tracked the transactions through multiple mixers and tumblers. Their forensic capabilities are unmatched.",
+    text: "A fake investment advisor disappeared with my Bitcoin. Cipher Trace tracked the transactions through multiple mixers and tumblers. Their forensic capabilities are unmatched.",
     scamType: "Investment Fraud"
   },
   {
@@ -80,7 +80,7 @@ const writtenTestimonials = [
     location: "Paris 🇫🇷",
     amount: "€62,000",
     rating: 5,
-    text: "I fell for a phishing attack that drained my wallet. CipherStracers identified the attacker's network and worked with Interpol. I got most of my funds back. Merci!",
+    text: "Cipher Trace helped me recover funds from a fraudulent exchange that claimed to be regulated. Their blockchain intelligence is truly world-class.",
     scamType: "Phishing Attack"
   },
   {
@@ -105,11 +105,11 @@ export default function ReviewsPage() {
   return (
     <>
       <Head>
-        <title>Client Success Stories & Video Reviews | CipherStracers Recovery Evidence</title>
-        <meta name="description" content="Watch real video testimonials from crypto scam victims who recovered their funds with CipherStracers blockchain forensics. Proof of successful fund recovery across 85+ countries." />
-        <meta name="keywords" content="crypto recovery testimonials, blockchain forensics reviews, scam recovery proof, CipherStracers success stories, video evidence recovery" />
-        <meta property="og:title" content="Real Recovery Stories | CipherStracers Client Reviews" />
-        <meta property="og:description" content="Video proof: Real clients sharing their successful fund recovery journey with CipherStracers blockchain intelligence." />
+        <title>Client Success Stories & Video Reviews | Cipher Trace Recovery Evidence</title>
+        <meta name="description" content="Watch real video testimonials from crypto scam victims who recovered their funds with Cipher Trace blockchain forensics. Proof of successful fund recovery across 85+ countries." />
+        <meta name="keywords" content="crypto recovery testimonials, blockchain forensics reviews, scam recovery proof, Cipher Trace success stories, video evidence recovery" />
+        <meta property="og:title" content="Real Recovery Stories | Cipher Trace Client Reviews" />
+        <meta property="og:description" content="Video proof: Real clients sharing their successful fund recovery journey with Cipher Trace blockchain intelligence." />
         <link rel="canonical" href="https://cipherstracers.com/reviews" />
       </Head>
 
@@ -133,7 +133,7 @@ export default function ReviewsPage() {
                   Real People. Real Recovery. Real Hope.
                 </h1>
                 <p className="text-xl text-blue-100 max-w-4xl mx-auto">
-                  Watch actual clients share their journey from scam victim to fund recovery with CipherStracers blockchain intelligence.
+                  Watch actual clients share their journey from scam victim to fund recovery with Cipher Trace blockchain intelligence.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-8 text-sm md:text-base">
                   <div className="flex items-center gap-2">
@@ -168,7 +168,7 @@ export default function ReviewsPage() {
                   Watch Their Recovery Stories
                 </h2>
                 <p className="text-lg text-slate-600 max-w-4xl mx-auto mb-12">
-                  Every video is a real client who trusted CipherStracers to trace their stolen crypto. These are their stories of hope, recovery, and justice.
+                  Every video is a real client who trusted Cipher Trace to trace their stolen crypto. These are their stories of hope, recovery, and justice.
                 </p>
               </div>
 
@@ -235,7 +235,7 @@ export default function ReviewsPage() {
                   Voices From Around the World
                 </h2>
                 <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-                  Read what our clients have to say about their experience with CipherStracers recovery services.
+                  Read what our clients have to say about their experience with Cipher Trace recovery services.
                 </p>
               </div>
 
@@ -302,7 +302,7 @@ export default function ReviewsPage() {
                 Your Recovery Story Starts Here
               </h2>
               <p className="text-blue-100 mb-6 max-w-3xl mx-auto text-lg">
-                Join thousands of clients worldwide who trusted CipherStracers to recover their stolen crypto. No upfront fees. No recovery, no charge.
+                Join thousands of clients worldwide who trusted Cipher Trace to recover their stolen crypto. No upfront fees. No recovery, no charge.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button asChild size="lg" className="bg-white text-blue-600 hover:bg-blue-50">

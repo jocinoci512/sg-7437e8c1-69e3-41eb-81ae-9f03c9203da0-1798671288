@@ -36,10 +36,10 @@ export default function HomePage() {
   return (
     <>
       <Head>
-        <title>CipherStracers | Secure Your Crypto Future with Blockchain Intelligence</title>
-        <meta name="description" content="World-class blockchain intelligence to combat fraud and protect your crypto assets. Recover from scams with CipherStracers forensic tools and AML compliance solutions." />
-        <meta name="keywords" content="CipherStracers, blockchain intelligence, crypto security, AML compliance, cryptocurrency forensics, scam recovery, Mastercard crypto, blockchain analytics" />
-        <meta property="og:title" content="CipherStracers: Securing Your Crypto Future" />
+        <title>Cipher Trace | Secure Your Crypto Future with Blockchain Intelligence</title>
+        <meta name="description" content="World-class blockchain intelligence to combat fraud and protect your crypto assets. Recover from scams with Cipher Trace forensic tools and AML compliance solutions." />
+        <meta name="keywords" content="Cipher Trace, blockchain intelligence, crypto security, AML compliance, cryptocurrency forensics, scam recovery, Mastercard crypto, blockchain analytics" />
+        <meta property="og:title" content="Cipher Trace: Securing Your Crypto Future" />
         <meta property="og:description" content="Leading blockchain intelligence platform for crypto security, scam recovery, and AML compliance. A Mastercard Company." />
         <meta property="og:url" content="https://cipherstracers.com" />
         <meta property="og:type" content="website" />
@@ -69,7 +69,7 @@ export default function HomePage() {
                   Real Clients. Real Recovery. Real Hope.
                 </h2>
                 <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-                  Watch actual clients share their journey from scam victim to successful fund recovery with CipherStracers blockchain forensics.
+                  Watch actual clients share their journey from scam victim to successful fund recovery with Cipher Trace blockchain forensics.
                 </p>
               </div>
 
