@@ -76,12 +76,11 @@ const writtenTestimonials = [
     scamType: "Investment Fraud"
   },
   {
-    name: "Sophie Laurent",
-    location: "Paris 🇫🇷",
-    amount: "€62,000",
-    rating: 5,
+    name: "James Wilson",
+    role: "Investment Manager, UK",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
     text: "Cipher Trace helped me recover funds from a fraudulent exchange that claimed to be regulated. Their blockchain intelligence is truly world-class.",
-    scamType: "Phishing Attack"
+    rating: 5
   },
   {
     name: "Liu Wei",
