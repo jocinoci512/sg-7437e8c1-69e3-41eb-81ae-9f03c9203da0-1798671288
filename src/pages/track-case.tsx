@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Link from "next/link";
 import { useState } from "react";
 import { Search, AlertCircle, CheckCircle, Clock, FileText, Shield, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
