@@ -383,8 +383,8 @@ export default function HowWeHelpIndividualsPage() {
                     <h3 className="text-lg font-bold text-slate-900 mb-2">Priority Email</h3>
                     <p className="text-slate-600 mb-4">Fast-track your case with our priority email</p>
                     <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50 w-full" asChild>
-                      <Link href="mailto:emergency@ciphertracers.com">
-                        emergency@ciphertracers.com
+                      <Link href="mailto:support@cipherstracers.com">
+                        support@cipherstracers.com
                       </Link>
                     </Button>
                   </CardContent>

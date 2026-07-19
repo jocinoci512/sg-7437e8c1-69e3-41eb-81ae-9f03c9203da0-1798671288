@@ -2,7 +2,7 @@ import { GetServerSideProps } from "next";
 import fs from "fs";
 import path from "path";
 
-const SITE_URL = "https://ciphertracers.com";
+const baseUrl = "https://cipherstracers.com";
 
 interface SitemapPage {
   url: string;
@@ -50,7 +50,7 @@ const getBlogPosts = (): SitemapPage[] => {
         const slug = file.replace(/\.(html|md)$/, "");
 
         return {
-          url: `${SITE_URL}/blog/${slug}`,
+          url: `${baseUrl}/blog/${slug}`,
           lastmod: stats.mtime.toISOString(),
           changefreq: "monthly" as const,
           priority: 0.7,
@@ -69,55 +69,55 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   // Define static pages with their SEO metadata
   const staticPages: SitemapPage[] = [
     {
-      url: `${SITE_URL}/`,
+      url: `${baseUrl}/`,
       lastmod: currentDate,
       changefreq: "daily",
       priority: 1.0,
     },
     {
-      url: `${SITE_URL}/about`,
+      url: `${baseUrl}/about`,
       lastmod: currentDate,
       changefreq: "monthly",
       priority: 0.8,
     },
     {
-      url: `${SITE_URL}/services`,
+      url: `${baseUrl}/services`,
       lastmod: currentDate,
       changefreq: "monthly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/how-we-help-individuals`,
+      url: `${baseUrl}/how-we-help-individuals`,
       lastmod: currentDate,
       changefreq: "monthly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/resources`,
+      url: `${baseUrl}/resources`,
       lastmod: currentDate,
       changefreq: "weekly",
       priority: 0.7,
     },
     {
-      url: `${SITE_URL}/contact`,
+      url: `${baseUrl}/contact`,
       lastmod: currentDate,
       changefreq: "monthly",
       priority: 0.8,
     },
     {
-      url: `${SITE_URL}/report-scam`,
+      url: `${baseUrl}/report-scam`,
       lastmod: currentDate,
       changefreq: "monthly",
       priority: 1.0,
     },
     {
-      url: `${SITE_URL}/case-studies`,
+      url: `${baseUrl}/case-studies`,
       lastmod: currentDate,
       changefreq: "weekly",
       priority: 0.8,
     },
     {
-      url: `${SITE_URL}/reviews`,
+      url: `${baseUrl}/reviews`,
       lastmod: currentDate,
       changefreq: "weekly",
       priority: 0.8,

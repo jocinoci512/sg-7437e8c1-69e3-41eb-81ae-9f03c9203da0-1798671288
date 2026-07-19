@@ -19,7 +19,7 @@ export default function Footer() {
               Securing the crypto economy through world-class blockchain intelligence and AML compliance solutions.
             </p>
             <div className="flex space-x-4">
-              <Link href="https://twitter.com/CipherTrace" className="text-slate-400 hover:text-blue-400 transition-colors">
+              <Link href="https://twitter.com/CipherTracers" className="text-slate-400 hover:text-blue-400 transition-colors">
                 <Twitter className="h-5 w-5" />
                 <span className="sr-only">Twitter</span>
               </Link>
@@ -27,7 +27,7 @@ export default function Footer() {
                 <Linkedin className="h-5 w-5" />
                 <span className="sr-only">LinkedIn</span>
               </Link>
-              <Link href="mailto:contact@ciphertrace.com" className="text-slate-400 hover:text-blue-400 transition-colors">
+              <Link href="mailto:support@cipherstracers.com" className="text-slate-400 hover:text-blue-400 transition-colors">
                 <Mail className="h-5 w-5" />
                 <span className="sr-only">Email</span>
               </Link>

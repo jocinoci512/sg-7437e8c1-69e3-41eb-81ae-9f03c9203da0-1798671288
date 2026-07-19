@@ -39,9 +39,9 @@ export default function AboutPage() {
         <meta name="keywords" content="CipherTracers mission, Mastercard acquisition, blockchain security history, crypto compliance team" />
         <meta property="og:title" content="About CipherTracers | Our Mission & History" />
         <meta property="og:description" content="Protecting the blockchain economy by combating illicit finance while preserving privacy." />
-        <meta property="og:url" content="https://ciphertracers.com/about" />
+        <meta property="og:url" content="https://cipherstracers.com/about" />
         <meta property="og:site_name" content="CipherTracers" />
-        <link rel="canonical" href="https://ciphertracers.com/about" />
+        <link rel="canonical" href="https://cipherstracers.com/about" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">

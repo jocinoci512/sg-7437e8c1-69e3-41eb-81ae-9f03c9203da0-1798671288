@@ -41,10 +41,10 @@ export default function HomePage() {
         <meta name="keywords" content="CipherTrace, blockchain intelligence, crypto security, AML compliance, cryptocurrency forensics, scam recovery, Mastercard crypto, blockchain analytics" />
         <meta property="og:title" content="CipherTrace: Securing Your Crypto Future" />
         <meta property="og:description" content="Leading blockchain intelligence platform for crypto security, scam recovery, and AML compliance. A Mastercard Company." />
-        <meta property="og:url" content="https://ciphertracers.com" />
+        <meta property="og:url" content="https://cipherstracers.com" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://ciphertracers.com/og-image.jpg" />
-        <link rel="canonical" href="https://ciphertracers.com" />
+        <meta property="og:image" content="https://cipherstracers.com/og-image.jpg" />
+        <link rel="canonical" href="https://cipherstracers.com" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">

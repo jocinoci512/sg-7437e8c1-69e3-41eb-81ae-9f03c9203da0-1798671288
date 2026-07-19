@@ -47,7 +47,7 @@ Submitted: ${new Date().toLocaleString()}
       const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
       if (!web3formsKey) {
-        throw new Error("Email service not configured. Please contact support directly at contact@ciphertracers.com");
+        throw new Error("Email service not configured. Please contact support directly at support@cipherstracers.com");
       }
 
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -61,7 +61,7 @@ Submitted: ${new Date().toLocaleString()}
           from_name: name,
           email: email,
           message: emailContent,
-          to_email: "contact@ciphertracers.com"
+          to_email: "support@cipherstracers.com"
         }),
       });
 
@@ -94,7 +94,7 @@ Submitted: ${new Date().toLocaleString()}
       }
     } catch (err) {
       setSubmitting(false);
-      setError(err instanceof Error ? err.message : "Failed to send message. Please try again or email us directly at contact@ciphertracers.com");
+      setError(err instanceof Error ? err.message : "Failed to send message. Please try again or email us directly at support@cipherstracers.com");
       console.error("Contact form error:", err);
     }
   };
@@ -114,9 +114,9 @@ Submitted: ${new Date().toLocaleString()}
         <meta name="keywords" content="contact CipherTracers, crypto security support, blockchain analytics inquiry, report crypto scam, CipherTracers email" />
         <meta property="og:title" content="Contact CipherTracers | Secure Your Crypto Future" />
         <meta property="og:description" content="Reach out to our team for expert solutions in cryptocurrency intelligence and security." />
-        <meta property="og:url" content="https://ciphertracers.com/contact" />
+        <meta property="og:url" content="https://cipherstracers.com/contact" />
         <meta property="og:site_name" content="CipherTracers" />
-        <link rel="canonical" href="https://ciphertracers.com/contact" />
+        <link rel="canonical" href="https://cipherstracers.com/contact" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
@@ -293,8 +293,8 @@ Submitted: ${new Date().toLocaleString()}
                     </CardHeader>
                     <CardContent>
                       <p className="text-slate-700">For general inquiries, support, or partnership opportunities:</p>
-                      <a href="mailto:contact@ciphertracers.com" className="text-blue-600 hover:text-blue-700 font-medium text-lg break-all">
-                        contact@ciphertracers.com
+                      <a href="mailto:support@cipherstracers.com" className="text-blue-600 hover:text-blue-700 font-medium text-lg break-all">
+                        support@cipherstracers.com
                       </a>
                     </CardContent>
                   </Card>
