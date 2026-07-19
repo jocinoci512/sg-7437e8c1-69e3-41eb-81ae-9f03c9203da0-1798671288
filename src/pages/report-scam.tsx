@@ -752,7 +752,7 @@ Reference ID: ${newReferenceId}
                           <Label htmlFor="transactionIds">Transaction IDs/Hashes (one per line)</Label>
                           <Textarea
                             id="transactionIds"
-                            placeholder={"0x123abc...\n0x456def..."}
+                            placeholder="0x123abc..., 0x456def..."
                             value={formData.transactionIds}
                             onChange={(e) => updateField("transactionIds", e.target.value)}
                             className="mt-1 font-mono text-sm"
@@ -764,7 +764,7 @@ Reference ID: ${newReferenceId}
                           <Label htmlFor="scammerContact">Scammer Contact Information (email, phone, social media, etc.)</Label>
                           <Textarea
                             id="scammerContact"
-                            placeholder={"Email: scammer@fake.com\nTelegram: @scammer123\nWebsite: https://scam-site.com"}
+                            placeholder="Email: scammer@fake.com, Telegram: @scammer123, Website: https://scam-site.com"
                             value={formData.scammerContact}
                             onChange={(e) => updateField("scammerContact", e.target.value)}
                             className="mt-1"
