@@ -8,26 +8,95 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { Mail, MessageSquare, Send, Twitter, ExternalLink, AlertOctagon, Phone, MessageCircle, Smartphone } from "lucide-react";
+import { Mail, MessageSquare, Send, Twitter, ExternalLink, AlertOctagon, Phone, MessageCircle, Smartphone, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 export default function ContactPage() {
+  const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  // Validate individual fields
+  const validateField = (name: string, value: string) => {
+    const errors: Record<string, string> = {};
+    
+    if (name === "name" && value.trim().length < 2) {
+      errors.name = "Name must be at least 2 characters";
+    }
+    
+    if (name === "email") {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(value)) {
+        errors.email = "Please enter a valid email address";
+      }
+    }
+    
+    if (name === "subject" && value.trim().length < 3) {
+      errors.subject = "Subject must be at least 3 characters";
+    }
+    
+    if (name === "message" && value.trim().length < 10) {
+      errors.message = "Message must be at least 10 characters";
+    }
+    
+    return errors;
+  };
+
+  const handleFieldChange = (name: string, value: string) => {
+    // Clear field error when user starts typing
+    if (fieldErrors[name]) {
+      setFieldErrors(prev => {
+        const newErrors = { ...prev };
+        delete newErrors[name];
+        return newErrors;
+      });
+    }
+  };
+
+  const handleFieldBlur = (name: string, value: string) => {
+    // Validate on blur
+    const errors = validateField(name, value);
+    setFieldErrors(prev => ({ ...prev, ...errors }));
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
     setError("");
+    setFieldErrors({});
 
     const formData = new FormData(e.currentTarget);
     const name = String(formData.get("name") || "");
     const email = String(formData.get("email") || "");
     const subject = String(formData.get("subject") || "");
     const message = String(formData.get("message") || "");
+    const phone = String(formData.get("phone") || "");
+    const company = String(formData.get("company") || "");
+
+    // Validate all fields
+    const validationErrors = {
+      ...validateField("name", name),
+      ...validateField("email", email),
+      ...validateField("subject", subject),
+      ...validateField("message", message)
+    };
+
+    if (Object.keys(validationErrors).length > 0) {
+      setFieldErrors(validationErrors);
+      setSubmitting(false);
+      toast({
+        variant: "destructive",
+        title: "Validation Error",
+        description: "Please fix the errors in the form before submitting."
+      });
+      return;
+    }
 
     try {
       const emailContent = `
@@ -35,6 +104,8 @@ NEW CONTACT FORM SUBMISSION
 
 Name: ${name}
 Email: ${email}
+Phone: ${phone || "Not provided"}
+Company: ${company || "Not provided"}
 Subject: ${subject}
 
 Message:
@@ -50,6 +121,7 @@ Submitted: ${new Date().toLocaleString()}
         throw new Error("Email service not configured. Please contact support directly at support@cipherstracers.com");
       }
 
+      // Send email notification to support
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -67,51 +139,73 @@ Submitted: ${new Date().toLocaleString()}
 
       const result = await response.json();
 
-      if (result.success) {
-        // Send confirmation email to client
-        await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            access_key: web3formsKey,
-            subject: "Confirmation: Your Message to Cipher Trace",
-            from_name: "Cipher Trace Support",
-            email: "support@cipherstracers.com",
-            message: `Dear ${name},\n\nThank you for contacting Cipher Trace. We have received your message and will respond within 24-48 hours.\n\nYour message details:\nSubject: ${subject}\n\nOur team is reviewing your inquiry and will get back to you at ${email} as soon as possible.\n\nBest regards,\nCipher Trace Team\nsupport@cipherstracers.com`,
-            to_email: email
-          }),
-        });
+      if (!result.success) {
+        throw new Error(result.message || "Failed to send email notification");
+      }
 
-        const payload = {
-          id: crypto.randomUUID(),
+      // Send confirmation email to client
+      await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          subject: "Confirmation: Your Message to Cipher Trace",
+          from_name: "Cipher Trace Support",
+          email: "support@cipherstracers.com",
+          message: `Dear ${name},\n\nThank you for contacting Cipher Trace. We have received your message and will respond within 24-48 hours.\n\nYour message details:\nSubject: ${subject}\n\nOur team is reviewing your inquiry and will get back to you at ${email} as soon as possible.\n\nBest regards,\nCipher Trace Team\nsupport@cipherstracers.com`,
+          to_email: email
+        }),
+      });
+
+      // Save to Supabase as backup
+      const { error: dbError } = await supabase
+        .from("contact_submissions")
+        .insert({
           name,
           email,
           subject,
           message,
-          createdAt: new Date().toISOString(),
-          source: "contact"
-        };
+          phone: phone || null,
+          company: company || null,
+          email_sent: true,
+          status: "new"
+        });
 
-        try {
-          const raw = window.localStorage.getItem("site_messages");
-          const list = raw ? JSON.parse(raw) : [];
-          list.push(payload);
-          window.localStorage.setItem("site_messages", JSON.stringify(list));
-        } catch (storageError) {
-          console.error("LocalStorage save failed:", storageError);
-        }
-
-        setSubmitted(true);
-        setSubmitting(false);
-      } else {
-        throw new Error(result.message || "Failed to send message");
+      if (dbError) {
+        console.error("Failed to save to database:", dbError);
+        // Don't fail the submission if database save fails, since email was sent
+        toast({
+          title: "Warning",
+          description: "Message sent but failed to save backup copy. Your message was still delivered.",
+          variant: "default"
+        });
       }
+
+      setSubmitted(true);
+      setSubmitting(false);
+      
+      toast({
+        title: "Success!",
+        description: "Your message has been sent successfully. We'll respond within 24-48 hours.",
+        variant: "default"
+      });
+
+      // Reset form
+      (e.target as HTMLFormElement).reset();
+
     } catch (err) {
       setSubmitting(false);
-      setError(err instanceof Error ? err.message : "Failed to send message. Please try again or email us directly at support@cipherstracers.com");
+      const errorMessage = err instanceof Error ? err.message : "Failed to send message. Please try again or email us directly at support@cipherstracers.com";
+      setError(errorMessage);
       console.error("Contact form error:", err);
+      
+      toast({
+        variant: "destructive",
+        title: "Submission Failed",
+        description: errorMessage
+      });
     }
   };
 
@@ -217,23 +311,100 @@ Submitted: ${new Date().toLocaleString()}
                     )}
                     <form onSubmit={handleSubmit} className="space-y-6">
                       <div>
-                        <Label htmlFor="name">Full Name</Label>
-                        <Input id="name" name="name" type="text" placeholder="John Doe" className="mt-1" required />
+                        <Label htmlFor="name">Full Name *</Label>
+                        <Input 
+                          id="name" 
+                          name="name" 
+                          type="text" 
+                          placeholder="John Doe" 
+                          className={`mt-1 ${fieldErrors.name ? 'border-red-500' : ''}`}
+                          onChange={(e) => handleFieldChange("name", e.target.value)}
+                          onBlur={(e) => handleFieldBlur("name", e.target.value)}
+                          required 
+                        />
+                        {fieldErrors.name && (
+                          <p className="text-sm text-red-600 mt-1">{fieldErrors.name}</p>
+                        )}
                       </div>
                       <div>
-                        <Label htmlFor="email">Email Address</Label>
-                        <Input id="email" name="email" type="email" placeholder="john.doe@example.com" className="mt-1" required />
+                        <Label htmlFor="email">Email Address *</Label>
+                        <Input 
+                          id="email" 
+                          name="email" 
+                          type="email" 
+                          placeholder="john.doe@example.com" 
+                          className={`mt-1 ${fieldErrors.email ? 'border-red-500' : ''}`}
+                          onChange={(e) => handleFieldChange("email", e.target.value)}
+                          onBlur={(e) => handleFieldBlur("email", e.target.value)}
+                          required 
+                        />
+                        {fieldErrors.email && (
+                          <p className="text-sm text-red-600 mt-1">{fieldErrors.email}</p>
+                        )}
                       </div>
                       <div>
-                        <Label htmlFor="subject">Subject</Label>
-                        <Input id="subject" name="subject" type="text" placeholder="Inquiry about services" className="mt-1" required />
+                        <Label htmlFor="phone">Phone Number (Optional)</Label>
+                        <Input 
+                          id="phone" 
+                          name="phone" 
+                          type="tel" 
+                          placeholder="+1 (555) 123-4567" 
+                          className="mt-1"
+                        />
                       </div>
                       <div>
-                        <Label htmlFor="message">Message</Label>
-                        <Textarea id="message" name="message" placeholder="Your message..." rows={5} className="mt-1" required />
+                        <Label htmlFor="company">Company (Optional)</Label>
+                        <Input 
+                          id="company" 
+                          name="company" 
+                          type="text" 
+                          placeholder="Your Company Name" 
+                          className="mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="subject">Subject *</Label>
+                        <Input 
+                          id="subject" 
+                          name="subject" 
+                          type="text" 
+                          placeholder="Inquiry about services" 
+                          className={`mt-1 ${fieldErrors.subject ? 'border-red-500' : ''}`}
+                          onChange={(e) => handleFieldChange("subject", e.target.value)}
+                          onBlur={(e) => handleFieldBlur("subject", e.target.value)}
+                          required 
+                        />
+                        {fieldErrors.subject && (
+                          <p className="text-sm text-red-600 mt-1">{fieldErrors.subject}</p>
+                        )}
+                      </div>
+                      <div>
+                        <Label htmlFor="message">Message *</Label>
+                        <Textarea 
+                          id="message" 
+                          name="message" 
+                          placeholder="Your message..." 
+                          rows={5} 
+                          className={`mt-1 ${fieldErrors.message ? 'border-red-500' : ''}`}
+                          onChange={(e) => handleFieldChange("message", e.target.value)}
+                          onBlur={(e) => handleFieldBlur("message", e.target.value)}
+                          required 
+                        />
+                        {fieldErrors.message && (
+                          <p className="text-sm text-red-600 mt-1">{fieldErrors.message}</p>
+                        )}
                       </div>
                       <Button type="submit" size="lg" className="w-full bg-blue-600 hover:bg-blue-700" disabled={submitting}>
-                        {submitting ? "Sending..." : "Submit Inquiry"} <Send className="ml-2 h-4 w-4" />
+                        {submitting ? (
+                          <>
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            Sending...
+                          </>
+                        ) : (
+                          <>
+                            Submit Inquiry <Send className="ml-2 h-4 w-4" />
+                          </>
+                        )}
                       </Button>
                     </form>
                   </CardContent>

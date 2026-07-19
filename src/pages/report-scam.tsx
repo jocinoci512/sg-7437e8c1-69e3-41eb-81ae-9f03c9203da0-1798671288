@@ -10,8 +10,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { AlertCircle, CheckCircle2, ArrowLeft, ArrowRight, ShieldCheck, FileText, Database, Send, Save, MessageCircle, Copy } from "lucide-react";
+import { AlertCircle, CheckCircle2, ArrowLeft, ArrowRight, ShieldCheck, Send, Save, MessageCircle, Copy, Loader2 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const FRAUD_TYPES = [
   "Romance Scam",
@@ -42,6 +44,7 @@ const generateReferenceId = (): string => {
 };
 
 export default function ReportScamPage() {
+  const { toast } = useToast();
   const [currentStep, setCurrentStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -49,6 +52,7 @@ export default function ReportScamPage() {
   const [autoSaved, setAutoSaved] = useState(false);
   const [referenceId, setReferenceId] = useState("");
   const [copiedRef, setCopiedRef] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   // Form data state
   const [formData, setFormData] = useState({
@@ -133,6 +137,7 @@ export default function ReportScamPage() {
       });
       setCurrentStep(1);
       setAutoSaved(false);
+      setFieldErrors({});
     } catch (err) {
       console.error("Failed to clear saved data:", err);
     }
@@ -140,18 +145,92 @@ export default function ReportScamPage() {
 
   const updateField = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+    // Clear error when user types
+    if (fieldErrors[field]) {
+      setFieldErrors(prev => {
+        const newErrors = { ...prev };
+        delete newErrors[field];
+        return newErrors;
+      });
+    }
+  };
+
+  // Validate individual fields
+  const validateField = (field: string, value: string): string | null => {
+    if (field === "fullName" && value.trim().length < 2) {
+      return "Name must be at least 2 characters";
+    }
+    if (field === "email") {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(value)) {
+        return "Please enter a valid email address";
+      }
+    }
+    if (field === "phone" && value.trim().length < 7) {
+      return "Please enter a valid phone number";
+    }
+    if (field === "country" && value.trim().length < 2) {
+      return "Please enter your country";
+    }
+    if (field === "amountLost" && (!value || isNaN(Number(value)) || Number(value) <= 0)) {
+      return "Please enter a valid amount";
+    }
+    if (field === "platformName" && value.trim().length < 2) {
+      return "Please enter the platform name";
+    }
+    if (field === "evidenceDescription" && value.trim().length < 20) {
+      return "Please provide more details about your evidence (at least 20 characters)";
+    }
+    return null;
+  };
+
+  const handleFieldBlur = (field: string, value: string) => {
+    const error = validateField(field, value);
+    if (error) {
+      setFieldErrors(prev => ({ ...prev, [field]: error }));
+    }
   };
 
   const validateStep = () => {
+    const errors: Record<string, string> = {};
+    
     if (currentStep === 1) {
-      return formData.fullName && formData.email && formData.phone && formData.country;
+      const nameError = validateField("fullName", formData.fullName);
+      const emailError = validateField("email", formData.email);
+      const phoneError = validateField("phone", formData.phone);
+      const countryError = validateField("country", formData.country);
+      
+      if (nameError) errors.fullName = nameError;
+      if (emailError) errors.email = emailError;
+      if (phoneError) errors.phone = phoneError;
+      if (countryError) errors.country = countryError;
     }
+    
     if (currentStep === 2) {
-      return formData.fraudType && formData.amountLost && formData.currency && formData.dateOfIncident && formData.platformName;
+      if (!formData.fraudType) errors.fraudType = "Please select fraud type";
+      const amountError = validateField("amountLost", formData.amountLost);
+      if (amountError) errors.amountLost = amountError;
+      if (!formData.currency) errors.currency = "Please select currency";
+      if (!formData.dateOfIncident) errors.dateOfIncident = "Please select date";
+      const platformError = validateField("platformName", formData.platformName);
+      if (platformError) errors.platformName = platformError;
     }
+    
     if (currentStep === 3) {
-      return formData.evidenceDescription; // Only evidence description is required in step 3
+      const evidenceError = validateField("evidenceDescription", formData.evidenceDescription);
+      if (evidenceError) errors.evidenceDescription = evidenceError;
     }
+    
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      toast({
+        variant: "destructive",
+        title: "Validation Error",
+        description: "Please fix the errors before proceeding."
+      });
+      return false;
+    }
+    
     return true;
   };
 
@@ -170,10 +249,18 @@ export default function ReportScamPage() {
   const copyReferenceId = () => {
     navigator.clipboard.writeText(referenceId);
     setCopiedRef(true);
+    toast({
+      title: "Copied!",
+      description: "Reference ID copied to clipboard"
+    });
     setTimeout(() => setCopiedRef(false), 2000);
   };
 
   const handleSubmit = async () => {
+    if (!validateStep()) {
+      return;
+    }
+
     setSubmitting(true);
     setError("");
 
@@ -220,6 +307,7 @@ Reference ID: ${newReferenceId}
         throw new Error("Email service not configured. Please contact support directly at support@cipherstracers.com");
       }
 
+      // Send email notification to support
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -237,58 +325,86 @@ Reference ID: ${newReferenceId}
 
       const result = await response.json();
 
-      if (result.success) {
-        // Send confirmation email to client
-        await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            access_key: web3formsKey,
-            subject: `Fraud Case Confirmation - Reference ID: ${newReferenceId}`,
-            from_name: "Cipher Trace Support",
-            email: "support@cipherstracers.com",
-            message: `Dear ${formData.fullName},\n\nThank you for submitting your fraud case report to Cipher Trace.\n\nYour Case Reference ID: ${newReferenceId}\n\nPlease save this reference ID for tracking your case status.\n\nWhat happens next:\n✓ Our blockchain forensics team will review your case within 24-48 hours\n✓ We will analyze the blockchain transactions and evidence you provided\n✓ You will receive an email at ${formData.email} with our findings and recovery options\n✓ No upfront fees - we only charge if we successfully recover your funds\n\nCase Summary:\nFraud Type: ${formData.fraudType}\nAmount Lost: ${formData.amountLost} ${formData.currency}\nDate of Incident: ${formData.dateOfIncident}\n\nIf you have any questions, please contact us at support@cipherstracers.com or call +1 (214) 689-9293.\n\nBest regards,\nCipher Trace Fraud Investigation Team\nsupport@cipherstracers.com`,
-            to_email: formData.email
-          }),
+      if (!result.success) {
+        throw new Error(result.message || "Failed to send email notification");
+      }
+
+      // Send confirmation email to client
+      await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          subject: `Fraud Case Confirmation - Reference ID: ${newReferenceId}`,
+          from_name: "Cipher Trace Support",
+          email: "support@cipherstracers.com",
+          message: `Dear ${formData.fullName},\n\nThank you for submitting your fraud case report to Cipher Trace.\n\nYour Case Reference ID: ${newReferenceId}\n\nPlease save this reference ID for tracking your case status.\n\nWhat happens next:\n✓ Our blockchain forensics team will review your case within 24-48 hours\n✓ We will analyze the blockchain transactions and evidence you provided\n✓ You will receive an email at ${formData.email} with our findings and recovery options\n✓ No upfront fees - we only charge if we successfully recover your funds\n\nCase Summary:\nFraud Type: ${formData.fraudType}\nAmount Lost: ${formData.amountLost} ${formData.currency}\nDate of Incident: ${formData.dateOfIncident}\n\nIf you have any questions, please contact us at support@cipherstracers.com or call +1 (214) 689-9293.\n\nBest regards,\nCipher Trace Fraud Investigation Team\nsupport@cipherstracers.com`,
+          to_email: formData.email
+        }),
+      });
+
+      // Save to Supabase as backup
+      const { error: dbError } = await supabase
+        .from("fraud_reports")
+        .insert({
+          reference_id: newReferenceId,
+          full_name: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          country: formData.country,
+          fraud_type: formData.fraudType,
+          amount_lost: formData.amountLost,
+          currency: formData.currency,
+          date_of_incident: formData.dateOfIncident,
+          crypto_address: formData.walletAddress || null,
+          transaction_hash: formData.transactionIds || null,
+          scammer_contact: formData.scammerContact || null,
+          description: formData.evidenceDescription,
+          evidence_files: formData.additionalDetails || null,
+          email_sent: true,
+          status: "pending"
         });
 
-        // Save to localStorage as backup with reference ID
-        const payload = {
-          id: crypto.randomUUID(),
-          referenceId: newReferenceId,
-          ...formData,
-          createdAt: new Date().toISOString(),
-          source: "fraud_report"
-        };
-
-        try {
-          const raw = window.localStorage.getItem("site_messages");
-          const list = raw ? JSON.parse(raw) : [];
-          list.push(payload);
-          window.localStorage.setItem("site_messages", JSON.stringify(list));
-        } catch (storageError) {
-          console.error("LocalStorage save failed:", storageError);
-        }
-
-        // Clear the draft from localStorage
-        localStorage.removeItem(STORAGE_KEY);
-
-        setSubmitted(true);
-        setSubmitting(false);
-      } else {
-        throw new Error(result.message || "Failed to submit report");
+      if (dbError) {
+        console.error("Failed to save to database:", dbError);
+        // Don't fail submission if database save fails
+        toast({
+          title: "Warning",
+          description: "Case submitted but failed to save backup copy. Your case was still submitted successfully.",
+          variant: "default"
+        });
       }
+
+      // Clear the draft from localStorage
+      localStorage.removeItem(STORAGE_KEY);
+
+      setSubmitted(true);
+      setSubmitting(false);
+      
+      toast({
+        title: "Success!",
+        description: `Fraud case submitted successfully. Your reference ID: ${newReferenceId}`,
+        variant: "default"
+      });
+
     } catch (err) {
       setSubmitting(false);
-      setError(err instanceof Error ? err.message : "Failed to submit report. Please try again or email us directly at support@cipherstracers.com");
+      const errorMessage = err instanceof Error ? err.message : "Failed to submit report. Please try again or email us directly at support@cipherstracers.com";
+      setError(errorMessage);
       console.error("Fraud report error:", err);
+      
+      toast({
+        variant: "destructive",
+        title: "Submission Failed",
+        description: errorMessage
+      });
     }
   };
 
   // WhatsApp contact URL
-  const whatsappNumber = "12146899293"; // +1 (214) 689-9293 without special characters
+  const whatsappNumber = "12146899293";
   const whatsappMessage = referenceId 
     ? `Hello, I just submitted a fraud case. My reference ID is ${referenceId}.`
     : "Hello, I need help reporting a crypto fraud case.";
@@ -446,9 +562,13 @@ Reference ID: ${newReferenceId}
                               placeholder="John Doe"
                               value={formData.fullName}
                               onChange={(e) => updateField("fullName", e.target.value)}
-                              className="mt-1"
+                              onBlur={(e) => handleFieldBlur("fullName", e.target.value)}
+                              className={`mt-1 ${fieldErrors.fullName ? 'border-red-500' : ''}`}
                               required
                             />
+                            {fieldErrors.fullName && (
+                              <p className="text-sm text-red-600 mt-1">{fieldErrors.fullName}</p>
+                            )}
                           </div>
                           <div>
                             <Label htmlFor="email">Email Address *</Label>
@@ -458,9 +578,13 @@ Reference ID: ${newReferenceId}
                               placeholder="john.doe@example.com"
                               value={formData.email}
                               onChange={(e) => updateField("email", e.target.value)}
-                              className="mt-1"
+                              onBlur={(e) => handleFieldBlur("email", e.target.value)}
+                              className={`mt-1 ${fieldErrors.email ? 'border-red-500' : ''}`}
                               required
                             />
+                            {fieldErrors.email && (
+                              <p className="text-sm text-red-600 mt-1">{fieldErrors.email}</p>
+                            )}
                           </div>
                         </div>
 
@@ -473,9 +597,13 @@ Reference ID: ${newReferenceId}
                               placeholder="+1 (555) 123-4567"
                               value={formData.phone}
                               onChange={(e) => updateField("phone", e.target.value)}
-                              className="mt-1"
+                              onBlur={(e) => handleFieldBlur("phone", e.target.value)}
+                              className={`mt-1 ${fieldErrors.phone ? 'border-red-500' : ''}`}
                               required
                             />
+                            {fieldErrors.phone && (
+                              <p className="text-sm text-red-600 mt-1">{fieldErrors.phone}</p>
+                            )}
                           </div>
                           <div>
                             <Label htmlFor="country">Country *</Label>
@@ -485,9 +613,13 @@ Reference ID: ${newReferenceId}
                               placeholder="United States"
                               value={formData.country}
                               onChange={(e) => updateField("country", e.target.value)}
-                              className="mt-1"
+                              onBlur={(e) => handleFieldBlur("country", e.target.value)}
+                              className={`mt-1 ${fieldErrors.country ? 'border-red-500' : ''}`}
                               required
                             />
+                            {fieldErrors.country && (
+                              <p className="text-sm text-red-600 mt-1">{fieldErrors.country}</p>
+                            )}
                           </div>
                         </div>
 
@@ -506,7 +638,7 @@ Reference ID: ${newReferenceId}
                         <div>
                           <Label htmlFor="fraudType">Type of Fraud *</Label>
                           <Select value={formData.fraudType} onValueChange={(value) => updateField("fraudType", value)}>
-                            <SelectTrigger className="mt-1">
+                            <SelectTrigger className={`mt-1 ${fieldErrors.fraudType ? 'border-red-500' : ''}`}>
                               <SelectValue placeholder="Select fraud type" />
                             </SelectTrigger>
                             <SelectContent>
@@ -515,6 +647,9 @@ Reference ID: ${newReferenceId}
                               ))}
                             </SelectContent>
                           </Select>
+                          {fieldErrors.fraudType && (
+                            <p className="text-sm text-red-600 mt-1">{fieldErrors.fraudType}</p>
+                          )}
                         </div>
 
                         <div className="grid md:grid-cols-2 gap-6">
@@ -526,14 +661,18 @@ Reference ID: ${newReferenceId}
                               placeholder="50000"
                               value={formData.amountLost}
                               onChange={(e) => updateField("amountLost", e.target.value)}
-                              className="mt-1"
+                              onBlur={(e) => handleFieldBlur("amountLost", e.target.value)}
+                              className={`mt-1 ${fieldErrors.amountLost ? 'border-red-500' : ''}`}
                               required
                             />
+                            {fieldErrors.amountLost && (
+                              <p className="text-sm text-red-600 mt-1">{fieldErrors.amountLost}</p>
+                            )}
                           </div>
                           <div>
                             <Label htmlFor="currency">Currency *</Label>
                             <Select value={formData.currency} onValueChange={(value) => updateField("currency", value)}>
-                              <SelectTrigger className="mt-1">
+                              <SelectTrigger className={`mt-1 ${fieldErrors.currency ? 'border-red-500' : ''}`}>
                                 <SelectValue placeholder="Select currency" />
                               </SelectTrigger>
                               <SelectContent>
@@ -542,6 +681,9 @@ Reference ID: ${newReferenceId}
                                 ))}
                               </SelectContent>
                             </Select>
+                            {fieldErrors.currency && (
+                              <p className="text-sm text-red-600 mt-1">{fieldErrors.currency}</p>
+                            )}
                           </div>
                         </div>
 
@@ -552,9 +694,12 @@ Reference ID: ${newReferenceId}
                             type="date"
                             value={formData.dateOfIncident}
                             onChange={(e) => updateField("dateOfIncident", e.target.value)}
-                            className="mt-1"
+                            className={`mt-1 ${fieldErrors.dateOfIncident ? 'border-red-500' : ''}`}
                             required
                           />
+                          {fieldErrors.dateOfIncident && (
+                            <p className="text-sm text-red-600 mt-1">{fieldErrors.dateOfIncident}</p>
+                          )}
                         </div>
 
                         <div>
@@ -565,9 +710,13 @@ Reference ID: ${newReferenceId}
                             placeholder="e.g., FakeCryptoExchange"
                             value={formData.platformName}
                             onChange={(e) => updateField("platformName", e.target.value)}
-                            className="mt-1"
+                            onBlur={(e) => handleFieldBlur("platformName", e.target.value)}
+                            className={`mt-1 ${fieldErrors.platformName ? 'border-red-500' : ''}`}
                             required
                           />
+                          {fieldErrors.platformName && (
+                            <p className="text-sm text-red-600 mt-1">{fieldErrors.platformName}</p>
+                          )}
                         </div>
 
                         <div>
@@ -630,10 +779,14 @@ Reference ID: ${newReferenceId}
                             placeholder="Describe any evidence you have: screenshots, emails, chat logs, transaction records, etc."
                             value={formData.evidenceDescription}
                             onChange={(e) => updateField("evidenceDescription", e.target.value)}
-                            className="mt-1"
+                            onBlur={(e) => handleFieldBlur("evidenceDescription", e.target.value)}
+                            className={`mt-1 ${fieldErrors.evidenceDescription ? 'border-red-500' : ''}`}
                             rows={5}
                             required
                           />
+                          {fieldErrors.evidenceDescription && (
+                            <p className="text-sm text-red-600 mt-1">{fieldErrors.evidenceDescription}</p>
+                          )}
                         </div>
 
                         <Alert className="bg-amber-50 border-amber-200">
@@ -704,7 +857,6 @@ Reference ID: ${newReferenceId}
                       {currentStep < 4 ? (
                         <Button
                           onClick={handleNext}
-                          disabled={!validateStep()}
                           className="min-w-[120px] bg-blue-600 hover:bg-blue-700"
                         >
                           Next
@@ -716,15 +868,23 @@ Reference ID: ${newReferenceId}
                           disabled={submitting}
                           className="min-w-[120px] bg-green-600 hover:bg-green-700"
                         >
-                          {submitting ? "Submitting..." : "Submit Report"}
-                          <Send className="ml-2 h-4 w-4" />
+                          {submitting ? (
+                            <>
+                              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                              Submitting...
+                            </>
+                          ) : (
+                            <>
+                              Submit Report <Send className="ml-2 h-4 w-4" />
+                            </>
+                          )}
                         </Button>
                       )}
                     </div>
                   </CardContent>
                 </Card>
               ) : (
-                /* Success Message with Reference ID */
+                /* Success Message with Reference ID */}
                 <Card className="shadow-2xl border-green-200 bg-gradient-to-br from-green-50 to-white">
                   <CardContent className="p-12 text-center">
                     <div className="flex justify-center mb-6">
