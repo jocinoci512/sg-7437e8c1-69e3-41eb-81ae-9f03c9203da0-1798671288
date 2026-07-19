@@ -124,7 +124,7 @@ export default function TestimonialsSection() {
             Helping Scam Victims Worldwide Get Their Lives Back
           </h2>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-            From romance scams to crypto fraud, from employment schemes to fake lotteries - CipherTrace has helped thousands of victims across the globe recover their stolen funds and find justice.
+            From romance scams to crypto fraud, from employment schemes to fake lotteries - CipherStracers has helped thousands of victims across the globe recover their stolen funds and find justice.
           </p>
         </div>
 

@@ -302,14 +302,14 @@ Reference ID: ${newReferenceId}
   return (
     <>
       <Head>
-        <title>Report a Crypto Scam | CipherTrace Fraud Case Submission</title>
-        <meta name="description" content="Report your cryptocurrency fraud case to CipherTrace. Our blockchain forensics team will investigate and help recover your stolen crypto assets." />
+        <title>Report a Crypto Scam | CipherStracers Fraud Case Submission</title>
+        <meta name="description" content="Report your cryptocurrency fraud case to CipherStracers. Our blockchain forensics team will investigate and help recover your stolen crypto assets." />
         <meta name="keywords" content="report crypto scam, cryptocurrency fraud report, blockchain forensics case, crypto recovery service, stolen crypto recovery, fraud investigation" />
-        <meta property="og:title" content="Report a Crypto Scam | CipherTrace Fraud Investigation" />
+        <meta property="og:title" content="Report a Crypto Scam | CipherStracers Fraud Investigation" />
         <meta property="og:description" content="Submit your crypto fraud case securely. Our forensic team provides 24-48 hour response with no upfront fees." />
-        <meta property="og:url" content="https://ciphertracers.com/report-scam" />
+        <meta property="og:url" content="https://cipherstracers.com/report-scam" />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="CipherTrace" />
+        <meta property="og:site_name" content="CipherStracers" />
         <link rel="canonical" href="https://cipherstracers.com/report-scam" />
       </Head>
 

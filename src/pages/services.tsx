@@ -89,10 +89,10 @@ export default function ServicesPage() {
             <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
               <Badge variant="secondary" className="mb-4 bg-white/20 text-white border-white/30">Our Services</Badge>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                Securing the Crypto Economy, Together
+                CipherStracers Solutions
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                CipherTracers provides a comprehensive suite of industry-leading solutions to protect your digital assets and ensure compliance.
+                Industry-leading blockchain intelligence and AML compliance tools for financial institutions, exchanges, and law enforcement.
               </p>
             </div>
           </section>

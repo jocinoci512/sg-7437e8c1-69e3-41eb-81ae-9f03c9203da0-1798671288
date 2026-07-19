@@ -34,13 +34,13 @@ export default function AboutPage() {
   return (
     <>
       <Head>
-        <title>About CipherTracers | Our Mission & History in Blockchain Security</title>
-        <meta name="description" content="Learn about CipherTracers' mission to protect the blockchain economy, our history including the Mastercard acquisition, and our commitment to combating illicit finance while preserving privacy." />
-        <meta name="keywords" content="CipherTracers mission, Mastercard acquisition, blockchain security history, crypto compliance team" />
-        <meta property="og:title" content="About CipherTracers | Our Mission & History" />
+        <title>About CipherStracers | Our Mission & History in Blockchain Security</title>
+        <meta name="description" content="Learn about CipherStracers' mission to protect the blockchain economy, our history including the Mastercard acquisition, and our commitment to combating illicit finance while preserving privacy." />
+        <meta name="keywords" content="CipherStracers mission, Mastercard acquisition, blockchain security history, crypto compliance team" />
+        <meta property="og:title" content="About CipherStracers | Our Mission & History" />
         <meta property="og:description" content="Protecting the blockchain economy by combating illicit finance while preserving privacy." />
         <meta property="og:url" content="https://cipherstracers.com/about" />
-        <meta property="og:site_name" content="CipherTracers" />
+        <meta property="og:site_name" content="CipherStracers" />
         <link rel="canonical" href="https://cipherstracers.com/about" />
       </Head>
 

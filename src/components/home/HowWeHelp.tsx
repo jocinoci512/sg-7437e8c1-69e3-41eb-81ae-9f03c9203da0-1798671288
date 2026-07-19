@@ -32,7 +32,7 @@ export default function HowWeHelp() {
     { step: "1", title: "Report to Authorities", description: "File a complaint with IC3.gov (US) or ActionFraud.police.uk (UK)" },
     { step: "2", title: "Contact Your Exchange", description: "Immediately notify your cryptocurrency exchange or wallet provider" },
     { step: "3", title: "Gather Evidence", description: "Collect all transaction IDs, addresses, and communication records" },
-    { step: "4", title: "Seek Professional Help", description: "Contact CipherTrace for advanced blockchain forensics assistance" }
+    { step: "4", title: "Seek Professional Help", description: "Contact CipherStracers for advanced blockchain forensics assistance" }
   ];
 
   return (
