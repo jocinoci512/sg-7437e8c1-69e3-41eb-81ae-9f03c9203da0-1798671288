@@ -46,7 +46,7 @@ export function HeroSection() {
           </Badge>
           
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-            CipherStracers: Securing Your Crypto Future
+            Cipher Trace: Securing Your Crypto Future
           </h1>
           
           <p className="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl leading-relaxed">

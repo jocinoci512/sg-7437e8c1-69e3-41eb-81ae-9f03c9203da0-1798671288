@@ -13,7 +13,7 @@ export default function Footer() {
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
               <Shield className="h-8 w-8 text-blue-400" />
-              <span className="text-xl font-bold">CipherStracers</span>
+              <span className="text-xl font-bold">Cipher Trace</span>
             </div>
             <p className="text-slate-300 text-sm">
               Securing the crypto economy through world-class blockchain intelligence and AML compliance solutions.
@@ -97,7 +97,7 @@ export default function Footer() {
 
         <div className="border-t border-slate-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-slate-400">
-            © {new Date().getFullYear()} CipherStracers. A Mastercard Company. All rights reserved.
+            © {new Date().getFullYear()} Cipher Trace. A Mastercard Company. All rights reserved.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link href="/privacy" className="text-sm text-slate-400 hover:text-white transition-colors">Privacy Policy</Link>

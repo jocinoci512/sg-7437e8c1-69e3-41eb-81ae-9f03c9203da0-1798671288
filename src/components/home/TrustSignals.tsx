@@ -103,7 +103,7 @@ export default function TrustSignals() {
             Trusted Worldwide - Proven Results in 85+ Countries
           </h2>
           <p className="text-xl text-slate-600 max-w-4xl mx-auto">
-            From Silicon Valley tech companies to European banks, from scam victims to law enforcement agencies - CipherStracers is the global leader in blockchain intelligence and cryptocurrency recovery.
+            From Silicon Valley tech companies to European banks, from scam victims to law enforcement agencies - Cipher Trace is the global leader in blockchain intelligence and cryptocurrency recovery.
           </p>
         </div>
 
