@@ -144,13 +144,14 @@ export default function CaseStudiesPage() {
   return (
     <>
       <Head>
-        <title>Case Studies: Real Crypto Recovery Success Stories | CipherTrace</title>
-        <meta name="description" content="Detailed case studies of successful crypto recovery operations. See how CipherTrace blockchain forensics traced and recovered stolen funds from romance scams, Ponzi schemes, and investment fraud." />
-        <meta name="keywords" content="crypto recovery case studies, blockchain forensics examples, scam recovery success stories, CipherTrace case studies, cryptocurrency investigation" />
-        <meta property="og:title" content="Crypto Recovery Case Studies | CipherTrace Success Stories" />
-        <meta property="og:description" content="Real case studies with charts and data showing how we recover stolen crypto." />
-        <meta property="og:url" content="https://ciphertracers.com/case-studies" />
-        <link rel="canonical" href="https://ciphertracers.com/case-studies" />
+        <title>CipherStracers Case Studies | Real-World Blockchain Intelligence Success Stories</title>
+        <meta name="description" content="Explore real-world case studies showcasing how CipherStracers' blockchain intelligence helped solve major cryptocurrency crimes, from darknet markets to ransomware attacks." />
+        <meta name="keywords" content="CipherStracers case studies, blockchain forensics examples, crypto crime investigation, cryptocurrency tracing success stories" />
+        <meta property="og:title" content="CipherStracers Case Studies | Proven Blockchain Intelligence" />
+        <meta property="og:description" content="Real success stories of how our blockchain analytics helped law enforcement and businesses combat crypto crime." />
+        <meta property="og:url" content="https://cipherstracers.com/case-studies" />
+        <meta property="og:site_name" content="CipherStracers" />
+        <link rel="canonical" href="https://cipherstracers.com/case-studies" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
@@ -172,8 +173,8 @@ export default function CaseStudiesPage() {
                 <h1 className="text-4xl md:text-5xl font-bold mb-6">
                   Case Studies: How We Recover Stolen Crypto
                 </h1>
-                <p className="text-xl text-blue-100 mb-8">
-                  Detailed breakdowns of actual recovery operations with forensic analysis, timelines, and outcomes. See how our blockchain intelligence traces funds across exchanges and borders.
+                <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
+                  Discover how CipherStracers' advanced blockchain intelligence has helped law enforcement agencies, financial institutions, and businesses solve complex cryptocurrency crimes worldwide.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-8 text-sm">
                   <div className="flex items-center gap-2">

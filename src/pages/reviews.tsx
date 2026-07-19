@@ -112,7 +112,7 @@ export default function ReviewsPage() {
         <meta property="og:description" content="Video evidence of successful crypto scam recoveries. Real clients, real results, real hope." />
         <meta property="og:url" content="https://ciphertracers.com/reviews" />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://ciphertracers.com/reviews" />
+        <link rel="canonical" href="https://cipherstracers.com/reviews" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">

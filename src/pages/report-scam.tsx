@@ -294,7 +294,7 @@ Reference ID: ${newReferenceId}
         <meta property="og:url" content="https://ciphertracers.com/report-scam" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="CipherTrace" />
-        <link rel="canonical" href="https://ciphertracers.com/report-scam" />
+        <link rel="canonical" href="https://cipherstracers.com/report-scam" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
