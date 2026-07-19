@@ -95,13 +95,28 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-6 text-slate-700">
-          <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
-          <Link href="/about" className="hover:text-slate-900 transition-colors">About Us</Link>
-          <Link href="/services" className="hover:text-slate-900 transition-colors">Services</Link>
-          <Link href="/about#team" className="hover:text-slate-900 transition-colors">Teams</Link>
-          <Link href="/reviews" className="hover:text-slate-900 transition-colors font-medium">Testimonials</Link>
-          <Link href="/contact" className="hover:text-slate-900 transition-colors">Contact Us</Link>
+        <nav className="hidden lg:flex items-center space-x-1">
+          <Link href="/" className="px-4 py-2 text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
+            Home
+          </Link>
+          <Link href="/about" className="px-4 py-2 text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
+            About
+          </Link>
+          <Link href="/services" className="px-4 py-2 text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
+            Services
+          </Link>
+          <Link href="/case-studies" className="px-4 py-2 text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
+            Case Studies
+          </Link>
+          <Link href="/track-case" className="px-4 py-2 text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
+            Track Case
+          </Link>
+          <Link href="/resources" className="px-4 py-2 text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
+            Resources
+          </Link>
+          <Link href="/contact" className="px-4 py-2 text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
+            Contact
+          </Link>
         </nav>
 
         {/* Search Bar - Desktop */}
@@ -283,44 +298,45 @@ export default function Header() {
                 {/* Navigation Links */}
                 <nav className="flex-1 space-y-1">
                   {/* Main Navigation Section */}
-                  <div className="mb-6">
-                    <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-3">
-                      Main Navigation
-                    </h3>
-                    <div className="space-y-1">
-                      <Link 
-                        href="/" 
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-3 px-3 py-3 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 active:scale-95"
-                      >
-                        <Home className="h-5 w-5 text-blue-600" />
-                        <span className="font-medium">Home</span>
-                      </Link>
-                      <Link 
-                        href="/about" 
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-3 px-3 py-3 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 active:scale-95"
-                      >
-                        <Info className="h-5 w-5 text-blue-600" />
-                        <span className="font-medium">About Us</span>
-                      </Link>
-                      <Link 
-                        href="/services" 
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-3 px-3 py-3 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 active:scale-95"
-                      >
-                        <Settings className="h-5 w-5 text-blue-600" />
-                        <span className="font-medium">Services</span>
-                      </Link>
-                      <Link 
-                        href="/about#team" 
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-3 px-3 py-3 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 active:scale-95"
-                      >
-                        <Users className="h-5 w-5 text-blue-600" />
-                        <span className="font-medium">Teams</span>
-                      </Link>
-                    </div>
+                  <div className="space-y-1">
+                    <p className="px-4 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+                      Main
+                    </p>
+                    <Link 
+                      href="/" 
+                      className="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-all duration-200"
+                    >
+                      <Home className="h-5 w-5" />
+                      <span className="font-medium">Home</span>
+                    </Link>
+                    <Link 
+                      href="/about" 
+                      className="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-all duration-200"
+                    >
+                      <Info className="h-5 w-5" />
+                      <span className="font-medium">About Us</span>
+                    </Link>
+                    <Link 
+                      href="/services" 
+                      className="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-all duration-200"
+                    >
+                      <Shield className="h-5 w-5" />
+                      <span className="font-medium">Services</span>
+                    </Link>
+                    <Link 
+                      href="/case-studies" 
+                      className="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-all duration-200"
+                    >
+                      <FileText className="h-5 w-5" />
+                      <span className="font-medium">Case Studies</span>
+                    </Link>
+                    <Link 
+                      href="/track-case" 
+                      className="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-all duration-200"
+                    >
+                      <Search className="h-5 w-5" />
+                      <span className="font-medium">Track Case</span>
+                    </Link>
                   </div>
 
                   {/* Resources Section */}
