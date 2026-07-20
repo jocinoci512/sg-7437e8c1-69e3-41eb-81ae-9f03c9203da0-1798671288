@@ -140,6 +140,56 @@ export type Database = {
         }
         Relationships: []
       }
+      blog_comments: {
+        Row: {
+          author_email: string
+          author_name: string
+          blog_post_id: string
+          comment_text: string
+          created_at: string | null
+          id: string
+          is_approved: boolean | null
+          is_spam: boolean | null
+          updated_at: string | null
+          user_agent: string | null
+          user_ip: string | null
+        }
+        Insert: {
+          author_email: string
+          author_name: string
+          blog_post_id: string
+          comment_text: string
+          created_at?: string | null
+          id?: string
+          is_approved?: boolean | null
+          is_spam?: boolean | null
+          updated_at?: string | null
+          user_agent?: string | null
+          user_ip?: string | null
+        }
+        Update: {
+          author_email?: string
+          author_name?: string
+          blog_post_id?: string
+          comment_text?: string
+          created_at?: string | null
+          id?: string
+          is_approved?: boolean | null
+          is_spam?: boolean | null
+          updated_at?: string | null
+          user_agent?: string | null
+          user_ip?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blog_comments_blog_post_id_fkey"
+            columns: ["blog_post_id"]
+            isOneToOne: false
+            referencedRelation: "blog_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       blog_posts: {
         Row: {
           article_schema: Json | null
