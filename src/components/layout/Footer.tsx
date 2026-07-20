@@ -48,8 +48,9 @@ export default function Footer() {
             <h3 className="font-semibold mb-4">Resources</h3>
             <ul className="space-y-2 text-sm text-slate-300">
               <li><Link href="/resources" className="hover:text-white transition-colors">Blog</Link></li>
+              <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
               <li><Link href="/resources" className="hover:text-white transition-colors">Security Guides</Link></li>
-              <li><Link href="/help-individuals" className="hover:text-white transition-colors">Scam Recovery</Link></li>
+              <li><Link href="/how-we-help-individuals" className="hover:text-white transition-colors">Scam Recovery</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">Report Fraud</Link></li>
             </ul>
           </div>

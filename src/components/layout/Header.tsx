@@ -15,7 +15,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import Link from "next/link";
-import { Menu, MessageCircle, Search, FileText, Briefcase, Home, Info, Settings, Users, Star, Phone, FileQuestion, Shield } from "lucide-react";
+import { Menu, MessageCircle, Search, FileText, Briefcase, Home, Info, Settings, Users, Star, Phone, FileQuestion, Shield, HelpCircle } from "lucide-react";
 import { useState, useEffect } from "react";
 import { getAllBlogPosts } from "@/services/cmsBlogService";
 import type { Tables } from "@/integrations/supabase/types";
@@ -113,6 +113,9 @@ export default function Header() {
           </Link>
           <Link href="/resources" className="px-4 py-2 text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
             Resources
+          </Link>
+          <Link href="/faq" className="px-4 py-2 text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
+            FAQ
           </Link>
           <Link href="/contact" className="px-4 py-2 text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
             Contact
@@ -365,6 +368,17 @@ export default function Header() {
                         <div className="flex-1">
                           <span className="font-medium">Blog & Resources</span>
                           <p className="text-xs text-slate-500">Security guides & articles</p>
+                        </div>
+                      </Link>
+                      <Link 
+                        href="/faq" 
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-3 px-3 py-3 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 active:scale-95"
+                      >
+                        <HelpCircle className="h-5 w-5 text-green-600" />
+                        <div className="flex-1">
+                          <span className="font-medium">FAQ</span>
+                          <p className="text-xs text-slate-500">Common questions answered</p>
                         </div>
                       </Link>
                     </div>
