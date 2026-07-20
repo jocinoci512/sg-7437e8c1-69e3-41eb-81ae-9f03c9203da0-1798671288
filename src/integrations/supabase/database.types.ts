@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-empty-object-type */
+ 
 export type Json =
   | string
   | number
@@ -48,59 +48,256 @@ export type Database = {
         }
         Relationships: []
       }
+      article_keywords: {
+        Row: {
+          article_id: string
+          created_at: string | null
+          current_ranking: number | null
+          difficulty_score: number | null
+          id: string
+          keyword: string
+          keyword_type: string
+          search_volume: number | null
+        }
+        Insert: {
+          article_id: string
+          created_at?: string | null
+          current_ranking?: number | null
+          difficulty_score?: number | null
+          id?: string
+          keyword: string
+          keyword_type: string
+          search_volume?: number | null
+        }
+        Update: {
+          article_id?: string
+          created_at?: string | null
+          current_ranking?: number | null
+          difficulty_score?: number | null
+          id?: string
+          keyword?: string
+          keyword_type?: string
+          search_volume?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "article_keywords_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "blog_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      blog_authors: {
+        Row: {
+          article_count: number | null
+          avatar_url: string | null
+          bio: string
+          created_at: string | null
+          email: string | null
+          expertise_areas: string[] | null
+          id: string
+          is_active: boolean | null
+          linkedin_url: string | null
+          name: string
+          slug: string
+          title: string | null
+          twitter_url: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          article_count?: number | null
+          avatar_url?: string | null
+          bio: string
+          created_at?: string | null
+          email?: string | null
+          expertise_areas?: string[] | null
+          id?: string
+          is_active?: boolean | null
+          linkedin_url?: string | null
+          name: string
+          slug: string
+          title?: string | null
+          twitter_url?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          article_count?: number | null
+          avatar_url?: string | null
+          bio?: string
+          created_at?: string | null
+          email?: string | null
+          expertise_areas?: string[] | null
+          id?: string
+          is_active?: boolean | null
+          linkedin_url?: string | null
+          name?: string
+          slug?: string
+          title?: string | null
+          twitter_url?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       blog_posts: {
         Row: {
+          article_schema: Json | null
+          author_id: string | null
           author_name: string | null
+          breadcrumb_schema: Json | null
+          canonical_url: string | null
           category: string | null
           content: string
+          content_cluster_id: string | null
           created_at: string | null
+          cta_text: string | null
+          cta_url: string | null
+          excerpt: string | null
+          external_link_count: number | null
+          faq_schema: Json | null
           featured_image: string | null
+          featured_image_alt: string | null
           id: string
+          image_count: number | null
+          internal_link_count: number | null
+          last_updated: string | null
+          long_tail_keywords: string[] | null
+          og_description: string | null
+          og_image: string | null
+          og_title: string | null
+          primary_keyword: string | null
           publish_date: string | null
+          read_time: number | null
+          related_article_ids: string[] | null
+          search_intent: string | null
+          secondary_keywords: string[] | null
+          semantic_keywords: string[] | null
           seo_description: string | null
           seo_keywords: string | null
           seo_title: string | null
           slug: string
           status: string
+          table_of_contents: Json | null
           title: string
+          twitter_card: string | null
+          twitter_description: string | null
+          twitter_image: string | null
+          twitter_title: string | null
           updated_at: string | null
           view_count: number | null
+          word_count: number | null
         }
         Insert: {
+          article_schema?: Json | null
+          author_id?: string | null
           author_name?: string | null
+          breadcrumb_schema?: Json | null
+          canonical_url?: string | null
           category?: string | null
           content: string
+          content_cluster_id?: string | null
           created_at?: string | null
+          cta_text?: string | null
+          cta_url?: string | null
+          excerpt?: string | null
+          external_link_count?: number | null
+          faq_schema?: Json | null
           featured_image?: string | null
+          featured_image_alt?: string | null
           id?: string
+          image_count?: number | null
+          internal_link_count?: number | null
+          last_updated?: string | null
+          long_tail_keywords?: string[] | null
+          og_description?: string | null
+          og_image?: string | null
+          og_title?: string | null
+          primary_keyword?: string | null
           publish_date?: string | null
+          read_time?: number | null
+          related_article_ids?: string[] | null
+          search_intent?: string | null
+          secondary_keywords?: string[] | null
+          semantic_keywords?: string[] | null
           seo_description?: string | null
           seo_keywords?: string | null
           seo_title?: string | null
           slug: string
           status?: string
+          table_of_contents?: Json | null
           title: string
+          twitter_card?: string | null
+          twitter_description?: string | null
+          twitter_image?: string | null
+          twitter_title?: string | null
           updated_at?: string | null
           view_count?: number | null
+          word_count?: number | null
         }
         Update: {
+          article_schema?: Json | null
+          author_id?: string | null
           author_name?: string | null
+          breadcrumb_schema?: Json | null
+          canonical_url?: string | null
           category?: string | null
           content?: string
+          content_cluster_id?: string | null
           created_at?: string | null
+          cta_text?: string | null
+          cta_url?: string | null
+          excerpt?: string | null
+          external_link_count?: number | null
+          faq_schema?: Json | null
           featured_image?: string | null
+          featured_image_alt?: string | null
           id?: string
+          image_count?: number | null
+          internal_link_count?: number | null
+          last_updated?: string | null
+          long_tail_keywords?: string[] | null
+          og_description?: string | null
+          og_image?: string | null
+          og_title?: string | null
+          primary_keyword?: string | null
           publish_date?: string | null
+          read_time?: number | null
+          related_article_ids?: string[] | null
+          search_intent?: string | null
+          secondary_keywords?: string[] | null
+          semantic_keywords?: string[] | null
           seo_description?: string | null
           seo_keywords?: string | null
           seo_title?: string | null
           slug?: string
           status?: string
+          table_of_contents?: Json | null
           title?: string
+          twitter_card?: string | null
+          twitter_description?: string | null
+          twitter_image?: string | null
+          twitter_title?: string | null
           updated_at?: string | null
           view_count?: number | null
+          word_count?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "fk_blog_posts_author"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "blog_authors"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_blog_posts_cluster"
+            columns: ["content_cluster_id"]
+            isOneToOne: false
+            referencedRelation: "content_clusters"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       case_status_updates: {
         Row: {
@@ -194,6 +391,51 @@ export type Database = {
         }
         Relationships: []
       }
+      content_clusters: {
+        Row: {
+          article_count: number | null
+          color_code: string | null
+          created_at: string | null
+          description: string | null
+          display_order: number | null
+          icon_name: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          pillar_article_id: string | null
+          slug: string
+          updated_at: string | null
+        }
+        Insert: {
+          article_count?: number | null
+          color_code?: string | null
+          created_at?: string | null
+          description?: string | null
+          display_order?: number | null
+          icon_name?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          pillar_article_id?: string | null
+          slug: string
+          updated_at?: string | null
+        }
+        Update: {
+          article_count?: number | null
+          color_code?: string | null
+          created_at?: string | null
+          description?: string | null
+          display_order?: number | null
+          icon_name?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          pillar_article_id?: string | null
+          slug?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       email_logs: {
         Row: {
           body: string
@@ -238,6 +480,41 @@ export type Database = {
           subject?: string
         }
         Relationships: []
+      }
+      faq_items: {
+        Row: {
+          answer: string
+          article_id: string
+          created_at: string | null
+          display_order: number | null
+          id: string
+          question: string
+        }
+        Insert: {
+          answer: string
+          article_id: string
+          created_at?: string | null
+          display_order?: number | null
+          id?: string
+          question: string
+        }
+        Update: {
+          answer?: string
+          article_id?: string
+          created_at?: string | null
+          display_order?: number | null
+          id?: string
+          question?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "faq_items_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "blog_posts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       fraud_reports: {
         Row: {
@@ -319,6 +596,48 @@ export type Database = {
           user_agent?: string | null
         }
         Relationships: []
+      }
+      internal_links: {
+        Row: {
+          anchor_text: string
+          created_at: string | null
+          id: string
+          link_context: string | null
+          source_article_id: string
+          target_article_id: string
+        }
+        Insert: {
+          anchor_text: string
+          created_at?: string | null
+          id?: string
+          link_context?: string | null
+          source_article_id: string
+          target_article_id: string
+        }
+        Update: {
+          anchor_text?: string
+          created_at?: string | null
+          id?: string
+          link_context?: string | null
+          source_article_id?: string
+          target_article_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "internal_links_source_article_id_fkey"
+            columns: ["source_article_id"]
+            isOneToOne: false
+            referencedRelation: "blog_posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "internal_links_target_article_id_fkey"
+            columns: ["target_article_id"]
+            isOneToOne: false
+            referencedRelation: "blog_posts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       media_library: {
         Row: {
@@ -472,6 +791,17 @@ export type Database = {
           event_type: string
           status: string
           update_time: string
+        }[]
+      }
+      get_related_articles: {
+        Args: { p_article_id: string; p_limit?: number }
+        Returns: {
+          excerpt: string
+          featured_image: string
+          id: string
+          publish_date: string
+          slug: string
+          title: string
         }[]
       }
     }
