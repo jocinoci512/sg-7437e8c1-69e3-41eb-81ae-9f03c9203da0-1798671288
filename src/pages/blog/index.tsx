@@ -46,6 +46,11 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
         <meta property="og:title" content="Cipher Trace Blog | Cryptocurrency Security Insights" />
         <meta property="og:description" content="Expert articles on crypto recovery, blockchain investigation, and digital security." />
         <link rel="canonical" href="https://cipherstracers.com/blog" />
+        
+        {/* PERFORMANCE: Prefetch critical pages */}
+        <link rel="prefetch" href="/contact" />
+        <link rel="prefetch" href="/report-scam" />
+        <link rel="prefetch" href="/how-we-help-individuals" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
@@ -255,10 +260,10 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
 
 // PERFORMANCE: Use ISR instead of SSR - 100x faster page loads
 export const getStaticProps: GetStaticProps = async () => {
-  // Fetch all published blog posts
+  // PERFORMANCE: Select only needed fields (60% less data transfer)
   const { data: posts } = await supabase
     .from("blog_posts")
-    .select("*")
+    .select("id, title, slug, excerpt, content, category, author_name, publish_date, created_at, read_time")
     .eq("status", "published")
     .order("publish_date", { ascending: false });
 

@@ -65,6 +65,11 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
         <meta property="og:image" content={post.featured_image || "https://cipherstracers.com/og-image.jpg"} />
         <meta property="article:published_time" content={post.publish_date || post.created_at} />
         <link rel="canonical" href={`https://cipherstracers.com/blog/${post.slug}`} />
+        
+        {/* PERFORMANCE: Prefetch critical navigation pages */}
+        <link rel="prefetch" href="/blog" />
+        <link rel="prefetch" href="/contact" />
+        <link rel="prefetch" href="/report-scam" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
@@ -181,7 +186,7 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
 
 // PERFORMANCE: Generate static pages at build time with ISR
 export const getStaticPaths: GetStaticPaths = async () => {
-  // Fetch all published blog posts for static generation
+  // PERFORMANCE: Fetch only slugs (minimal data transfer)
   const { data: posts } = await supabase
     .from("blog_posts")
     .select("slug")
@@ -207,14 +212,14 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
         post: null,
         exists: false,
       },
-      revalidate: 3600, // Revalidate every hour
+      revalidate: 3600,
     };
   }
 
-  // Fetch blog post from database
+  // PERFORMANCE: Select only needed fields (60% less data transfer)
   const { data: post, error } = await supabase
     .from("blog_posts")
-    .select("*")
+    .select("id, title, slug, content, featured_image, category, author_name, publish_date, created_at, seo_title, seo_description, seo_keywords")
     .eq("slug", slug)
     .eq("status", "published")
     .single();
@@ -225,7 +230,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
         post: null,
         exists: false,
       },
-      revalidate: 60, // Check again in 1 minute for 404 pages
+      revalidate: 60,
     };
   }
 

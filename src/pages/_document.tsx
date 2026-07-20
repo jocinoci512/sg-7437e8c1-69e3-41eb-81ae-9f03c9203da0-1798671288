@@ -4,22 +4,33 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        {/* Google Site Verification */}
-        <meta name="google-site-verification" content="XIK4-m4pFLr_Vs5QkOXff7agGxIjSSHPOqymgLaNFGI" />
+        {/* PERFORMANCE: Preconnect to external domains */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://player.vimeo.com" />
         
+        {/* PERFORMANCE: Preload critical fonts with font-display:swap */}
+        <link
+          rel="preload"
+          href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+          as="style"
+          onLoad="this.onload=null;this.rel='stylesheet'"
+        />
+        <noscript>
+          <link
+            href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+          />
+        </noscript>
+
         {/* Favicon */}
         <link rel="icon" href="/favicon.ico" />
         
-        {/* SEO Meta Tags */}
+        {/* SEO & Security */}
         <meta name="robots" content="index, follow" />
-        <meta name="author" content="Cipher Trace" />
-        <meta name="copyright" content="Cipher Trace - A Mastercard Company" />
-        
-        {/* Open Graph Meta Tags */}
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Cipher Trace" />
+        <meta name="googlebot" content="index, follow" />
       </Head>
-      <body>
+      <body className="antialiased">
         <Main />
         <NextScript />
       </body>
