@@ -90,4 +90,62 @@ body {
   .container {
     @apply mx-auto px-4 md:px-6 lg:px-8 max-w-7xl w-full;
   }
+  
+  /* Blog Content Readability Styles - Dark, Thick Text */
+  .blog-content {
+    @apply text-slate-900;
+  }
+  
+  .blog-content p {
+    @apply text-slate-900 font-normal leading-relaxed mb-4;
+    font-size: 1.125rem; /* 18px for better readability */
+    line-height: 1.75; /* Comfortable line spacing */
+  }
+  
+  .blog-content h2 {
+    @apply text-slate-900 font-bold text-3xl mt-8 mb-4;
+  }
+  
+  .blog-content h3 {
+    @apply text-slate-900 font-bold text-2xl mt-6 mb-3;
+  }
+  
+  .blog-content h4 {
+    @apply text-slate-900 font-semibold text-xl mt-5 mb-2;
+  }
+  
+  .blog-content ul,
+  .blog-content ol {
+    @apply my-4 text-slate-900;
+  }
+  
+  .blog-content li {
+    @apply text-slate-900 leading-relaxed mb-2;
+    font-size: 1.125rem; /* 18px matching paragraph size */
+  }
+  
+  .blog-content strong,
+  .blog-content b {
+    @apply text-slate-900 font-bold;
+  }
+  
+  .blog-content a {
+    @apply text-blue-600 font-semibold no-underline hover:underline;
+  }
+  
+  .blog-content blockquote {
+    @apply border-l-4 border-blue-600 pl-4 italic text-slate-800 my-6;
+  }
+  
+  .blog-content code {
+    @apply bg-slate-100 text-slate-900 px-2 py-1 rounded text-sm font-mono;
+  }
+  
+  .blog-content pre {
+    @apply bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto my-6;
+  }
+  
+  .blog-content pre code {
+    @apply bg-transparent text-slate-100 p-0;
+  }
 }
