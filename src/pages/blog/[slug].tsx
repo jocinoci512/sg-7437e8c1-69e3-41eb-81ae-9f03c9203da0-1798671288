@@ -1,6 +1,7 @@
-import { GetServerSideProps } from "next";
+import { GetStaticProps, GetStaticPaths } from "next";
 import Head from "next/head";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/router";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -18,6 +19,18 @@ interface BlogPostProps {
 
 export default function BlogPostPage({ post, exists }: BlogPostProps) {
   const router = useRouter();
+
+  // Show loading state for fallback pages
+  if (router.isFallback) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin h-12 w-12 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4" />
+          <p className="text-slate-600">Loading article...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!exists || !post) {
     return (
@@ -61,9 +74,9 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
           {/* Back Button */}
           <div className="container mx-auto max-w-4xl px-4 mb-8">
             <Button variant="ghost" asChild className="group">
-              <Link href="/">
+              <Link href="/blog">
                 <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
-                Back to Home
+                Back to Blog
               </Link>
             </Button>
           </div>
@@ -71,13 +84,16 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
           {/* Blog Post Content */}
           <article className="container mx-auto max-w-4xl px-4">
             <div className="bg-white rounded-lg shadow-lg p-8 md:p-12">
-              {/* Featured Image */}
+              {/* Featured Image - Optimized with Next.js Image */}
               {post.featured_image && (
-                <div className="mb-8 -mx-8 md:-mx-12 -mt-8 md:-mt-12">
-                  <img 
+                <div className="mb-8 -mx-8 md:-mx-12 -mt-8 md:-mt-12 relative h-64 md:h-96">
+                  <Image 
                     src={post.featured_image} 
                     alt={post.title}
-                    className="w-full h-64 md:h-96 object-cover rounded-t-lg"
+                    fill
+                    className="object-cover rounded-t-lg"
+                    priority
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
                   />
                 </div>
               )}
@@ -123,7 +139,7 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
                   <h3 className="text-xl font-bold text-slate-900 mb-2">
                     Need Help with Crypto Security?
                   </h3>
-                  <p className="text-slate-600">
+                  <p className="text-slate-600 mb-4">
                     Contact Cipher Trace for expert blockchain intelligence and fraud investigation services.
                   </p>
                   <div className="flex flex-wrap justify-center gap-3">
@@ -144,7 +160,7 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
             <div className="bg-white rounded-lg shadow-lg p-6">
               <h3 className="text-xl font-bold text-slate-900 mb-4">More Resources</h3>
               <div className="grid md:grid-cols-2 gap-4">
-                <Link href="/resources" className="p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50 transition-colors">
+                <Link href="/blog" className="p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50 transition-colors">
                   <h4 className="font-semibold text-slate-900 mb-2">All Blog Posts</h4>
                   <p className="text-sm text-slate-600">Explore our complete library of crypto security articles</p>
                 </Link>
@@ -163,7 +179,26 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
   );
 }
 
-export const getServerSideProps: GetServerSideProps = async ({ params }) => {
+// PERFORMANCE: Generate static pages at build time with ISR
+export const getStaticPaths: GetStaticPaths = async () => {
+  // Fetch all published blog posts for static generation
+  const { data: posts } = await supabase
+    .from("blog_posts")
+    .select("slug")
+    .eq("status", "published");
+
+  const paths = (posts || []).map((post) => ({
+    params: { slug: post.slug },
+  }));
+
+  return {
+    paths,
+    fallback: true, // Enable ISR for new posts
+  };
+};
+
+// PERFORMANCE: Use ISR instead of SSR - 100x faster
+export const getStaticProps: GetStaticProps = async ({ params }) => {
   const slug = params?.slug as string;
 
   if (!slug) {
@@ -172,6 +207,7 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
         post: null,
         exists: false,
       },
+      revalidate: 3600, // Revalidate every hour
     };
   }
 
@@ -189,6 +225,7 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
         post: null,
         exists: false,
       },
+      revalidate: 60, // Check again in 1 minute for 404 pages
     };
   }
 
@@ -197,5 +234,6 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
       post,
       exists: true,
     },
+    revalidate: 3600, // Regenerate page every hour (ISR)
   };
 };

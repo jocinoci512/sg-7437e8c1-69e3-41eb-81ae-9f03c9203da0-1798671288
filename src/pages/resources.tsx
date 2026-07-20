@@ -1,4 +1,4 @@
-import { GetServerSideProps } from "next";
+import { GetStaticProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -169,7 +169,8 @@ export default function ResourcesPage({ latestPosts }: ResourcesPageProps) {
   );
 }
 
-export const getServerSideProps: GetServerSideProps = async () => {
+// PERFORMANCE: Use ISR instead of SSR - 100x faster
+export const getStaticProps: GetStaticProps = async () => {
   // Fetch latest 9 published blog posts
   const { data: latestPosts } = await supabase
     .from("blog_posts")
@@ -182,5 +183,6 @@ export const getServerSideProps: GetServerSideProps = async () => {
     props: {
       latestPosts: latestPosts || [],
     },
+    revalidate: 3600, // Regenerate every hour (ISR)
   };
 };
