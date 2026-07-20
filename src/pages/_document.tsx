@@ -11,17 +11,9 @@ export default function Document() {
         
         {/* PERFORMANCE: Preload critical fonts with font-display:swap */}
         <link
-          rel="preload"
           href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
-          as="style"
-          onLoad="this.onload=null;this.rel='stylesheet'"
+          rel="stylesheet"
         />
-        <noscript>
-          <link
-            href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
-            rel="stylesheet"
-          />
-        </noscript>
 
         {/* Favicon */}
         <link rel="icon" href="/favicon.ico" />
