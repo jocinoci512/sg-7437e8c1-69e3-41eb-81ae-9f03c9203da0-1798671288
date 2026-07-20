@@ -134,7 +134,7 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
 
               {/* Blog Content */}
               <div 
-                className="blog-content prose prose-slate max-w-none prose-headings:font-bold prose-h2:text-3xl prose-h2:mt-8 prose-h2:mb-4 prose-h3:text-2xl prose-h3:mt-6 prose-h3:mb-3 prose-p:text-slate-700 prose-p:leading-relaxed prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline prose-strong:text-slate-900 prose-ul:my-4 prose-ol:my-4 prose-li:text-slate-700"
+                className="blog-content prose prose-slate max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-h2:text-3xl prose-h2:mt-8 prose-h2:mb-4 prose-h3:text-2xl prose-h3:mt-6 prose-h3:mb-3 prose-p:text-slate-900 prose-p:leading-relaxed prose-p:font-normal prose-a:text-blue-600 prose-a:font-semibold prose-a:no-underline hover:prose-a:underline prose-strong:text-slate-900 prose-strong:font-bold prose-ul:my-4 prose-ol:my-4 prose-li:text-slate-900 prose-li:leading-relaxed"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
 
