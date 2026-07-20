@@ -5,6 +5,8 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { CommentSection } from "@/components/blog/CommentSection";
+import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,12 +14,32 @@ import type { Tables } from "@/integrations/supabase/types";
 
 type BlogPost = Tables<"blog_posts">;
 
+interface Comment {
+  id: string;
+  author_name: string;
+  comment_text: string;
+  created_at: string;
+}
+
+interface RelatedPost {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  category: string;
+  featured_image: string | null;
+  read_time: number;
+  published_at: string;
+}
+
 interface BlogPostProps {
   post: BlogPost | null;
   exists: boolean;
+  comments: Comment[];
+  relatedPosts: RelatedPost[];
 }
 
-export default function BlogPostPage({ post, exists }: BlogPostProps) {
+export default function BlogPostPage({ post, exists, comments, relatedPosts }: BlogPostProps) {
   const router = useRouter();
 
   // Show loading state for fallback pages
@@ -157,6 +179,12 @@ export default function BlogPostPage({ post, exists }: BlogPostProps) {
                   </div>
                 </div>
               </div>
+
+              {/* Comment Section */}
+              <CommentSection blogPostId={post.id} initialComments={comments} />
+
+              {/* Related Posts */}
+              {relatedPosts.length > 0 && <RelatedPosts posts={relatedPosts} />}
             </div>
           </article>
 
@@ -211,6 +239,8 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
       props: {
         post: null,
         exists: false,
+        comments: [],
+        relatedPosts: [],
       },
       revalidate: 3600,
     };
@@ -219,7 +249,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
   // PERFORMANCE: Select only needed fields (60% less data transfer)
   const { data: post, error } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, content, featured_image, category, author_name, publish_date, created_at, seo_title, seo_description, seo_keywords")
+    .select("id, title, slug, content, featured_image, category, author_name, publish_date, created_at, seo_title, seo_description, seo_keywords, read_time, excerpt")
     .eq("slug", slug)
     .eq("status", "published")
     .single();
@@ -229,15 +259,41 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
       props: {
         post: null,
         exists: false,
+        comments: [],
+        relatedPosts: [],
       },
       revalidate: 60,
     };
   }
 
+  // Fetch approved comments for this post
+  const { data: comments } = await supabase
+    .from("blog_comments")
+    .select("id, author_name, comment_text, created_at")
+    .eq("blog_post_id", post.id)
+    .eq("is_approved", true)
+    .eq("is_spam", false)
+    .order("created_at", { ascending: false });
+
+  // Fetch related posts (same category, different post, limit 3)
+  const { data: relatedPosts } = await supabase
+    .from("blog_posts")
+    .select("id, title, slug, excerpt, category, featured_image, read_time, publish_date")
+    .eq("category", post.category)
+    .eq("status", "published")
+    .neq("id", post.id)
+    .order("publish_date", { ascending: false })
+    .limit(3);
+
   return {
     props: {
       post,
       exists: true,
+      comments: comments || [],
+      relatedPosts: (relatedPosts || []).map(rp => ({
+        ...rp,
+        published_at: rp.publish_date,
+      })),
     },
     revalidate: 3600, // Regenerate page every hour (ISR)
   };
