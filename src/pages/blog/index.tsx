@@ -1,6 +1,7 @@
 import { GetStaticProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -122,7 +123,18 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
                 <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-8">Featured Articles</h2>
                 <div className="grid md:grid-cols-3 gap-6">
                   {featuredPosts.map((post) => (
-                    <Card key={post.id} className="hover:shadow-xl transition-shadow border-blue-100">
+                    <Card key={post.id} className="hover:shadow-xl transition-shadow border-blue-100 overflow-hidden">
+                      {post.featured_image && (
+                        <div className="relative h-48 w-full overflow-hidden">
+                          <Image
+                            src={post.featured_image}
+                            alt={post.title}
+                            fill
+                            className="object-cover hover:scale-105 transition-transform duration-300"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
+                          />
+                        </div>
+                      )}
                       <CardHeader>
                         {post.category && (
                           <Badge variant="secondary" className="mb-2 w-fit bg-blue-100 text-blue-700">
@@ -189,7 +201,18 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
               ) : (
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {filteredPosts.map((post) => (
-                    <Card key={post.id} className="hover:shadow-lg transition-shadow">
+                    <Card key={post.id} className="hover:shadow-lg transition-shadow overflow-hidden">
+                      {post.featured_image && (
+                        <div className="relative h-48 w-full overflow-hidden">
+                          <Image
+                            src={post.featured_image}
+                            alt={post.title}
+                            fill
+                            className="object-cover hover:scale-105 transition-transform duration-300"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                          />
+                        </div>
+                      )}
                       <CardHeader>
                         {post.category && (
                           <Badge variant="outline" className="mb-2 w-fit">
@@ -260,10 +283,10 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
 
 // PERFORMANCE: Use ISR instead of SSR - 100x faster page loads
 export const getStaticProps: GetStaticProps = async () => {
-  // PERFORMANCE: Select only needed fields (60% less data transfer)
+  // PERFORMANCE: Select only needed fields INCLUDING featured_image for image display
   const { data: posts } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, excerpt, content, category, author_name, publish_date, created_at, read_time")
+    .select("id, title, slug, excerpt, content, category, author_name, publish_date, created_at, read_time, featured_image")
     .eq("status", "published")
     .order("publish_date", { ascending: false });
 

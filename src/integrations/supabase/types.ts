@@ -12,4 +12,4 @@ export type Enums<T extends keyof Database['public']['Enums']> = Database['publi
 export type Functions<T extends keyof Database['public']['Functions']> = Database['public']['Functions'][T];
 
 // Project reference: czxkyxigekbnqadwdylt
-// Last updated: 2026-09-03T13:26:24.716176
+// Last updated: 2026-09-03T13:34:51.012455
