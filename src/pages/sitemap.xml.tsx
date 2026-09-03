@@ -1,4 +1,4 @@
-import { GetStaticProps } from "next";
+import { GetServerSideProps } from "next";
 import { supabase } from "@/integrations/supabase/client";
 
 const baseUrl = "https://cipherstracers.com";
@@ -30,8 +30,12 @@ ${pages
 </urlset>`;
 };
 
-// PERFORMANCE: Changed from getServerSideProps to getStaticProps for better crawling
-export const getStaticProps: GetStaticProps = async () => {
+export default function SitemapXML() {
+  return null;
+}
+
+// PERFORMANCE: Use getServerSideProps with caching headers for sitemap
+export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const currentDate = new Date().toISOString();
 
   // Define static pages with their SEO metadata
@@ -130,36 +134,15 @@ export const getStaticProps: GetStaticProps = async () => {
   // Generate the XML sitemap
   const sitemap = generateSiteMap(allPages);
 
-  return {
-    props: {
-      sitemap,
-    },
-    revalidate: 3600, // Regenerate sitemap every hour (ISR)
-  };
-};
-
-interface SitemapProps {
-  sitemap: string;
-}
-
-export default function SitemapXML({ sitemap }: SitemapProps) {
-  return null;
-}
-
-// Custom getServerSideProps to serve the XML
-export async function getServerSideProps(context: any) {
-  const { props } = await getStaticProps({} as any);
-  const { res } = context;
-
-  // Set response headers
+  // Set response headers for caching and content type
   res.setHeader("Content-Type", "text/xml; charset=utf-8");
   res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
 
   // Send the XML to the browser
-  res.write(props.sitemap);
+  res.write(sitemap);
   res.end();
 
   return {
     props: {},
   };
-}
+};
