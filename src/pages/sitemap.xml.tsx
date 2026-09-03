@@ -1,4 +1,4 @@
-import { GetServerSideProps } from "next";
+import { GetStaticProps } from "next";
 import { supabase } from "@/integrations/supabase/client";
 
 const baseUrl = "https://cipherstracers.com";
@@ -14,6 +14,7 @@ const generateSiteMap = (pages: SitemapPage[]): string => {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 ${pages
@@ -29,7 +30,8 @@ ${pages
 </urlset>`;
 };
 
-export const getServerSideProps: GetServerSideProps = async ({ res }) => {
+// PERFORMANCE: Changed from getServerSideProps to getStaticProps for better crawling
+export const getStaticProps: GetStaticProps = async () => {
   const currentDate = new Date().toISOString();
 
   // Define static pages with their SEO metadata
@@ -66,6 +68,12 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     },
     {
       url: `${baseUrl}/blog`,
+      lastmod: currentDate,
+      changefreq: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/faq`,
       lastmod: currentDate,
       changefreq: "weekly",
       priority: 0.8,
@@ -122,19 +130,36 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   // Generate the XML sitemap
   const sitemap = generateSiteMap(allPages);
 
+  return {
+    props: {
+      sitemap,
+    },
+    revalidate: 3600, // Regenerate sitemap every hour (ISR)
+  };
+};
+
+interface SitemapProps {
+  sitemap: string;
+}
+
+export default function SitemapXML({ sitemap }: SitemapProps) {
+  return null;
+}
+
+// Custom getServerSideProps to serve the XML
+export async function getServerSideProps(context: any) {
+  const { props } = await getStaticProps({} as any);
+  const { res } = context;
+
   // Set response headers
-  res.setHeader("Content-Type", "text/xml");
-  res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate");
+  res.setHeader("Content-Type", "text/xml; charset=utf-8");
+  res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
 
   // Send the XML to the browser
-  res.write(sitemap);
+  res.write(props.sitemap);
   res.end();
 
   return {
     props: {},
   };
-};
-
-export default function SitemapXML() {
-  return null;
 }
