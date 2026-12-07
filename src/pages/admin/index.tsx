@@ -11,12 +11,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import AdminLayout from "@/components/admin/AdminLayout";
 import AnalyticsSection from "@/components/admin/AnalyticsSection";
-import { Shield, FileText, Image as ImageIcon, Search, BarChart3, Settings, Plus, Edit, Trash2, Save, Upload } from "lucide-react";
+import { MessagesSection } from "@/components/admin/MessagesSection";
+import { Shield, FileText, Image as ImageIcon, Search, BarChart3, Plus, Edit, Trash2, Save, Upload, Inbox, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import * as cmsContentService from "@/services/cmsContentService";
 import * as cmsBlogService from "@/services/cmsBlogService";
 import * as cmsMediaService from "@/services/cmsMediaService";
 import * as cmsSeoService from "@/services/cmsSeoService";
+import { authService } from "@/services/authService";
 import type { Tables } from "@/integrations/supabase/types";
 
 type WebsiteContent = Tables<"website_content">;
@@ -25,16 +27,17 @@ type MediaItem = Tables<"media_library">;
 type PageSEO = Tables<"page_seo">;
 
 export default function AdminDashboard() {
+  const [authChecked, setAuthChecked] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [loginForm, setLoginForm] = useState({ username: "", password: "" });
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [authForm, setAuthForm] = useState({ email: "", password: "" });
+  const [authLoading, setAuthLoading] = useState(false);
   const { toast } = useToast();
 
-  // Content Management State
   const [contentSections, setContentSections] = useState<WebsiteContent[]>([]);
   const [selectedContent, setSelectedContent] = useState<WebsiteContent | null>(null);
   const [contentLoading, setContentLoading] = useState(true);
 
-  // Blog Management State
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(null);
   const [blogFormData, setBlogFormData] = useState({
@@ -51,34 +54,57 @@ export default function AdminDashboard() {
   });
   const [blogLoading, setBlogLoading] = useState(true);
 
-  // Media Library State
   const [mediaItems, setMediaItems] = useState<MediaItem[]>([]);
   const [uploadingMedia, setUploadingMedia] = useState(false);
   const [mediaLoading, setMediaLoading] = useState(true);
 
-  // SEO Settings State
   const [seoPages, setSeoPages] = useState<PageSEO[]>([]);
   const [selectedSeo, setSelectedSeo] = useState<PageSEO | null>(null);
   const [seoLoading, setSeoLoading] = useState(true);
 
-  const handleLogin = (e: React.FormEvent) => {
+  useEffect(() => {
+    authService.getCurrentSession().then((session) => {
+      setIsAuthenticated(!!session);
+      setAuthChecked(true);
+    });
+
+    const { data: listener } = authService.onAuthStateChange((_event, session) => {
+      setIsAuthenticated(!!session);
+    });
+
+    return () => {
+      listener?.subscription.unsubscribe();
+    };
+  }, []);
+
+  const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (loginForm.username === "admin" && loginForm.password === "cipheradmin2024") {
-      setIsAuthenticated(true);
-      toast({
-        title: "Login Successful",
-        description: "Welcome to the Cipher Trace CMS dashboard",
-      });
+    setAuthLoading(true);
+
+    if (mode === "signin") {
+      const { error } = await authService.signIn(authForm.email, authForm.password);
+      if (error) {
+        toast({ title: "Login Failed", description: error.message, variant: "destructive" });
+      } else {
+        toast({ title: "Login Successful", description: "Welcome to the Cipher Trace CMS dashboard" });
+      }
     } else {
-      toast({
-        title: "Login Failed",
-        description: "Invalid credentials",
-        variant: "destructive",
-      });
+      const { error } = await authService.signUp(authForm.email, authForm.password);
+      if (error) {
+        toast({ title: "Sign Up Failed", description: error.message, variant: "destructive" });
+      } else {
+        toast({ title: "Account Created", description: "You can now sign in with these credentials. Check your email if confirmation is required." });
+        setMode("signin");
+      }
     }
+    setAuthLoading(false);
   };
 
-  // Load Content Sections
+  const handleLogout = async () => {
+    await authService.signOut();
+    setIsAuthenticated(false);
+  };
+
   useEffect(() => {
     if (isAuthenticated) {
       loadContentSections();
@@ -91,132 +117,84 @@ export default function AdminDashboard() {
   const loadContentSections = async () => {
     setContentLoading(true);
     const result = await cmsContentService.getAllContent();
-    if (result) {
-      setContentSections(result);
-    }
+    if (result) setContentSections(result);
     setContentLoading(false);
   };
 
   const loadBlogPosts = async () => {
     setBlogLoading(true);
     const result = await cmsBlogService.getAllBlogPosts();
-    if (result) {
-      setBlogPosts(result);
-    }
+    if (result) setBlogPosts(result);
     setBlogLoading(false);
   };
 
   const loadMediaItems = async () => {
     setMediaLoading(true);
     const result = await cmsMediaService.getAllMedia();
-    if (result) {
-      setMediaItems(result);
-    }
+    if (result) setMediaItems(result);
     setMediaLoading(false);
   };
 
   const loadSeoPages = async () => {
     setSeoLoading(true);
     const result = await cmsSeoService.getAllSEO();
-    if (result) {
-      setSeoPages(result);
-    }
+    if (result) setSeoPages(result);
     setSeoLoading(false);
   };
 
-  // Content Management Functions
   const handleUpdateContent = async (content: WebsiteContent) => {
     const result = await cmsContentService.updateContentSection(content.id, {
       content_text: content.content_text
     });
-    
     if (result.success) {
-      toast({
-        title: "Content Updated",
-        description: "Website content saved successfully",
-      });
+      toast({ title: "Content Updated", description: "Website content saved successfully" });
       loadContentSections();
       setSelectedContent(null);
     } else {
-      toast({
-        title: "Update Failed",
-        description: result.error || "Failed to update content",
-        variant: "destructive",
-      });
+      toast({ title: "Update Failed", description: result.error || "Failed to update content", variant: "destructive" });
     }
   };
 
-  // Blog Management Functions
   const handleCreateBlogPost = async () => {
     const result = await cmsBlogService.createBlogPost(blogFormData);
-    
     if (result.success) {
-      toast({
-        title: "Blog Post Created",
-        description: "Your blog post has been created successfully",
-      });
+      toast({ title: "Blog Post Created", description: "Your blog post has been created successfully" });
       loadBlogPosts();
       resetBlogForm();
     } else {
-      toast({
-        title: "Creation Failed",
-        description: result.error || "Failed to create blog post",
-        variant: "destructive",
-      });
+      toast({ title: "Creation Failed", description: result.error || "Failed to create blog post", variant: "destructive" });
     }
   };
 
   const handleUpdateBlogPost = async () => {
     if (!selectedBlogPost) return;
-    
     const result = await cmsBlogService.updateBlogPost(selectedBlogPost.id, blogFormData);
-    
     if (result.success) {
-      toast({
-        title: "Blog Post Updated",
-        description: "Changes saved successfully",
-      });
+      toast({ title: "Blog Post Updated", description: "Changes saved successfully" });
       loadBlogPosts();
       setSelectedBlogPost(null);
       resetBlogForm();
     } else {
-      toast({
-        title: "Update Failed",
-        description: result.error || "Failed to update blog post",
-        variant: "destructive",
-      });
+      toast({ title: "Update Failed", description: result.error || "Failed to update blog post", variant: "destructive" });
     }
   };
 
   const handleDeleteBlogPost = async (id: string) => {
     if (!confirm("Are you sure you want to delete this blog post?")) return;
-    
     const result = await cmsBlogService.deleteBlogPost(id);
-    
     if (result.success) {
-      toast({
-        title: "Blog Post Deleted",
-        description: "Post removed successfully",
-      });
+      toast({ title: "Blog Post Deleted", description: "Post removed successfully" });
       loadBlogPosts();
     } else {
-      toast({
-        title: "Deletion Failed",
-        description: result.error || "Failed to delete blog post",
-        variant: "destructive",
-      });
+      toast({ title: "Deletion Failed", description: result.error || "Failed to delete blog post", variant: "destructive" });
     }
   };
 
   const handlePublishToggle = async (post: BlogPost) => {
     const newStatus = post.status === "published" ? "draft" : "published";
     const result = await cmsBlogService.updateBlogPost(post.id, { status: newStatus });
-    
     if (result.success) {
-      toast({
-        title: newStatus === "published" ? "Post Published" : "Post Unpublished",
-        description: `Blog post is now ${newStatus}`,
-      });
+      toast({ title: newStatus === "published" ? "Post Published" : "Post Unpublished", description: `Blog post is now ${newStatus}` });
       loadBlogPosts();
     }
   };
@@ -252,51 +230,31 @@ export default function AdminDashboard() {
     });
   };
 
-  // Media Management Functions
   const handleMediaUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
     setUploadingMedia(true);
     const result = await cmsMediaService.uploadMedia(file, file.name.replace(/\.[^/.]+$/, ""));
-    
     if (result.success && result.data) {
-      toast({
-        title: "Upload Successful",
-        description: "Image uploaded to media library",
-      });
+      toast({ title: "Upload Successful", description: "Image uploaded to media library" });
       loadMediaItems();
     } else {
-      toast({
-        title: "Upload Failed",
-        description: result.error || "Failed to upload image",
-        variant: "destructive",
-      });
+      toast({ title: "Upload Failed", description: result.error || "Failed to upload image", variant: "destructive" });
     }
     setUploadingMedia(false);
   };
 
   const handleDeleteMedia = async (id: string) => {
     if (!confirm("Delete this image from media library?")) return;
-    
     const result = await cmsMediaService.deleteMedia(id);
-    
     if (result.success) {
-      toast({
-        title: "Media Deleted",
-        description: "Image removed from library",
-      });
+      toast({ title: "Media Deleted", description: "Image removed from library" });
       loadMediaItems();
     } else {
-      toast({
-        title: "Deletion Failed",
-        description: result.error || "Failed to delete media",
-        variant: "destructive",
-      });
+      toast({ title: "Deletion Failed", description: result.error || "Failed to delete media", variant: "destructive" });
     }
   };
 
-  // SEO Management Functions
   const handleUpdateSeo = async (seo: PageSEO) => {
     const result = await cmsSeoService.upsertPageSEO({
       page_slug: seo.page_slug,
@@ -305,22 +263,22 @@ export default function AdminDashboard() {
       seo_keywords: seo.seo_keywords || undefined,
       og_image: seo.og_image || undefined
     });
-    
     if (result.success) {
-      toast({
-        title: "SEO Updated",
-        description: "Page SEO settings saved successfully",
-      });
+      toast({ title: "SEO Updated", description: "Page SEO settings saved successfully" });
       loadSeoPages();
       setSelectedSeo(null);
     } else {
-      toast({
-        title: "Update Failed",
-        description: result.error || "Failed to update SEO",
-        variant: "destructive",
-      });
+      toast({ title: "Update Failed", description: result.error || "Failed to update SEO", variant: "destructive" });
     }
   };
+
+  if (!authChecked) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 to-blue-900 flex items-center justify-center">
+        <Loader2 className="h-8 w-8 text-white animate-spin" />
+      </div>
+    );
+  }
 
   if (!isAuthenticated) {
     return (
@@ -338,18 +296,18 @@ export default function AdminDashboard() {
               </div>
               <CardTitle className="text-2xl">Admin Access</CardTitle>
               <CardDescription>
-                Secure login to Cipher Trace CMS dashboard
+                {mode === "signin" ? "Secure login to Cipher Trace CMS dashboard" : "Create your first admin account"}
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleLogin} className="space-y-4">
+              <form onSubmit={handleAuthSubmit} className="space-y-4">
                 <div>
-                  <Label htmlFor="username">Username</Label>
+                  <Label htmlFor="email">Email</Label>
                   <Input
-                    id="username"
-                    type="text"
-                    value={loginForm.username}
-                    onChange={(e) => setLoginForm({ ...loginForm, username: e.target.value })}
+                    id="email"
+                    type="email"
+                    value={authForm.email}
+                    onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
                     className="mt-1"
                     required
                   />
@@ -359,16 +317,25 @@ export default function AdminDashboard() {
                   <Input
                     id="password"
                     type="password"
-                    value={loginForm.password}
-                    onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
+                    value={authForm.password}
+                    onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
                     className="mt-1"
+                    minLength={6}
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700">
-                  Sign In
+                <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={authLoading}>
+                  {authLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                  {mode === "signin" ? "Sign In" : "Create Account"}
                 </Button>
               </form>
+              <button
+                type="button"
+                onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
+                className="w-full text-center text-sm text-slate-500 hover:text-blue-600 mt-4"
+              >
+                {mode === "signin" ? "First time here? Create admin account" : "Already have an account? Sign in"}
+              </button>
             </CardContent>
           </Card>
         </div>
@@ -383,7 +350,7 @@ export default function AdminDashboard() {
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
-      <AdminLayout onLogout={() => setIsAuthenticated(false)}>
+      <AdminLayout onLogout={handleLogout}>
         <div className="space-y-6">
           <div>
             <h1 className="text-3xl font-bold text-slate-900">Content Management System</h1>
@@ -391,7 +358,7 @@ export default function AdminDashboard() {
           </div>
 
           <Tabs defaultValue="content" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-5">
+            <TabsList className="grid w-full grid-cols-6">
               <TabsTrigger value="content" className="flex items-center gap-2">
                 <FileText className="h-4 w-4" />
                 Content
@@ -408,13 +375,16 @@ export default function AdminDashboard() {
                 <Search className="h-4 w-4" />
                 SEO
               </TabsTrigger>
+              <TabsTrigger value="messages" className="flex items-center gap-2">
+                <Inbox className="h-4 w-4" />
+                Messages
+              </TabsTrigger>
               <TabsTrigger value="analytics" className="flex items-center gap-2">
                 <BarChart3 className="h-4 w-4" />
                 Analytics
               </TabsTrigger>
             </TabsList>
 
-            {/* Content Management Tab */}
             <TabsContent value="content">
               <Card>
                 <CardHeader>
@@ -441,7 +411,7 @@ export default function AdminDashboard() {
                             </div>
                             <Badge variant="secondary">{section.section_type}</Badge>
                           </div>
-                          
+
                           {selectedContent?.id === section.id ? (
                             <div className="space-y-3">
                               <Textarea
@@ -451,19 +421,11 @@ export default function AdminDashboard() {
                                 className="w-full"
                               />
                               <div className="flex gap-2">
-                                <Button 
-                                  onClick={() => handleUpdateContent(selectedContent)}
-                                  size="sm"
-                                  className="bg-blue-600 hover:bg-blue-700"
-                                >
+                                <Button onClick={() => handleUpdateContent(selectedContent)} size="sm" className="bg-blue-600 hover:bg-blue-700">
                                   <Save className="h-4 w-4 mr-2" />
                                   Save Changes
                                 </Button>
-                                <Button 
-                                  onClick={() => setSelectedContent(null)}
-                                  size="sm"
-                                  variant="outline"
-                                >
+                                <Button onClick={() => setSelectedContent(null)} size="sm" variant="outline">
                                   Cancel
                                 </Button>
                               </div>
@@ -471,11 +433,7 @@ export default function AdminDashboard() {
                           ) : (
                             <div className="space-y-3">
                               <p className="text-sm text-slate-700">{section.content_text}</p>
-                              <Button 
-                                onClick={() => setSelectedContent(section)}
-                                size="sm"
-                                variant="outline"
-                              >
+                              <Button onClick={() => setSelectedContent(section)} size="sm" variant="outline">
                                 <Edit className="h-4 w-4 mr-2" />
                                 Edit
                               </Button>
@@ -489,7 +447,6 @@ export default function AdminDashboard() {
               </Card>
             </TabsContent>
 
-            {/* Blog Management Tab */}
             <TabsContent value="blog">
               <div className="space-y-6">
                 <Card>
@@ -591,7 +548,7 @@ export default function AdminDashboard() {
                           />
                         </div>
                       </div>
-                      
+
                       <div>
                         <Label htmlFor="seo-keywords">SEO Keywords</Label>
                         <Input
@@ -605,8 +562,8 @@ export default function AdminDashboard() {
 
                       <div className="flex items-center gap-2">
                         <Label htmlFor="blog-status">Status:</Label>
-                        <Select 
-                          value={blogFormData.status} 
+                        <Select
+                          value={blogFormData.status}
                           onValueChange={(value: "draft" | "published" | "unpublished") => setBlogFormData({ ...blogFormData, status: value })}
                         >
                           <SelectTrigger className="w-40">
@@ -623,14 +580,11 @@ export default function AdminDashboard() {
                       <div className="flex gap-2 pt-4">
                         {selectedBlogPost ? (
                           <>
-                            <Button 
-                              onClick={handleUpdateBlogPost}
-                              className="bg-blue-600 hover:bg-blue-700"
-                            >
+                            <Button onClick={handleUpdateBlogPost} className="bg-blue-600 hover:bg-blue-700">
                               <Save className="h-4 w-4 mr-2" />
                               Update Post
                             </Button>
-                            <Button 
+                            <Button
                               onClick={() => {
                                 setSelectedBlogPost(null);
                                 resetBlogForm();
@@ -641,10 +595,7 @@ export default function AdminDashboard() {
                             </Button>
                           </>
                         ) : (
-                          <Button 
-                            onClick={handleCreateBlogPost}
-                            className="bg-blue-600 hover:bg-blue-700"
-                          >
+                          <Button onClick={handleCreateBlogPost} className="bg-blue-600 hover:bg-blue-700">
                             <Plus className="h-4 w-4 mr-2" />
                             Create Post
                           </Button>
@@ -685,14 +636,10 @@ export default function AdminDashboard() {
                                 checked={post.status === "published"}
                                 onCheckedChange={() => handlePublishToggle(post)}
                               />
-                              <Button 
-                                onClick={() => selectBlogPostForEdit(post)}
-                                size="sm"
-                                variant="outline"
-                              >
+                              <Button onClick={() => selectBlogPostForEdit(post)} size="sm" variant="outline">
                                 <Edit className="h-4 w-4" />
                               </Button>
-                              <Button 
+                              <Button
                                 onClick={() => handleDeleteBlogPost(post.id)}
                                 size="sm"
                                 variant="outline"
@@ -710,7 +657,6 @@ export default function AdminDashboard() {
               </div>
             </TabsContent>
 
-            {/* Media Library Tab */}
             <TabsContent value="media">
               <Card>
                 <CardHeader>
@@ -751,8 +697,8 @@ export default function AdminDashboard() {
                         {mediaItems.map((item) => (
                           <div key={item.id} className="border rounded-lg overflow-hidden">
                             <div className="aspect-square bg-slate-100 flex items-center justify-center">
-                              <img 
-                                src={item.file_url} 
+                              <img
+                                src={item.file_url}
                                 alt={item.alt_text || item.file_name}
                                 className="w-full h-full object-cover"
                               />
@@ -766,10 +712,7 @@ export default function AdminDashboard() {
                                   className="flex-1 text-xs"
                                   onClick={() => {
                                     navigator.clipboard.writeText(item.file_url);
-                                    toast({
-                                      title: "URL Copied",
-                                      description: "Image URL copied to clipboard",
-                                    });
+                                    toast({ title: "URL Copied", description: "Image URL copied to clipboard" });
                                   }}
                                 >
                                   Copy URL
@@ -793,7 +736,6 @@ export default function AdminDashboard() {
               </Card>
             </TabsContent>
 
-            {/* SEO Settings Tab */}
             <TabsContent value="seo">
               <Card>
                 <CardHeader>
@@ -818,7 +760,7 @@ export default function AdminDashboard() {
                               <h3 className="font-medium text-slate-900">/{seo.page_slug}</h3>
                             </div>
                           </div>
-                          
+
                           {selectedSeo?.id === seo.id ? (
                             <div className="space-y-3">
                               <div>
@@ -855,19 +797,11 @@ export default function AdminDashboard() {
                                 />
                               </div>
                               <div className="flex gap-2">
-                                <Button 
-                                  onClick={() => handleUpdateSeo(selectedSeo)}
-                                  size="sm"
-                                  className="bg-blue-600 hover:bg-blue-700"
-                                >
+                                <Button onClick={() => handleUpdateSeo(selectedSeo)} size="sm" className="bg-blue-600 hover:bg-blue-700">
                                   <Save className="h-4 w-4 mr-2" />
                                   Save SEO
                                 </Button>
-                                <Button 
-                                  onClick={() => setSelectedSeo(null)}
-                                  size="sm"
-                                  variant="outline"
-                                >
+                                <Button onClick={() => setSelectedSeo(null)} size="sm" variant="outline">
                                   Cancel
                                 </Button>
                               </div>
@@ -879,11 +813,7 @@ export default function AdminDashboard() {
                               {seo.seo_keywords && (
                                 <p className="text-sm text-slate-700"><strong>Keywords:</strong> {seo.seo_keywords}</p>
                               )}
-                              <Button 
-                                onClick={() => setSelectedSeo(seo)}
-                                size="sm"
-                                variant="outline"
-                              >
+                              <Button onClick={() => setSelectedSeo(seo)} size="sm" variant="outline">
                                 <Edit className="h-4 w-4 mr-2" />
                                 Edit SEO
                               </Button>
@@ -897,7 +827,10 @@ export default function AdminDashboard() {
               </Card>
             </TabsContent>
 
-            {/* Analytics Tab */}
+            <TabsContent value="messages">
+              <MessagesSection />
+            </TabsContent>
+
             <TabsContent value="analytics">
               <AnalyticsSection />
             </TabsContent>
