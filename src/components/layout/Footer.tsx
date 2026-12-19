@@ -99,7 +99,7 @@ export default function Footer() {
 
         <div className="border-t border-slate-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-slate-400">
-            © {new Date().getFullYear()} Cipher Trace. A Mastercard Company. All rights reserved.
+            © {new Date().getFullYear()} Cipher Trace. All rights reserved.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link href="/privacy" className="text-sm text-slate-400 hover:text-white transition-colors">Privacy Policy</Link>

@@ -33,7 +33,7 @@ export default function Document() {
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="googlebot" content="index, follow" />
         <meta name="bingbot" content="index, follow" />
-        <meta name="author" content="Cipher Trace - Mastercard" />
+        <meta name="author" content="Cipher Trace" />
         <meta name="language" content="English" />
         <meta name="revisit-after" content="7 days" />
         

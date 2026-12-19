@@ -48,7 +48,7 @@ const certifications = [
   { name: "SOC 2 Type II Certified", icon: "🔒", description: "Highest security standards" },
   { name: "ISO 27001 Compliant", icon: "🛡️", description: "International security certification" },
   { name: "GDPR Compliant", icon: "🇪🇺", description: "European data protection" },
-  { name: "Mastercard Acquired 2021", icon: "💳", description: "Trusted by financial leaders" }
+  { name: "24/7 Monitoring", icon: "⏱️", description: "Round-the-clock case tracking" }
 ];
 
 const globalPresence = [
@@ -57,14 +57,14 @@ const globalPresence = [
     countries: ["🇺🇸 United States", "🇨🇦 Canada"], 
     clients: "285+", 
     recovered: "$320M+",
-    highlight: "FBI Partnership"
+    highlight: "North America Operations"
   },
   { 
     region: "Europe", 
     countries: ["🇬🇧 United Kingdom", "🇩🇪 Germany", "🇫🇷 France", "🇪🇸 Spain"], 
     clients: "190+", 
     recovered: "€280M+",
-    highlight: "Europol Collaboration"
+    highlight: "Europe Operations"
   },
   { 
     region: "Asia-Pacific", 
@@ -218,17 +218,17 @@ export default function TrustSignals() {
               </div>
             </div>
             <div className="text-center lg:text-right">
-              <div className="bg-gradient-to-r from-red-500 via-orange-500 to-red-600 text-white px-8 py-4 rounded-xl font-bold text-2xl mb-3 shadow-lg">
-                Mastercard
+              <div className="bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 text-white px-8 py-4 rounded-xl font-bold text-2xl mb-3 shadow-lg">
+                24/7
               </div>
               <Badge variant="outline" className="mb-3 bg-green-50 text-green-700 border-green-200">
-                ✅ Acquired 2021
+                ✅ Global Support
               </Badge>
               <div className="text-sm text-slate-600 mb-2">
-                Part of the global Mastercard family
+                Always available when you need us
               </div>
               <div className="text-xs text-slate-500">
-                Backed by a Fortune 100 company
+                Dedicated blockchain forensics team
               </div>
             </div>
           </div>

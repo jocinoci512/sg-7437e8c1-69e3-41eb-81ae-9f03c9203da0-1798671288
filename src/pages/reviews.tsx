@@ -63,7 +63,7 @@ const videoTestimonials = [
     amountRecovered: "€95,000",
     thumbnailUrl: "https://images.unsplash.com/photo-1566492031773-4f4e44671857?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     videoUrl: "#",
-    quote: "I met someone online who convinced me to invest in a fake crypto opportunity. Cipher Trace traced the stolen funds across international borders and coordinated with Europol. ¡Increíble!"
+    quote: "I met someone online who convinced me to invest in a fake crypto opportunity. Cipher Trace traced the stolen funds across international borders and provided evidence to the authorities. ¡Increíble!"
   }
 ];
 
@@ -86,7 +86,7 @@ const writtenTestimonials = [
     name: "Marie Dubois",
     role: "Retiree, France",
     image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
-    text: "I fell for a phishing attack that drained my wallet. Cipher Trace identified the attacker's network and worked with Interpol. I got most of my funds back. Merci!",
+    text: "I fell for a phishing attack that drained my wallet. Cipher Trace identified the attacker's network and provided the evidence trail to investigators. I got most of my funds back. Merci!",
     rating: 5
   },
   {

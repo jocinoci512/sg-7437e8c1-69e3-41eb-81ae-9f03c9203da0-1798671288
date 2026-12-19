@@ -42,7 +42,7 @@ export function HeroSection() {
         <div className="max-w-4xl">
           <Badge className="mb-6 bg-blue-500/20 text-blue-100 border-blue-400/30 backdrop-blur-sm">
             <Shield className="h-4 w-4 mr-2" />
-            Blockchain Intelligence • A Mastercard Company
+            Blockchain Intelligence • Fraud Recovery Specialists
           </Badge>
           
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
