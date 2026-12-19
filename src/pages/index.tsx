@@ -9,6 +9,7 @@ import HowWeHelp from "@/components/home/HowWeHelp";
 import BlogPreview from "@/components/home/BlogPreview";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import SuccessStories from "@/components/home/SuccessStories";
+import { CONTACT_INFO } from "@/lib/contactConfig";
 
 // PERFORMANCE: Lazy load video testimonials (heavy iframes) - reduces initial load by 80%
 const LazyVideoTestimonials = dynamic(
@@ -42,28 +43,18 @@ export default function HomePage() {
     "alternateName": "CipherTrace",
     "url": "https://cipherstracers.com",
     "logo": "https://cipherstracers.com/favicon.ico",
-    "description": "World-class blockchain intelligence and cryptocurrency forensics platform. A Mastercard company providing AML compliance, scam recovery, and fraud investigation services.",
-    "foundingDate": "2015",
-    "parentOrganization": {
-      "@type": "Organization",
-      "name": "Mastercard"
-    },
+    "description": "World-class blockchain intelligence and cryptocurrency forensics platform providing AML compliance, scam recovery, and fraud investigation services.",
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+1-650-419-1400",
+      "telephone": CONTACT_INFO.phoneE164,
       "contactType": "Customer Service",
-      "email": "contact@ciphertrace.com",
+      "email": "support@cipherstracers.com",
       "availableLanguage": ["English"]
     },
     "sameAs": [
       "https://twitter.com/CipherTrace",
       "https://www.linkedin.com/company/ciphertrace"
     ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "127"
-    },
     "areaServed": "Worldwide",
     "serviceType": [
       "Blockchain Intelligence",
@@ -78,19 +69,19 @@ export default function HomePage() {
   return (
     <>
       <Head>
-        <title>Cipher Trace | Blockchain Intelligence & Crypto Security | Mastercard Company</title>
+        <title>Cipher Trace | Blockchain Intelligence & Crypto Security</title>
         <meta 
           name="description" 
-          content="Leading blockchain intelligence platform by Mastercard. Recover stolen crypto, prevent fraud, ensure AML compliance. Expert cryptocurrency forensics, scam investigation, and asset tracing for individuals and businesses worldwide." 
+          content="Leading blockchain intelligence platform. Recover stolen crypto, prevent fraud, ensure AML compliance. Expert cryptocurrency forensics, scam investigation, and asset tracing for individuals and businesses worldwide." 
         />
         <meta 
           name="keywords" 
-          content="Cipher Trace, CipherTrace, blockchain intelligence, crypto security, cryptocurrency forensics, scam recovery, bitcoin recovery, crypto fraud investigation, AML compliance, anti-money laundering crypto, blockchain analytics, cryptocurrency tracking, stolen crypto recovery, digital asset tracing, crypto scam prevention, blockchain forensics tools, cryptocurrency AML, Mastercard crypto security, crypto transaction monitoring, blockchain investigation, cryptocurrency compliance solutions, crypto asset recovery, bitcoin forensics, ethereum tracing, DeFi security, crypto fraud detection, blockchain threat intelligence, ransomware crypto tracking, cryptocurrency investigation services, crypto KYC verification, blockchain AML software, digital currency forensics, crypto mixer tracing, privacy coin investigation, cryptocurrency wallet analysis, blockchain transaction analysis, crypto exchange compliance, virtual asset service provider VASP, crypto regulatory compliance, blockchain security solutions, cryptocurrency risk assessment, crypto fraud prevention, digital asset security, blockchain monitoring tools, cryptocurrency investigation platform, crypto sanctions screening, blockchain data intelligence, cryptocurrency suspicious activity reporting SAR, crypto travel rule compliance, virtual currency investigation, blockchain address clustering, cryptocurrency entity attribution, crypto on-chain analytics, blockchain off-chain investigation" 
+          content="Cipher Trace, CipherTrace, blockchain intelligence, crypto security, cryptocurrency forensics, scam recovery, bitcoin recovery, crypto fraud investigation, AML compliance, anti-money laundering crypto, blockchain analytics, cryptocurrency tracking, stolen crypto recovery, digital asset tracing, crypto scam prevention, blockchain forensics tools, cryptocurrency AML, crypto transaction monitoring, blockchain investigation, cryptocurrency compliance solutions, crypto asset recovery, bitcoin forensics, ethereum tracing, DeFi security, crypto fraud detection, blockchain threat intelligence, ransomware crypto tracking, cryptocurrency investigation services, crypto KYC verification, blockchain AML software, digital currency forensics, crypto mixer tracing, privacy coin investigation, cryptocurrency wallet analysis, blockchain transaction analysis, crypto exchange compliance, virtual asset service provider VASP, crypto regulatory compliance, blockchain security solutions, cryptocurrency risk assessment, crypto fraud prevention, digital asset security, blockchain monitoring tools, cryptocurrency investigation platform, crypto sanctions screening, blockchain data intelligence, cryptocurrency suspicious activity reporting SAR, crypto travel rule compliance, virtual currency investigation, blockchain address clustering, cryptocurrency entity attribution, crypto on-chain analytics, blockchain off-chain investigation" 
         />
         
         {/* Enhanced Open Graph tags */}
         <meta property="og:title" content="Cipher Trace: World-Class Blockchain Intelligence & Crypto Security" />
-        <meta property="og:description" content="Mastercard-owned blockchain intelligence platform. Expert crypto forensics, scam recovery, AML compliance. Track & recover stolen cryptocurrency with industry-leading tools." />
+        <meta property="og:description" content="Industry-leading blockchain intelligence platform. Expert crypto forensics, scam recovery, AML compliance. Track & recover stolen cryptocurrency with industry-leading tools." />
         <meta property="og:url" content="https://cipherstracers.com" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cipherstracers.com/og-image.jpg" />
@@ -101,15 +92,11 @@ export default function HomePage() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@CipherTrace" />
         <meta name="twitter:title" content="Cipher Trace | Blockchain Intelligence & Crypto Security" />
-        <meta name="twitter:description" content="Leading blockchain forensics platform. Recover stolen crypto, prevent fraud, ensure compliance. Trusted by law enforcement & financial institutions worldwide." />
+        <meta name="twitter:description" content="Leading blockchain forensics platform. Recover stolen crypto, prevent fraud, ensure compliance. Trusted by businesses worldwide." />
         <meta name="twitter:image" content="https://cipherstracers.com/og-image.jpg" />
         
         {/* Additional SEO meta tags */}
-        <meta name="author" content="Cipher Trace - A Mastercard Company" />
-        <meta name="publisher" content="Cipher Trace" />
-        <meta name="copyright" content="Cipher Trace © 2026" />
-        <meta name="application-name" content="Cipher Trace Platform" />
-        <meta name="theme-color" content="#2563EB" />
+        <meta name="author" content="Cipher Trace" />
         
         {/* Geo tags for better local SEO */}
         <meta name="geo.region" content="US" />

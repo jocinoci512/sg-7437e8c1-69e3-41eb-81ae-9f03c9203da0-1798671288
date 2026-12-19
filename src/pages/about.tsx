@@ -35,8 +35,8 @@ export default function AboutPage() {
     <>
       <Head>
         <title>About Cipher Trace | Our Mission & History in Blockchain Security</title>
-        <meta name="description" content="Learn about Cipher Trace's mission to protect the blockchain economy, our history including the Mastercard acquisition, and our commitment to combating illicit finance while preserving privacy." />
-        <meta name="keywords" content="Cipher Trace mission, Mastercard acquisition, blockchain security history, crypto compliance team" />
+        <meta name="description" content="Learn about Cipher Trace's mission to protect the blockchain economy and our commitment to combating illicit finance while preserving privacy." />
+        <meta name="keywords" content="Cipher Trace mission, blockchain security history, crypto compliance team" />
         <meta property="og:title" content="About Cipher Trace | Our Mission & History" />
         <meta property="og:description" content="Protecting the blockchain economy by combating illicit finance while preserving privacy." />
         <meta property="og:url" content="https://cipherstracers.com/about" />
@@ -56,7 +56,7 @@ export default function AboutPage() {
                 Pioneering Trust in the Digital Asset Ecosystem
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                Cipher Trace, a Mastercard company, is dedicated to making the crypto economy safer and more secure for everyone.
+                Cipher Trace is dedicated to making the crypto economy safer and more secure for everyone.
               </p>
             </div>
           </section>
@@ -91,7 +91,7 @@ export default function AboutPage() {
                 <Briefcase className="h-12 w-12 text-blue-600 mb-4 mx-auto" />
                 <h2 className="text-3xl font-bold text-slate-900 mb-4">Our Journey</h2>
                 <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-                  From a pioneering startup to a key part of Mastercard, our journey has been driven by innovation and a commitment to security.
+                  Our journey has been driven by innovation and a commitment to security.
                 </p>
               </div>
               <div className="grid md:grid-cols-3 gap-8">
@@ -110,11 +110,11 @@ export default function AboutPage() {
                   <CardHeader>
                     <CardTitle className="flex items-center">
                       <Building className="h-6 w-6 mr-2" />
-                      Mastercard Acquisition (2021)
+                      Expanding Our Reach
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p>Joining Mastercard marked a new era, combining our specialized crypto intelligence with Mastercard's global network and expertise in payments and security. This synergy enhances our ability to tackle complex challenges in the digital asset space.</p>
+                    <p>Grew our services to support individuals and businesses worldwide, continuously refining our blockchain forensics methodology and case management systems.</p>
                   </CardContent>
                 </Card>
                 <Card>
