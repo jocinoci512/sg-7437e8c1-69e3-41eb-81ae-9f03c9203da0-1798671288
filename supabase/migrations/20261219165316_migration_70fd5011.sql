@@ -1,0 +1,5 @@
+DO $$ DECLARE r record; BEGIN FOR r IN SELECT policyname FROM pg_policies WHERE schemaname = 'public' AND tablename = 'blog_comments' LOOP EXECUTE format('DROP POLICY %I ON public.blog_comments', r.policyname); END LOOP; END $$;
+CREATE POLICY blog_comments_public_insert ON public.blog_comments FOR INSERT TO anon, authenticated WITH CHECK (COALESCE(is_approved, false) = false);
+CREATE POLICY blog_comments_select ON public.blog_comments FOR SELECT TO anon, authenticated USING ((is_approved = true AND is_spam = false) OR (SELECT public.is_admin((SELECT auth.uid()))));
+CREATE POLICY blog_comments_admin_update ON public.blog_comments FOR UPDATE TO authenticated USING ((SELECT public.is_admin((SELECT auth.uid())))) WITH CHECK ((SELECT public.is_admin((SELECT auth.uid()))));
+CREATE POLICY blog_comments_admin_delete ON public.blog_comments FOR DELETE TO authenticated USING ((SELECT public.is_admin((SELECT auth.uid()))));

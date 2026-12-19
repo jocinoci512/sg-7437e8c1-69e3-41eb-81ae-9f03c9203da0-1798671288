@@ -10,7 +10,6 @@ export type Database = DB;
 export type Tables<T extends keyof Database['public']['Tables']> = Database['public']['Tables'][T]['Row'];
 export type Enums<T extends keyof Database['public']['Enums']> = Database['public']['Enums'][T];
 export type Functions<T extends keyof Database['public']['Functions']> = Database['public']['Functions'][T];
-export type { Json } from './database.types';
 
 // Project reference: czxkyxigekbnqadwdylt
-// Last updated: 2026-12-19T15:37:21.866400
+// Last updated: 2026-12-19T16:53:25.798480

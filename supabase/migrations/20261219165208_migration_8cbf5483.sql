@@ -1,0 +1,11 @@
+DO $$ DECLARE r record; BEGIN FOR r IN SELECT policyname, tablename FROM pg_policies WHERE schemaname = 'public' AND tablename IN ('fraud_reports','contact_submissions','email_logs','case_status_updates') LOOP EXECUTE format('DROP POLICY %I ON public.%I', r.policyname, r.tablename); END LOOP; END $$;
+CREATE POLICY fraud_reports_public_insert ON public.fraud_reports FOR INSERT TO anon, authenticated WITH CHECK (true);
+CREATE POLICY fraud_reports_admin_select ON public.fraud_reports FOR SELECT TO authenticated USING ((SELECT public.is_admin((SELECT auth.uid()))));
+CREATE POLICY fraud_reports_admin_update ON public.fraud_reports FOR UPDATE TO authenticated USING ((SELECT public.is_admin((SELECT auth.uid())))) WITH CHECK ((SELECT public.is_admin((SELECT auth.uid()))));
+CREATE POLICY fraud_reports_admin_delete ON public.fraud_reports FOR DELETE TO authenticated USING ((SELECT public.is_admin((SELECT auth.uid()))));
+CREATE POLICY contact_public_insert ON public.contact_submissions FOR INSERT TO anon, authenticated WITH CHECK (true);
+CREATE POLICY contact_admin_select ON public.contact_submissions FOR SELECT TO authenticated USING ((SELECT public.is_admin((SELECT auth.uid()))));
+CREATE POLICY contact_admin_update ON public.contact_submissions FOR UPDATE TO authenticated USING ((SELECT public.is_admin((SELECT auth.uid())))) WITH CHECK ((SELECT public.is_admin((SELECT auth.uid()))));
+CREATE POLICY contact_admin_delete ON public.contact_submissions FOR DELETE TO authenticated USING ((SELECT public.is_admin((SELECT auth.uid()))));
+CREATE POLICY email_logs_admin_all ON public.email_logs FOR ALL TO authenticated USING ((SELECT public.is_admin((SELECT auth.uid())))) WITH CHECK ((SELECT public.is_admin((SELECT auth.uid()))));
+CREATE POLICY case_updates_admin_all ON public.case_status_updates FOR ALL TO authenticated USING ((SELECT public.is_admin((SELECT auth.uid())))) WITH CHECK ((SELECT public.is_admin((SELECT auth.uid()))));

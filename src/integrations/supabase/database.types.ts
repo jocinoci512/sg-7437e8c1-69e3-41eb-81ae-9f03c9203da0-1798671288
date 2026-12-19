@@ -932,6 +932,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_case_status: { Args: { case_reference_id: string }; Returns: Json }
       get_case_timeline: {
         Args: { case_reference_id: string }
         Returns: {

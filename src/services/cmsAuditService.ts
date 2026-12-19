@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
-import type { Tables, Json } from "@/integrations/supabase/types";
+import type { Tables } from "@/integrations/supabase/types";
+import type { Json } from "@/integrations/supabase/database.types";
 
 export type AuditLog = Tables<"audit_logs">;
 
