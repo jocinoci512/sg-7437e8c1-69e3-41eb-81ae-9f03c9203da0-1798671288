@@ -65,7 +65,7 @@ All 8 new articles (4 Investment Fraud + 4 AI-Enabled Fraud) remain status='draf
 - [x] 17. Business identity audit — complete (`.softgen/business-identity-audit.md`); remediation table (exact claim / location / documentation required / recommended correction) requested but NOT yet produced — outstanding
 - [x] 18. Deployment status — explained; no deployment initiated this session
 - [ ] 19. Complete private keyword inventory (every keyword from all 8 master prompt parts, individually enumerated with source section, normalization, category, duplicate status, coverage, intent, exclusion reason) — not started, large undertaking
-- [ ] 20. Business identity remediation table (claim / file:line / page / documentation required / verification status / recommended correction) — not started this session, prioritized security fix first per user's explicit instruction
+- [x] 20. Business identity remediation table (claim / file:line / page / documentation required / verification status / recommended correction) — complete: `.softgen/business-identity-remediation-table.md`, 11 claims tabulated with exact evidence. No content changes made — awaiting your per-claim decision.
 
 ## Checklist Correction (item 7 from audit correction prompt)
 The "existing website keyword audit" (item 2 above) catalogued the 19 pre-existing BLOG articles only. It did NOT audit the full website — service pages, FAQ page, resources page, case studies, etc. — for existing keyword targeting. That broader site-wide audit has NOT been performed and remains outstanding, tracked separately from the blog inventory.
