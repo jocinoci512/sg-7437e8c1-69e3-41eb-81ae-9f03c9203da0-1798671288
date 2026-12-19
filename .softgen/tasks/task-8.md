@@ -22,13 +22,13 @@ Constraints carried from the master spec (Parts 1-5B):
 
 ## Checklist
 - [x] Fix content_clusters "Investment Fraud" pillar linkage so these articles join it correctly (resolves the naming/linking mismatch found in the audit)
-- [ ] Article 1: "How to Recognize Cryptocurrency Recovery Scams" — consolidates recovery-scam recognition + fraudulent recovery service warning signs. Primary keyword: cryptocurrency recovery scams. ~1800-2500 words
+- [x] Article 1: "How to Recognize Cryptocurrency Recovery Scams" — consolidates recovery-scam recognition + fraudulent recovery service warning signs. Primary keyword: cryptocurrency recovery scams. ~1800-2500 words
 - [ ] Article 2: "How to Verify a Cryptocurrency Company's Legitimacy" — Primary keyword: verify cryptocurrency company legitimacy. ~1500-2000 words
 - [x] Article 3: "Why Blockchain Tracing Does Not Guarantee Fund Recovery" — critical trust/disclaimer piece per Part 5A section 48, link from every existing recovery article. Primary keyword: blockchain tracing fund recovery. ~1200-1800 words
 - [ ] Article 4: "Cryptocurrency Consumer Protection: A Practical Guide" — pillar page tying the cluster together. Primary keyword: cryptocurrency consumer protection. ~2000-3000 words
-- [ ] Generate one unique featured image per article (4 total), 1600x900, no fabricated people/logos — 1/4 done (Article 3)
+- [ ] Generate one unique featured image per article (4 total), 1600x900, no fabricated people/logos — 2/4 done (Articles 1, 3)
 - [ ] Add contextual internal links between the 4 new articles and to existing report-scam, track-case, where-to-report-crypto-fraud-complete-guide pages
-- [ ] Add 2-3 FAQ items per article where appropriate (faq_schema / FAQPage structured data) — done for Article 3
+- [ ] Add 2-3 FAQ items per article where appropriate (faq_schema / FAQPage structured data) — done for Articles 1, 3
 - [ ] Confirm all 4 articles save with status = draft, excluded from sitemap.xml.tsx query and not linked from Header/Footer nav
 - [ ] Run check_for_errors after the batch is complete
 
