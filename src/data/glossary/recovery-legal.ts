@@ -1,0 +1,25 @@
+import { defineTerms } from "./types";
+
+export const recoveryLegalTerms = defineTerms("Recovery & legal", [
+  ["fund-recovery", "Fund recovery", "Getting back money lost to fraud. It depends on whether funds can be located and frozen at a regulated institution, and on action by police, courts or banks. No legitimate firm can guarantee it.", "why-blockchain-tracing-does-not-guarantee-fund-recovery"],
+  ["asset-recovery", "Asset recovery", "Legal and investigative work to identify, freeze and return assets obtained through crime. Financial asset recovery and digital asset recovery follow the same pattern: trace, preserve, then pursue through courts or authorities."],
+  ["stolen-asset-tracing", "Stolen asset tracing", "Following stolen money or crypto through accounts and wallets to find where it now sits. International asset tracing and cross-border asset recovery add the challenge of working across different legal systems."],
+  ["civil-asset-recovery", "Civil asset recovery", "A private lawsuit to recover stolen assets, brought by the victim through a lawyer rather than by prosecutors. It can include court orders to disclose information or freeze funds."],
+  ["asset-freezing-orders", "Asset freezing orders", "Court orders that stop a person or institution from moving specific assets while a case proceeds. Banks and exchanges act on them. A private investigator cannot freeze stolen funds on their own authority."],
+  ["asset-forfeiture", "Asset forfeiture", "When the government takes property linked to crime. Forfeited funds are sometimes returned to victims through a remission or restoration process."],
+  ["financial-restitution", "Financial restitution", "A court order requiring a convicted offender to repay victims. It only helps when the offender is identified, convicted and has assets to pay with."],
+  ["victim-compensation", "Victim compensation", "Government or court-run programmes that pay eligible crime victims for certain losses. Eligibility varies by country and often excludes investment losses."],
+  ["bank-fraud-reimbursement", "Bank fraud reimbursement", "Refunds a bank gives for unauthorized transactions under consumer protection rules. The rules differ by country; in the UK, many victims of authorized push payment fraud can claim reimbursement under rules introduced in 2024."],
+  ["chargeback", "Chargeback", "A reversal your card issuer makes after you dispute a transaction. Chargebacks work for card payments, not crypto transfers or most bank wires. Some firms sell chargeback assistance, but you can usually file the dispute yourself for free."],
+  ["payment-dispute-resolution", "Payment dispute resolution", "The process for challenging a payment through your bank, card issuer or payment app. Act quickly: most providers set time limits for disputes."],
+  ["legal-recovery-options", "Legal recovery options", "The routes available after fraud: police reports, regulator complaints, civil claims, freezing orders and restitution. Legal fund recovery procedures differ by country, so a qualified lawyer should advise on yours."],
+  ["litigation-support", "Litigation support", "Investigative and analytical work that helps lawyers build a case, such as organising evidence, tracing transactions or preparing timelines."],
+  ["expert-witness-services", "Expert witness services", "Testimony from a qualified specialist who explains technical evidence, such as blockchain tracing or forensic accounting, to a court."],
+  ["forensic-accounting", "Forensic accounting", "Examining financial records to detect fraud, quantify losses and support legal proceedings."],
+  ["financial-evidence-collection", "Financial evidence collection", "Gathering bank statements, receipts, transaction hashes and correspondence in a form investigators and courts can rely on."],
+  ["financial-loss-investigation", "Financial loss investigation", "Working out how money was lost, where it went and who received it. It is usually the first step in a stolen funds investigation."],
+  ["recovery-limitations", "Recovery limitations", "The practical limits on getting money back. Funds that have been cashed out, spent, or moved to non-cooperating jurisdictions are rarely recoverable, which is why cryptocurrency recovery risks should be explained honestly."],
+  ["recovery-company-verification", "Recovery company verification", "Checking whether a firm offering to recover funds is real: company registration, a physical address, named and qualified staff, and no upfront guarantees. Recovery service verification is the core of recovery fraud prevention."],
+  ["fraud-recovery-process", "Fraud recovery process", "The typical sequence after a loss: stop payments, preserve evidence, report to platforms and police, then pursue bank or legal routes where they exist."],
+  ["secondary-scam", "Secondary scam", "A follow-up scam aimed at people who were already defrauded, such as a fake asset recovery service, a fraudulent recovery website or a fake government recovery program. Also called refund recovery fraud or fund recovery fraud."],
+]);

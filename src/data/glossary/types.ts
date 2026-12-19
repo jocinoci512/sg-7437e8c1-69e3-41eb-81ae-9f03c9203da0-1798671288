@@ -5,7 +5,8 @@ export type GlossaryCategory =
   | "Security"
   | "Compliance"
   | "Financial crime"
-  | "Fraud";
+  | "Fraud"
+  | "Recovery & legal";
 
 export interface GlossaryTerm {
   slug: string;
@@ -29,4 +30,5 @@ export const GLOSSARY_CATEGORIES: GlossaryCategory[] = [
   "Compliance",
   "Financial crime",
   "Fraud",
+  "Recovery & legal",
 ];
