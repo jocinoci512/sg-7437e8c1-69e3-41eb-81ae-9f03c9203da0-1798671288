@@ -19,6 +19,7 @@ import * as cmsBlogService from "@/services/cmsBlogService";
 import * as cmsMediaService from "@/services/cmsMediaService";
 import * as cmsSeoService from "@/services/cmsSeoService";
 import { authService } from "@/services/authService";
+import type { AdminRole } from "@/services/authService";
 import type { Tables } from "@/integrations/supabase/types";
 
 type WebsiteContent = Tables<"website_content">;
@@ -29,6 +30,7 @@ type PageSEO = Tables<"page_seo">;
 export default function AdminDashboard() {
   const [authChecked, setAuthChecked] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [adminRole, setAdminRole] = useState<AdminRole | null>(null);
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [authForm, setAuthForm] = useState({ email: "", password: "" });
   const [authLoading, setAuthLoading] = useState(false);
@@ -111,8 +113,14 @@ export default function AdminDashboard() {
       loadBlogPosts();
       loadMediaItems();
       loadSeoPages();
+      loadAdminRole();
     }
   }, [isAuthenticated]);
+
+  const loadAdminRole = async () => {
+    const role = await authService.getAdminRole();
+    setAdminRole(role);
+  };
 
   const loadContentSections = async () => {
     setContentLoading(true);
@@ -272,6 +280,10 @@ export default function AdminDashboard() {
     }
   };
 
+  const isViewer = adminRole === "viewer";
+  const isSuperAdmin = adminRole === "super_admin";
+  const canSeeSensitive = adminRole === "super_admin" || adminRole === "editor";
+
   if (!authChecked) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-900 to-blue-900 flex items-center justify-center">
@@ -350,7 +362,7 @@ export default function AdminDashboard() {
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
-      <AdminLayout onLogout={handleLogout}>
+      <AdminLayout onLogout={handleLogout} adminRole={adminRole}>
         <div className="space-y-6">
           <div>
             <h1 className="text-3xl font-bold text-slate-900">Content Management System</h1>
@@ -358,7 +370,7 @@ export default function AdminDashboard() {
           </div>
 
           <Tabs defaultValue="content" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-6">
+            <TabsList className={`grid w-full ${canSeeSensitive ? "grid-cols-6" : "grid-cols-4"}`}>
               <TabsTrigger value="content" className="flex items-center gap-2">
                 <FileText className="h-4 w-4" />
                 Content
@@ -375,14 +387,18 @@ export default function AdminDashboard() {
                 <Search className="h-4 w-4" />
                 SEO
               </TabsTrigger>
-              <TabsTrigger value="messages" className="flex items-center gap-2">
-                <Inbox className="h-4 w-4" />
-                Messages
-              </TabsTrigger>
-              <TabsTrigger value="analytics" className="flex items-center gap-2">
-                <BarChart3 className="h-4 w-4" />
-                Analytics
-              </TabsTrigger>
+              {canSeeSensitive && (
+                <TabsTrigger value="messages" className="flex items-center gap-2">
+                  <Inbox className="h-4 w-4" />
+                  Messages
+                </TabsTrigger>
+              )}
+              {canSeeSensitive && (
+                <TabsTrigger value="analytics" className="flex items-center gap-2">
+                  <BarChart3 className="h-4 w-4" />
+                  Analytics
+                </TabsTrigger>
+              )}
             </TabsList>
 
             <TabsContent value="content">
@@ -433,10 +449,12 @@ export default function AdminDashboard() {
                           ) : (
                             <div className="space-y-3">
                               <p className="text-sm text-slate-700">{section.content_text}</p>
-                              <Button onClick={() => setSelectedContent(section)} size="sm" variant="outline">
-                                <Edit className="h-4 w-4 mr-2" />
-                                Edit
-                              </Button>
+                              {!isViewer && (
+                                <Button onClick={() => setSelectedContent(section)} size="sm" variant="outline">
+                                  <Edit className="h-4 w-4 mr-2" />
+                                  Edit
+                                </Button>
+                              )}
                             </div>
                           )}
                         </div>
@@ -449,6 +467,7 @@ export default function AdminDashboard() {
 
             <TabsContent value="blog">
               <div className="space-y-6">
+                {!isViewer && (
                 <Card>
                   <CardHeader>
                     <CardTitle>{selectedBlogPost ? "Edit Blog Post" : "Create New Blog Post"}</CardTitle>
@@ -580,10 +599,13 @@ export default function AdminDashboard() {
                       <div className="flex gap-2 pt-4">
                         {selectedBlogPost ? (
                           <>
+                            {!isViewer && (
                             <Button onClick={handleUpdateBlogPost} className="bg-blue-600 hover:bg-blue-700">
                               <Save className="h-4 w-4 mr-2" />
                               Update Post
                             </Button>
+                            )}
+                            {!isViewer && (
                             <Button
                               onClick={() => {
                                 setSelectedBlogPost(null);
@@ -593,6 +615,7 @@ export default function AdminDashboard() {
                             >
                               Cancel
                             </Button>
+                            )}
                           </>
                         ) : (
                           <Button onClick={handleCreateBlogPost} className="bg-blue-600 hover:bg-blue-700">
@@ -604,6 +627,7 @@ export default function AdminDashboard() {
                     </div>
                   </CardContent>
                 </Card>
+                )}
 
                 <Card>
                   <CardHeader>
@@ -635,18 +659,23 @@ export default function AdminDashboard() {
                               <Switch
                                 checked={post.status === "published"}
                                 onCheckedChange={() => handlePublishToggle(post)}
+                                disabled={isViewer}
                               />
-                              <Button onClick={() => selectBlogPostForEdit(post)} size="sm" variant="outline">
-                                <Edit className="h-4 w-4" />
-                              </Button>
-                              <Button
-                                onClick={() => handleDeleteBlogPost(post.id)}
-                                size="sm"
-                                variant="outline"
-                                className="text-red-600 hover:text-red-700"
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </Button>
+                              {!isViewer && (
+                                <Button onClick={() => selectBlogPostForEdit(post)} size="sm" variant="outline">
+                                  <Edit className="h-4 w-4" />
+                                </Button>
+                              )}
+                              {isSuperAdmin && (
+                                <Button
+                                  onClick={() => handleDeleteBlogPost(post.id)}
+                                  size="sm"
+                                  variant="outline"
+                                  className="text-red-600 hover:text-red-700"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
+                              )}
                             </div>
                           </div>
                         ))}
@@ -667,6 +696,7 @@ export default function AdminDashboard() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-6">
+                    {!isViewer && (
                     <div className="border-2 border-dashed border-slate-300 rounded-lg p-8 text-center">
                       <Upload className="h-12 w-12 mx-auto text-slate-400 mb-4" />
                       <Label htmlFor="media-upload" className="cursor-pointer">
@@ -685,6 +715,7 @@ export default function AdminDashboard() {
                         disabled={uploadingMedia}
                       />
                     </div>
+                    )}
 
                     {mediaLoading ? (
                       <div className="text-center py-8">Loading media library...</div>
@@ -717,6 +748,7 @@ export default function AdminDashboard() {
                                 >
                                   Copy URL
                                 </Button>
+                                {isSuperAdmin && (
                                 <Button
                                   size="sm"
                                   variant="outline"
@@ -725,6 +757,7 @@ export default function AdminDashboard() {
                                 >
                                   <Trash2 className="h-3 w-3" />
                                 </Button>
+                                )}
                               </div>
                             </div>
                           </div>
@@ -813,10 +846,12 @@ export default function AdminDashboard() {
                               {seo.seo_keywords && (
                                 <p className="text-sm text-slate-700"><strong>Keywords:</strong> {seo.seo_keywords}</p>
                               )}
-                              <Button onClick={() => setSelectedSeo(seo)} size="sm" variant="outline">
-                                <Edit className="h-4 w-4 mr-2" />
-                                Edit SEO
-                              </Button>
+                              {!isViewer && (
+                                <Button onClick={() => setSelectedSeo(seo)} size="sm" variant="outline">
+                                  <Edit className="h-4 w-4 mr-2" />
+                                  Edit SEO
+                                </Button>
+                              )}
                             </div>
                           )}
                         </div>
@@ -828,11 +863,11 @@ export default function AdminDashboard() {
             </TabsContent>
 
             <TabsContent value="messages">
-              <MessagesSection />
+              {canSeeSensitive && <MessagesSection />}
             </TabsContent>
 
             <TabsContent value="analytics">
-              <AnalyticsSection />
+              {canSeeSensitive && <AnalyticsSection />}
             </TabsContent>
           </Tabs>
         </div>

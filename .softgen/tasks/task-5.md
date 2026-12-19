@@ -16,8 +16,8 @@ admin_users.role is constrained to super_admin / editor / viewer (admin_users_ro
 - [x] Add get_current_admin_role() SQL function with search_path and authenticated-only EXECUTE
 - [x] Add authService.getAdminRole()
 - [x] Add role badge to AdminLayout
-- [ ] Gate admin/index.tsx controls (content edit, blog create/edit/delete/publish, media upload/delete, seo edit, Messages/Analytics tabs) by role
-- [ ] Validate with check_for_errors
+- [x] Gate admin/index.tsx controls (content edit, blog create/edit/delete/publish, media upload/delete, seo edit, Messages/Analytics tabs) by role
+- [x] Validate with check_for_errors
 
 ## Acceptance
 - A viewer-role admin sees all CMS tabs except Messages/Analytics and cannot edit, create, delete, or upload anything.
