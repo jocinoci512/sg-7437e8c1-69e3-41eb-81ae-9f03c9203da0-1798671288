@@ -45,10 +45,6 @@ export default function HomePage({ latestArticles }: HomePageProps) {
       "email": "support@cipherstracers.com",
       "availableLanguage": ["English"]
     },
-    "sameAs": [
-      "https://twitter.com/CipherTrace",
-      "https://www.linkedin.com/company/ciphertrace"
-    ],
     "areaServed": "Worldwide",
     "serviceType": [
       "Blockchain Intelligence",
@@ -84,7 +80,6 @@ export default function HomePage({ latestArticles }: HomePageProps) {
         
         {/* Enhanced Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@CipherTrace" />
         <meta name="twitter:title" content="Cipher Trace | Blockchain Intelligence & Crypto Security" />
         <meta name="twitter:description" content="Leading blockchain forensics platform. Recover stolen crypto, prevent fraud, ensure compliance. Trusted by businesses worldwide." />
         <meta name="twitter:image" content="https://cipherstracers.com/og-image.jpg" />

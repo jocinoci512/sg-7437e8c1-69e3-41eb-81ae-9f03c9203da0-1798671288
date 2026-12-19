@@ -1,6 +1,6 @@
 ---
 title: Homepage professional redesign
-status: in_progress
+status: done
 priority: urgent
 type: feature
 tags: [homepage, design, credibility]
@@ -14,13 +14,13 @@ User feedback: the homepage does not look professional and needs a proper redesi
 
 ## Checklist
 - [x] Replace unsupported trust claims in TrustSignals with practical next steps and working links
-- [ ] Hero: clear headline, short subcopy, primary CTA to /report-scam, secondary to /blog, traced-transaction visual with staggered reveal
-- [ ] Process section: 3-4 numbered steps of how a case is reviewed, plain language
-- [ ] Services section: concise rows for individuals vs businesses with links to /services
-- [ ] Latest guides section restyled to match (real published posts, shimmer images)
-- [ ] Closing CTA band with report link and safety reminder (never share seed phrases)
-- [ ] Remove generic gradient page background; consistent section rhythm and spacing
-- [ ] Validate lint, TypeScript, and build
+- [x] Hero: clear headline, short subcopy, primary CTA to /report-scam, secondary to /blog, traced-transaction visual with staggered reveal
+- [x] Process section: 3-4 numbered steps of how a case is reviewed, plain language
+- [x] Services section: concise rows for individuals vs businesses with links to /services
+- [x] Latest guides section restyled to match (real published posts, shimmer images)
+- [x] Closing CTA band with report link and safety reminder (never share seed phrases)
+- [x] Remove generic gradient page background; consistent section rhythm and spacing
+- [x] Validate lint, TypeScript, and build
 
 ## Acceptance
 - A first-time visitor can tell within seconds what the site does and how to start a report.
