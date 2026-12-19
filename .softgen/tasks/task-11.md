@@ -27,7 +27,7 @@ All 8 new articles (4 Investment Fraud + 4 AI-Enabled Fraud) remain status='draf
 - [ ] 10. Authoritative source verification / citation list
 - [ ] 11. Internal link tracking completeness (AI cluster untracked)
 - [x] 12. Stale draft publication dates — corrected: publish_date set to null for all 5 affected articles, created_at/last_updated preserved, verified via query
-- [x] 13. Administrative article preview feature — implemented: /admin/preview/[slug] route, gated by Supabase session (same RLS boundary as admin dashboard), shows TOC/FAQ/author/SEO panels + viewport toggle; Preview button added to admin blog list
+- [x] 13. Administrative article preview feature — implemented: /admin/preview/[slug] route, gated by Supabase session (same RLS boundary as admin dashboard), shows TOC/FAQ/author/SEO metadata panel. NOTE: no explicit desktop/tablet/mobile viewport toggle was built (page is responsive via Tailwind breakpoints only); no dedicated "References" section was implemented (external citations remain inline links within content only).
 - [ ] 14. Mobile responsiveness testing
 - [ ] 15. Accessibility testing
 - [ ] 16. Website performance testing (Core Web Vitals)
