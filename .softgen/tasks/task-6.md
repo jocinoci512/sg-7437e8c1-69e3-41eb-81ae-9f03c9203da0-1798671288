@@ -1,6 +1,6 @@
 ---
 title: Admin audit log
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [admin, audit, rbac]
