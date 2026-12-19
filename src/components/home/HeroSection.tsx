@@ -1,88 +1,60 @@
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import BlockchainAnimation from "@/components/ui/BlockchainAnimation";
-import { Shield, Globe, Lock, Search } from "lucide-react";
-
-const trustPoints = [
-  { label: "Confidential Consultations", icon: Lock },
-  { label: "Blockchain Forensics Experts", icon: Search },
-  { label: "Global Case Experience", icon: Globe },
-  { label: "No Recovery, No Fee", icon: Shield }
-];
+import { ArrowRight, ShieldAlert } from "lucide-react";
+import { TraceVisual } from "@/components/home/TraceVisual";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-slate-900 min-h-[600px] flex items-center">
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat hero-parallax"
-        style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop')`,
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-900/90 via-slate-900/85 to-blue-950/90" />
-      <div className="absolute inset-0 pointer-events-none opacity-20">
-        <BlockchainAnimation />
-      </div>
-
-      <div className="relative container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 py-20 z-10">
-        <div className="max-w-4xl">
-          <Badge className="mb-6 bg-blue-500/20 text-blue-100 border-blue-400/30 backdrop-blur-sm">
-            <Shield className="h-4 w-4 mr-2" />
-            Blockchain Intelligence - Fraud Recovery Specialists
-          </Badge>
-
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-            Cipher Trace: Securing Your Crypto Future
-          </h1>
-
-          <p className="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl leading-relaxed">
-            World-class blockchain intelligence to combat fraud and protect your assets.
+    <section className="relative overflow-hidden bg-ink text-ink-foreground" aria-labelledby="hero-title">
+      <div aria-hidden="true" className="ledger-grid absolute inset-0" />
+      <div className="relative mx-auto grid max-w-7xl gap-14 px-4 py-20 md:px-6 md:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-8">
+        <div>
+          <p className="trace-reveal flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-blue-200">
+            <span aria-hidden="true" className="h-px w-8 bg-primary" />
+            Blockchain tracing &amp; scam reporting
           </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            {trustPoints.map((point, index) => {
-              const Icon = point.icon;
-              return (
-                <div key={index} className="bg-white/10 backdrop-blur-md rounded-lg p-4 border border-white/20 flex flex-col items-start">
-                  <Icon className="h-5 w-5 text-blue-300 mb-2" />
-                  <div className="text-sm font-semibold text-white">{point.label}</div>
-                </div>
-              );
-            })}
+          <h1
+            id="hero-title"
+            className="trace-reveal mt-6 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance md:text-6xl"
+            style={{ animationDelay: "80ms" }}
+          >
+            Lost crypto to a scam? Start with the trail it left.
+          </h1>
+
+          <p
+            className="trace-reveal mt-6 max-w-xl text-lg leading-relaxed text-slate-300"
+            style={{ animationDelay: "160ms" }}
+          >
+            Every blockchain transaction is permanently recorded. Cipher Trace helps you organise your evidence, map where funds moved, and prepare a clear report for exchanges and law enforcement.
+          </p>
+
+          <div className="trace-reveal mt-10 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "240ms" }}>
+            <Link
+              href="/report-scam"
+              className="group inline-flex items-center justify-center gap-2 bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              Start a report
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/blog"
+              className="inline-flex items-center justify-center border border-white/25 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              Read security guides
+            </Link>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 mb-8">
-            <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-900/50">
-              <Link href="/services">Explore Services</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 backdrop-blur-sm">
-              <Link href="/report-scam">Report Fraud Case</Link>
-            </Button>
-          </div>
+          <p
+            className="trace-reveal mt-8 flex items-start gap-2 text-sm text-slate-400"
+            style={{ animationDelay: "320ms" }}
+          >
+            <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-red-300" />
+            We will never ask for your seed phrase or private keys.
+          </p>
         </div>
+
+        <TraceVisual />
       </div>
-
-      <style jsx>{`
-        .hero-parallax {
-          animation: slowPan 20s ease-in-out infinite alternate;
-        }
-
-        @keyframes slowPan {
-          0% {
-            transform: scale(1.05) translateX(0);
-          }
-          100% {
-            transform: scale(1.05) translateX(-20px);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .hero-parallax {
-            animation: none;
-          }
-        }
-      `}</style>
     </section>
   );
 }

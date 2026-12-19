@@ -34,7 +34,7 @@ export default function TrustSignals() {
       <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
         <div className="grid gap-8 border-b border-border pb-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div className="flex items-start gap-3 text-sm font-semibold uppercase tracking-widest text-primary">
-            <span className="mt-1.5 h-2 w-2 rounded-full bg-accent" />
+            <span className="mt-1.5 h-2 w-2 rounded-full bg-signal" />
             A clear place to start
           </div>
           <div>
