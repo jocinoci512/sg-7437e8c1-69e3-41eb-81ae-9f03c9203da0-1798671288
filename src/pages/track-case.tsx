@@ -17,10 +17,7 @@ import Footer from "@/components/layout/Footer";
 type CaseStatus = "pending" | "reviewing" | "investigating" | "resolved" | "closed";
 
 interface FraudReport {
-  id: string;
   reference_id: string;
-  full_name: string;
-  email: string;
   fraud_type: string;
   amount_lost: string;
   currency: string;
@@ -91,27 +88,24 @@ export default function TrackCase() {
     setTimeline([]);
 
     try {
-      // Fetch fraud report by reference ID
+      const ref = referenceId.trim().toUpperCase();
+
       const { data: report, error: reportError } = await supabase
-        .from("fraud_reports")
-        .select("*")
-        .eq("reference_id", referenceId.trim().toUpperCase())
-        .single();
+        .rpc("get_case_status", { case_reference_id: ref });
 
       if (reportError) {
-        if (reportError.code === "PGRST116") {
-          setError("Case not found. Please check your reference ID and try again.");
-        } else {
-          throw reportError;
-        }
+        throw reportError;
+      }
+
+      if (!report) {
+        setError("Case not found. Please check your reference ID and try again.");
         return;
       }
 
-      setCaseData(report as FraudReport);
+      setCaseData(report as unknown as FraudReport);
 
-      // Fetch case timeline
       const { data: timelineData, error: timelineError } = await supabase
-        .rpc("get_case_timeline", { case_reference_id: referenceId.trim().toUpperCase() });
+        .rpc("get_case_timeline", { case_reference_id: ref });
 
       if (timelineError) {
         console.error("Timeline error:", timelineError);
