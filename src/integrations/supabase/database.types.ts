@@ -1,4 +1,4 @@
- 
+/* eslint-disable @typescript-eslint/no-empty-object-type */
 export type Json =
   | string
   | number
@@ -1066,6 +1066,43 @@ export type Database = {
           source_url?: string | null
           summary?: string
           title?: string
+        }
+        Relationships: []
+      }
+      server_error_logs: {
+        Row: {
+          context: Json | null
+          created_at: string
+          digest: string | null
+          id: string
+          message: string
+          method: string | null
+          path: string | null
+          source: string
+          stack: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          context?: Json | null
+          created_at?: string
+          digest?: string | null
+          id?: string
+          message: string
+          method?: string | null
+          path?: string | null
+          source: string
+          stack?: string | null
+        }
+        Update: {
+          context?: Json | null
+          created_at?: string
+          digest?: string | null
+          id?: string
+          message?: string
+          method?: string | null
+          path?: string | null
+          source?: string
+          stack?: string | null
         }
         Relationships: []
       }
