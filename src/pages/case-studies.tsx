@@ -29,7 +29,7 @@ const caseStudies = [
       "Filed reports with relevant law enforcement and fraud reporting agencies",
       "Tracked privacy coin conversions using temporal analysis"
     ],
-    outcome: "Recovered $102,000 (80% recovery rate). Remaining funds were cashed out before freeze. Case referred to relevant authorities for further investigation.",
+    outcome: "In this hypothetical scenario, $102,000 (80%) of the traced funds would be recovered; the remainder would be assumed cashed out before any freeze could take effect.",
     timeline: [
       { month: "Week 1", traced: 15000, recovered: 0 },
       { month: "Week 2", traced: 45000, recovered: 0 },
@@ -73,7 +73,7 @@ const caseStudies = [
       "Coordinated with relevant law enforcement agencies",
       "Filed freeze orders with centralized exchanges where funds landed"
     ],
-    outcome: "Recovered $203,000 (100% of victim's investment). Total scheme recovered: $4.1M across all victims. Case referred to relevant authorities for further investigation.",
+    outcome: "In this hypothetical scenario, the full $203,000 would be recovered, illustrating a best-case outcome for a scheme of this type.",
     timeline: [
       { month: "Week 2", traced: 45000, recovered: 0 },
       { month: "Week 4", traced: 89000, recovered: 0 },
@@ -115,7 +115,7 @@ const caseStudies = [
       "Issued freeze orders within 12 days of case opening",
       "Recovered funds before scammers could cash out to fiat"
     ],
-    outcome: "Recovered £54,000 (100% recovery). Case referred to relevant authorities for further investigation.",
+    outcome: "In this hypothetical scenario, the full £54,000 would be recovered due to the speed of the hypothetical freeze order.",
     timeline: [
       { month: "Week 1", traced: 18000, recovered: 0 },
       { month: "Week 2", traced: 38000, recovered: 18000 },
@@ -144,11 +144,11 @@ export default function CaseStudiesPage() {
   return (
     <>
       <Head>
-        <title>Cipher Trace Case Studies | Real-World Blockchain Intelligence Success Stories</title>
-        <meta name="description" content="Explore real-world case studies showcasing how Cipher Trace's blockchain intelligence helped solve major cryptocurrency crimes, from darknet markets to ransomware attacks." />
-        <meta name="keywords" content="Cipher Trace case studies, blockchain forensics examples, crypto crime investigation, cryptocurrency tracing success stories" />
-        <meta property="og:title" content="Cipher Trace Case Studies | Proven Blockchain Intelligence" />
-        <meta property="og:description" content="Real success stories of how our blockchain analytics helped law enforcement and businesses combat crypto crime." />
+        <title>Cipher Trace Case Studies | Hypothetical Educational Examples</title>
+        <meta name="description" content="Hypothetical, illustrative examples showing how blockchain intelligence techniques could apply to common cryptocurrency crime scenarios. These are educational examples, not real client cases." />
+        <meta name="keywords" content="blockchain forensics examples, crypto crime investigation methodology, cryptocurrency tracing techniques" />
+        <meta property="og:title" content="Cipher Trace | Hypothetical Case Study Examples" />
+        <meta property="og:description" content="Educational, hypothetical examples illustrating blockchain intelligence methodology. Not real client cases." />
         <meta property="og:url" content="https://cipherstracers.com/case-studies" />
         <meta property="og:site_name" content="Cipher Trace" />
         <link rel="canonical" href="https://cipherstracers.com/case-studies" />
@@ -168,29 +168,24 @@ export default function CaseStudiesPage() {
               <div className="text-center max-w-4xl mx-auto">
                 <Badge className="mb-4 bg-white/20 text-white border-white/30">
                   <Shield className="h-4 w-4 mr-1" />
-                  Case Study Examples
+                  Hypothetical Educational Examples
                 </Badge>
                 <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                  Case Studies: How We Recover Stolen Crypto
+                  How Blockchain Intelligence Works: Hypothetical Examples
                 </h1>
                 <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                  Illustrative examples of how Cipher Trace's blockchain intelligence approach applies to common cryptocurrency crime scenarios.
+                  The scenarios below are hypothetical and created for educational purposes only. They do not represent actual clients, real investigations, funds that were truly recovered, or real referrals to law enforcement.
                 </p>
-                <div className="flex flex-wrap items-center justify-center gap-8 text-sm">
-                  <div className="flex items-center gap-2">
-                    <DollarSign className="h-5 w-5" />
-                    <span>$384K+ Recovered in These Cases</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-5 w-5" />
-                    <span>Avg 49 Days to Recovery</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <TrendingUp className="h-5 w-5" />
-                    <span>93% Average Recovery Rate</span>
-                  </div>
-                </div>
               </div>
+            </div>
+          </section>
+
+          {/* Disclaimer Banner */}
+          <section className="py-6 bg-amber-50 border-y-2 border-amber-300">
+            <div className="container mx-auto max-w-5xl px-4 md:px-6 lg:px-8 text-center">
+              <p className="text-amber-900 font-semibold">
+                ⚠️ Important: Every scenario on this page is a hypothetical, illustrative example built to explain our methodology. No names, amounts, timelines, or outcomes below describe a real person, a real case, or funds that were actually recovered.
+              </p>
             </div>
           </section>
 
@@ -412,7 +407,7 @@ export default function CaseStudiesPage() {
                       <CardHeader>
                         <CardTitle className="flex items-center gap-2 text-green-900">
                           <CheckCircle className="h-6 w-6" />
-                          Outcome & Results
+                          Hypothetical Outcome
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
@@ -429,10 +424,10 @@ export default function CaseStudiesPage() {
           <section className="py-16 md:py-20 bg-gradient-to-br from-blue-600 to-blue-700 text-white">
             <div className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8 text-center">
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Your Case Could Be Next
+                Think You Have a Case?
               </h2>
               <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-                Every successful recovery starts with a report. Our blockchain forensics team is ready to trace your stolen crypto and coordinate with law enforcement worldwide.
+                Every recovery attempt starts with a report. Our blockchain forensics team will assess your specific situation and explain what's realistically possible.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button asChild size="lg" className="bg-white text-blue-600 hover:bg-blue-50">
@@ -446,7 +441,7 @@ export default function CaseStudiesPage() {
                 </Button>
               </div>
               <p className="text-sm text-blue-200 mt-6">
-                🔒 100% Confidential • 💰 No Recovery, No Fee • 🌍 Available Worldwide
+                🔒 Confidential • No Recovery, No Fee • Available Worldwide
               </p>
             </div>
           </section>
