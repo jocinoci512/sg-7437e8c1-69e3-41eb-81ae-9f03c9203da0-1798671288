@@ -1,0 +1,1 @@
+DROP VIEW seo_content_performance;

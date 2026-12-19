@@ -1,10 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL as string
+interface HealthIssue {
+  slug: s
 ...
-    console.log(`  [${issue.type}] ${issue.slug}: ${issue.detail}`);
++ i.type + "] " + i.slug + ": " + i.detail));
   }
-  console.log("");
 }
 
-run();
+checkSiteHealth();
