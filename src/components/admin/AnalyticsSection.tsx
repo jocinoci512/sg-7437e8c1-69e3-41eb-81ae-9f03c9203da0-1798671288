@@ -98,7 +98,7 @@ export default function AnalyticsSection() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-600">Funds Recovered</p>
+                <p className="text-sm font-medium text-slate-600">Funds Recovered (This Month)</p>
                 <p className="text-3xl font-bold text-slate-900">{analyticsData.recoveredFunds}</p>
               </div>
               <DollarSign className="h-8 w-8 text-green-600" />
@@ -110,7 +110,7 @@ export default function AnalyticsSection() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-600">Success Rate</p>
+                <p className="text-sm font-medium text-slate-600">Success Rate (This Month)</p>
                 <p className="text-3xl font-bold text-slate-900">{analyticsData.successRate}</p>
               </div>
               <TrendingUp className="h-8 w-8 text-blue-600" />
