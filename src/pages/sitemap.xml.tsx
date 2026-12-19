@@ -46,6 +46,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     ["/services", "monthly", 0.9],
     ["/blog", "daily", 0.8],
     ["/glossary", "monthly", 0.8],
+    ["/scam-types", "monthly", 0.8],
     ["/resources", "monthly", 0.7],
     ["/faq", "monthly", 0.7],
     ["/about", "monthly", 0.7],
