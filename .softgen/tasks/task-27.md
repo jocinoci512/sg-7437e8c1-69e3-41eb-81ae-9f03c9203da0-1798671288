@@ -1,6 +1,6 @@
 ---
 title: Site speed improvements
-status: in_progress
+status: done
 priority: high
 type: chore
 tags: [p
