@@ -12,12 +12,14 @@ import { Switch } from "@/components/ui/switch";
 import AdminLayout from "@/components/admin/AdminLayout";
 import AnalyticsSection from "@/components/admin/AnalyticsSection";
 import { MessagesSection } from "@/components/admin/MessagesSection";
-import { Shield, FileText, Image as ImageIcon, Search, BarChart3, Plus, Edit, Trash2, Save, Upload, Inbox, Loader2 } from "lucide-react";
+import AuditLogSection from "@/components/admin/AuditLogSection";
+import { Shield, FileText, Image as ImageIcon, Search, BarChart3, Plus, Edit, Trash2, Save, Upload, Inbox, Loader2, History } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import * as cmsContentService from "@/services/cmsContentService";
 import * as cmsBlogService from "@/services/cmsBlogService";
 import * as cmsMediaService from "@/services/cmsMediaService";
 import * as cmsSeoService from "@/services/cmsSeoService";
+import * as cmsAuditService from "@/services/cmsAuditService";
 import { authService } from "@/services/authService";
 import type { AdminRole } from "@/services/authService";
 import type { Tables } from "@/integrations/supabase/types";
@@ -156,6 +158,7 @@ export default function AdminDashboard() {
     });
     if (result.success) {
       toast({ title: "Content Updated", description: "Website content saved successfully" });
+      cmsAuditService.logAction("update", "website_content", content.id, { section_key: content.section_key });
       loadContentSections();
       setSelectedContent(null);
     } else {
@@ -167,6 +170,7 @@ export default function AdminDashboard() {
     const result = await cmsBlogService.createBlogPost(blogFormData);
     if (result.success) {
       toast({ title: "Blog Post Created", description: "Your blog post has been created successfully" });
+      cmsAuditService.logAction("create", "blog_post", result.data?.id, { title: blogFormData.title, slug: blogFormData.slug });
       loadBlogPosts();
       resetBlogForm();
     } else {
@@ -179,6 +183,7 @@ export default function AdminDashboard() {
     const result = await cmsBlogService.updateBlogPost(selectedBlogPost.id, blogFormData);
     if (result.success) {
       toast({ title: "Blog Post Updated", description: "Changes saved successfully" });
+      cmsAuditService.logAction("update", "blog_post", selectedBlogPost.id, { title: blogFormData.title });
       loadBlogPosts();
       setSelectedBlogPost(null);
       resetBlogForm();
@@ -192,6 +197,7 @@ export default function AdminDashboard() {
     const result = await cmsBlogService.deleteBlogPost(id);
     if (result.success) {
       toast({ title: "Blog Post Deleted", description: "Post removed successfully" });
+      cmsAuditService.logAction("delete", "blog_post", id);
       loadBlogPosts();
     } else {
       toast({ title: "Deletion Failed", description: result.error || "Failed to delete blog post", variant: "destructive" });
@@ -203,6 +209,7 @@ export default function AdminDashboard() {
     const result = await cmsBlogService.updateBlogPost(post.id, { status: newStatus });
     if (result.success) {
       toast({ title: newStatus === "published" ? "Post Published" : "Post Unpublished", description: `Blog post is now ${newStatus}` });
+      cmsAuditService.logAction(newStatus === "published" ? "publish" : "unpublish", "blog_post", post.id, { title: post.title });
       loadBlogPosts();
     }
   };
@@ -245,6 +252,7 @@ export default function AdminDashboard() {
     const result = await cmsMediaService.uploadMedia(file, file.name.replace(/\.[^/.]+$/, ""));
     if (result.success && result.data) {
       toast({ title: "Upload Successful", description: "Image uploaded to media library" });
+      cmsAuditService.logAction("upload", "media", result.data.id, { file_name: file.name });
       loadMediaItems();
     } else {
       toast({ title: "Upload Failed", description: result.error || "Failed to upload image", variant: "destructive" });
@@ -257,6 +265,7 @@ export default function AdminDashboard() {
     const result = await cmsMediaService.deleteMedia(id);
     if (result.success) {
       toast({ title: "Media Deleted", description: "Image removed from library" });
+      cmsAuditService.logAction("delete", "media", id);
       loadMediaItems();
     } else {
       toast({ title: "Deletion Failed", description: result.error || "Failed to delete media", variant: "destructive" });
@@ -273,6 +282,7 @@ export default function AdminDashboard() {
     });
     if (result.success) {
       toast({ title: "SEO Updated", description: "Page SEO settings saved successfully" });
+      cmsAuditService.logAction("update", "page_seo", seo.id, { page_slug: seo.page_slug });
       loadSeoPages();
       setSelectedSeo(null);
     } else {
@@ -370,7 +380,7 @@ export default function AdminDashboard() {
           </div>
 
           <Tabs defaultValue="content" className="space-y-6">
-            <TabsList className={`grid w-full ${canSeeSensitive ? "grid-cols-6" : "grid-cols-4"}`}>
+            <TabsList className={`grid w-full ${canSeeSensitive ? (isSuperAdmin ? "grid-cols-7" : "grid-cols-6") : "grid-cols-4"}`}>
               <TabsTrigger value="content" className="flex items-center gap-2">
                 <FileText className="h-4 w-4" />
                 Content
@@ -397,6 +407,12 @@ export default function AdminDashboard() {
                 <TabsTrigger value="analytics" className="flex items-center gap-2">
                   <BarChart3 className="h-4 w-4" />
                   Analytics
+                </TabsTrigger>
+              )}
+              {isSuperAdmin && (
+                <TabsTrigger value="audit" className="flex items-center gap-2">
+                  <History className="h-4 w-4" />
+                  Audit Log
                 </TabsTrigger>
               )}
             </TabsList>
@@ -868,6 +884,10 @@ export default function AdminDashboard() {
 
             <TabsContent value="analytics">
               {canSeeSensitive && <AnalyticsSection />}
+            </TabsContent>
+
+            <TabsContent value="audit">
+              {isSuperAdmin && <AuditLogSection />}
             </TabsContent>
           </Tabs>
         </div>
