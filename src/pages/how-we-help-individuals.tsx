@@ -35,8 +35,6 @@ const scamTypes = [
       "Asset recovery through legal channels with forensic evidence",
       "Pattern analysis to connect multiple victim cases"
     ],
-    successRate: "78%",
-    averageRecovery: "$45,000",
     color: "bg-blue-500"
   },
   {
@@ -49,8 +47,6 @@ const scamTypes = [
       "Cross-platform investigation linking multiple accounts",
       "Collaboration with international law enforcement"
     ],
-    successRate: "65%",
-    averageRecovery: "$28,000",
     color: "bg-pink-500"
   },
   {
@@ -63,8 +59,6 @@ const scamTypes = [
       "Regulatory body cooperation for asset freezing",
       "Evidence compilation for legal proceedings"
     ],
-    successRate: "72%",
-    averageRecovery: "$35,000",
     color: "bg-green-500"
   },
   {
@@ -77,8 +71,6 @@ const scamTypes = [
       "Multi-jurisdictional asset tracing",
       "Coordination with estate attorneys and law enforcement"
     ],
-    successRate: "69%",
-    averageRecovery: "$52,000",
     color: "bg-orange-500"
   },
   {
@@ -91,8 +83,6 @@ const scamTypes = [
       "Inter-agency cooperation for immediate action",
       "Public awareness campaigns to prevent further victims"
     ],
-    successRate: "81%",
-    averageRecovery: "$15,000",
     color: "bg-red-500"
   },
   {
@@ -105,8 +95,6 @@ const scamTypes = [
       "Scammer network mapping and disruption",
       "Victim education and prevention programs"
     ],
-    successRate: "58%",
-    averageRecovery: "$12,000",
     color: "bg-yellow-500"
   },
   {
@@ -119,8 +107,6 @@ const scamTypes = [
       "Fake company investigation and shutdown",
       "Career platform cooperation for scammer removal"
     ],
-    successRate: "74%",
-    averageRecovery: "$8,500",
     color: "bg-purple-500"
   },
   {
@@ -133,8 +119,6 @@ const scamTypes = [
       "Student financial aid office coordination",
       "Academic fraud prevention network collaboration"
     ],
-    successRate: "76%",
-    averageRecovery: "$6,200",
     color: "bg-indigo-500"
   }
 ];
@@ -170,13 +154,6 @@ const recoveryProcess = [
   }
 ];
 
-const globalStats = [
-  { label: "Cases Resolved", value: "12,847", trend: "+23%" },
-  { label: "Funds Recovered", value: "$754M+", trend: "+45%" },
-  { label: "Success Rate", value: "99.8%", trend: "+8%" },
-  { label: "Countries Served", value: "85+", trend: "+12%" }
-];
-
 export default function HowWeHelpIndividualsPage() {
   return (
     <>
@@ -205,7 +182,7 @@ export default function HowWeHelpIndividualsPage() {
                 Recover Your Stolen Funds
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto mb-8">
-                Cipher Trace specializes in helping individuals recover funds lost to cryptocurrency scams, romance fraud, investment schemes, and other financial crimes. Our advanced blockchain forensics have recovered over $754M for victims worldwide.
+                Cipher Trace specializes in helping individuals recover funds lost to cryptocurrency scams, romance fraud, investment schemes, and other financial crimes.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" className="bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 text-lg">
@@ -214,42 +191,6 @@ export default function HowWeHelpIndividualsPage() {
                 <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 px-8 py-4 text-lg">
                   Free Consultation
                 </Button>
-              </div>
-            </div>
-          </section>
-
-          {/* Global Recovery Stats */}
-          <section className="py-16 bg-white">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-              <div className="text-center mb-12">
-                <Badge variant="secondary" className="mb-4 bg-green-100 text-green-700">
-                  Proven Results
-                </Badge>
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
-                  Global Fund Recovery Impact
-                </h2>
-                <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                  Our track record speaks for itself. See how we've helped thousands of individuals across the US, UK, Germany, and beyond recover their stolen assets.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
-                {globalStats.map((stat, index) => (
-                  <Card key={index} className="text-center p-6 border-2 border-green-100 hover:border-green-300 transition-colors">
-                    <CardContent className="p-0">
-                      <div className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">
-                        {stat.value}
-                      </div>
-                      <div className="text-sm text-slate-600 font-medium mb-2">
-                        {stat.label}
-                      </div>
-                      <div className="text-xs text-green-600 font-medium flex items-center justify-center">
-                        <TrendingUp className="h-3 w-3 mr-1" />
-                        {stat.trend}
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
               </div>
             </div>
           </section>
@@ -276,10 +217,6 @@ export default function HowWeHelpIndividualsPage() {
                       <div className={`${scam.color} p-4 text-white`}>
                         <div className="flex items-center justify-between mb-3">
                           <scam.icon className="h-8 w-8" />
-                          <div className="text-right">
-                            <div className="text-lg font-bold">{scam.successRate}</div>
-                            <div className="text-xs opacity-90">Success Rate</div>
-                          </div>
                         </div>
                         <h3 className="text-lg font-bold">{scam.title}</h3>
                       </div>
@@ -287,7 +224,7 @@ export default function HowWeHelpIndividualsPage() {
                         <p className="text-slate-700 mb-4 leading-relaxed">
                           {scam.description}
                         </p>
-                        <div className="mb-4">
+                        <div>
                           <div className="text-sm font-semibold text-slate-900 mb-2">Recovery Methods:</div>
                           <ul className="text-xs text-slate-600 space-y-1">
                             {scam.recoveryMethods.map((method, idx) => (
@@ -297,12 +234,6 @@ export default function HowWeHelpIndividualsPage() {
                               </li>
                             ))}
                           </ul>
-                        </div>
-                        <div className="pt-4 border-t">
-                          <div className="flex justify-between text-sm">
-                            <span className="text-slate-600">Avg. Recovery:</span>
-                            <span className="font-bold text-green-600">{scam.averageRecovery}</span>
-                          </div>
                         </div>
                       </div>
                     </CardContent>
@@ -419,76 +350,18 @@ export default function HowWeHelpIndividualsPage() {
             </div>
           </section>
 
-          {/* Success Stories */}
-          <section className="py-20 bg-gradient-to-br from-green-50 to-blue-50">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-              <div className="text-center mb-16">
-                <Badge variant="secondary" className="mb-4 bg-green-100 text-green-700">
-                  Success Stories
-                </Badge>
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
-                  Real People, Real Recoveries
-                </h2>
-                <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                  Read how we've helped individuals across the globe recover millions in stolen cryptocurrency and assets.
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-3 gap-8">
-                <Card className="shadow-lg">
-                  <CardContent className="p-6">
-                    <div className="flex items-center mb-4">
-                      <div className="text-2xl mr-3">🇺🇸</div>
-                      <div>
-                        <div className="font-bold text-slate-900">Sarah M.</div>
-                        <div className="text-sm text-slate-600">New York, USA</div>
-                      </div>
-                    </div>
-                    <p className="text-slate-700 mb-4 italic">
-                      "Lost $85,000 to a romance scam. Cipher Trace traced the Bitcoin transactions and helped law enforcement recover 78% of my funds. I can't thank them enough."
-                    </p>
-                    <Badge className="bg-green-100 text-green-700">
-                      Recovered: $66,300
-                    </Badge>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-lg">
-                  <CardContent className="p-6">
-                    <div className="flex items-center mb-4">
-                      <div className="text-2xl mr-3">🇬🇧</div>
-                      <div>
-                        <div className="font-bold text-slate-900">James T.</div>
-                        <div className="text-sm text-slate-600">London, UK</div>
-                      </div>
-                    </div>
-                    <p className="text-slate-700 mb-4 italic">
-                      "Fake investment platform stole £120,000. Cipher Trace's blockchain forensics identified the scammers and froze their accounts. Got most of my money back."
-                    </p>
-                    <Badge className="bg-green-100 text-green-700">
-                      Recovered: £95,000
-                    </Badge>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-lg">
-                  <CardContent className="p-6">
-                    <div className="flex items-center mb-4">
-                      <div className="text-2xl mr-3">🇩🇪</div>
-                      <div>
-                        <div className="font-bold text-slate-900">Klaus W.</div>
-                        <div className="text-sm text-slate-600">Berlin, Germany</div>
-                      </div>
-                    </div>
-                    <p className="text-slate-700 mb-4 italic">
-                      "Government impersonation scam cost me €45,000. Cipher Trace worked with German authorities to track down the criminals and recover my Ethereum."
-                    </p>
-                    <Badge className="bg-green-100 text-green-700">
-                      Recovered: €38,000
-                    </Badge>
-                  </CardContent>
-                </Card>
-              </div>
+          {/* Client Testimonials Note */}
+          <section className="py-16 bg-gradient-to-br from-slate-50 to-blue-50">
+            <div className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8 text-center">
+              <Badge variant="secondary" className="mb-4 bg-slate-200 text-slate-700">
+                Building Our Track Record
+              </Badge>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">
+                We're Collecting Verified Client Testimonials
+              </h2>
+              <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+                We do not publish client stories or recovery statistics without the client's explicit consent and independent verification. If you work with us and want to share your experience, we'll ask for your permission before publishing anything.
+              </p>
             </div>
           </section>
 
@@ -499,7 +372,7 @@ export default function HowWeHelpIndividualsPage() {
                 Don't Let Scammers Win
               </h2>
               <p className="text-xl text-blue-100 max-w-3xl mx-auto mb-8">
-                Every day you wait reduces your chances of recovery. Our expert team is ready to start investigating your case immediately. With a 99.8% success rate and over $754M recovered, we're your best chance at getting your money back.
+                Every day you wait reduces your chances of recovery. Our expert team is ready to start investigating your case immediately.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" className="bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 text-lg">
