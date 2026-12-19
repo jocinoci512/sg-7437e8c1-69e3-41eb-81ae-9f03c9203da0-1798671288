@@ -1,7 +1,13 @@
 export const CONTACT_INFO = {
-  phoneDisplay: "+1 (214) 689-9293",
-  phoneE164: "+12146899293",
-  whatsappNumber: "12146899293",
+  phoneDisplay: "+1 (305) 928-6422",
+  phoneE164: "+13059286422",
+  whatsappNumber: "13059286422",
+} as const;
+
+export const CONTACT_UPDATE_HISTORY = {
+  previousPhoneDisplay: "+1 (214) 689-9293",
+  activatedAt: "2026-12-19",
+  note: "Owner confirmed ownership of the new number and authorized activation. Business identity/affiliation remediation was completed the same session prior to activation.",
 } as const;
 
 export const PENDING_CONTACT_UPDATE = {
