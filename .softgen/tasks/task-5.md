@@ -1,6 +1,6 @@
 ---
 title: Admin role-based UI controls
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [admin, auth, rbac]
