@@ -2,7 +2,8 @@ import { GetStaticProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/router";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -21,8 +22,15 @@ interface BlogIndexProps {
 }
 
 export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof router.query.q === "string") {
+      setSearchQuery(router.query.q);
+    }
+  }, [router.query.q]);
 
   // Filter posts based on search and category
   const filteredPosts = posts.filter((post) => {

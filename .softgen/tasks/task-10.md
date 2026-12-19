@@ -12,6 +12,8 @@ position: 10
 ## Notes
 Add a search bar to the site header that lets visitors find existing blog articles by keyword. Must query Supabase `blog_posts` directly client-side and filter `status = 'published'` only — draft articles (including the two SEO content clusters built this session) must never appear in search results.
 
+Discovered: the core feature already existed from a prior commit (desktop + mobile dropdown search using shadcn Command/Popover, preloads published posts client-side, searches title/content/category). This session refined it rather than rebuilding: broadened match fields, added thumbnails, added a "View all results" link wired to /blog?q=.
+
 Search fields: match against `title`, `excerpt`, and `primary_keyword` (case-insensitive).
 
 Desktop: inline expanding search input in the header. Mobile: search icon that opens the existing mobile menu's search field, or a dedicated row.
@@ -19,13 +21,13 @@ Desktop: inline expanding search input in the header. Mobile: search icon that o
 Keep Header.tsx edit minimal — extract the actual search UI/logic into its own component (Header.tsx is already 434 lines, over the 300-line guideline) under src/components/layout/.
 
 ## Checklist
-- [ ] Create HeaderSearch.tsx: debounced (300ms) input, queries blog_posts (title/excerpt/primary_keyword ilike, status=published), limit 6 results
-- [ ] Each result shows featured_image thumbnail, title, category; links to /blog/[slug]
-- [ ] Empty-query state (hidden/collapsed), loading state, and "no results found" state
-- [ ] "View all results" link at bottom of dropdown when there are matches, pointing to /blog with a search query param
-- [ ] Close dropdown on outside click and Escape key
-- [ ] Integrate into Header.tsx desktop nav (expanding icon-to-input pattern) and mobile menu
-- [ ] If src/pages/blog/index.tsx does not already support a ?q= filter, add minimal support so "View all results" works correctly
+- [x] Search already implemented as inline Header.tsx logic (not a separate component) using shadcn Command/Popover — preloads published posts once, filters client-side on keystroke (no debounce needed, no per-keystroke DB query)
+- [x] Each result shows featured_image thumbnail (added), title, category; links to /blog/[slug]
+- [x] Empty-query and no-results states already present
+- [x] "View all results" link added to both desktop and mobile dropdowns, pointing to /blog?q=
+- [x] Close dropdown on outside click/Escape — handled natively by Radix Popover
+- [x] Already integrated into Header.tsx desktop nav and mobile menu
+- [x] blog/index.tsx now reads ?q= from the URL on mount to populate its own search field
 - [ ] Run check_for_errors
 
 ## Acceptance

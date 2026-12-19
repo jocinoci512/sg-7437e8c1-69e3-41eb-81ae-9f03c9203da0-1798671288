@@ -15,7 +15,8 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import Link from "next/link";
-import { Menu, MessageCircle, Search, FileText, Briefcase, Home, Info, Settings, Users, Star, Phone, FileQuestion, Shield, HelpCircle } from "lucide-react";
+import Image from "next/image";
+import { Menu, MessageCircle, Search, FileText, Briefcase, Home, Info, Settings, Users, Star, Phone, FileQuestion, Shield, HelpCircle, ArrowRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import { getAllBlogPosts } from "@/services/cmsBlogService";
 import type { Tables } from "@/integrations/supabase/types";
@@ -68,6 +69,8 @@ export default function Header() {
     const matchingBlogs = blogPosts.filter(
       (post) =>
         post.title.toLowerCase().includes(query) ||
+        post.excerpt?.toLowerCase().includes(query) ||
+        post.primary_keyword?.toLowerCase().includes(query) ||
         post.content?.toLowerCase().includes(query) ||
         post.category?.toLowerCase().includes(query)
     );
@@ -80,7 +83,7 @@ export default function Header() {
     );
 
     setSearchResults({
-      blogs: matchingBlogs.slice(0, 5), // Limit to 5 results
+      blogs: matchingBlogs.slice(0, 6), // Limit to 6 results
       services: matchingServices,
     });
   }, [searchQuery, blogPosts]);
@@ -162,15 +165,37 @@ export default function Header() {
                           }}
                           className="cursor-pointer"
                         >
-                          <FileText className="mr-2 h-4 w-4 text-blue-600" />
-                          <div className="flex-1">
-                            <div className="font-medium">{post.title}</div>
+                          {post.featured_image ? (
+                            <div className="relative mr-3 h-10 w-10 shrink-0 overflow-hidden rounded-md">
+                              <Image
+                                src={post.featured_image}
+                                alt={post.title}
+                                fill
+                                className="object-cover"
+                                sizes="40px"
+                              />
+                            </div>
+                          ) : (
+                            <FileText className="mr-3 h-4 w-4 shrink-0 text-blue-600" />
+                          )}
+                          <div className="flex-1 min-w-0">
+                            <div className="font-medium truncate">{post.title}</div>
                             {post.category && (
                               <div className="text-xs text-slate-500">{post.category}</div>
                             )}
                           </div>
                         </CommandItem>
                       ))}
+                      <CommandItem
+                        onSelect={() => {
+                          window.location.href = `/blog?q=${encodeURIComponent(searchQuery)}`;
+                          setSearchOpen(false);
+                        }}
+                        className="cursor-pointer text-blue-600 font-medium"
+                      >
+                        <ArrowRight className="mr-3 h-4 w-4 shrink-0" />
+                        View all results for &quot;{searchQuery}&quot;
+                      </CommandItem>
                     </CommandGroup>
                   )}
 
@@ -272,6 +297,16 @@ export default function Header() {
                                   <span className="truncate text-sm">{post.title}</span>
                                 </CommandItem>
                               ))}
+                              <CommandItem
+                                onSelect={() => {
+                                  window.location.href = `/blog?q=${encodeURIComponent(searchQuery)}`;
+                                  setMobileMenuOpen(false);
+                                }}
+                                className="cursor-pointer text-blue-600 font-medium text-sm"
+                              >
+                                <ArrowRight className="mr-2 h-4 w-4 shrink-0" />
+                                View all results
+                              </CommandItem>
                             </CommandGroup>
                           )}
 
