@@ -26,10 +26,10 @@ const caseStudies = [
       "Traced Bitcoin transfers through blockchain explorers and proprietary tools",
       "Identified exchange accounts where funds were deposited",
       "Collaborated with exchange compliance teams to freeze accounts",
-      "Worked with FBI and IC3 to coordinate recovery efforts",
+      "Filed reports with relevant law enforcement and fraud reporting agencies",
       "Tracked privacy coin conversions using temporal analysis"
     ],
-    outcome: "Recovered $102,000 (80% recovery rate). Remaining funds were cashed out before freeze. Criminal investigation ongoing.",
+    outcome: "Recovered $102,000 (80% recovery rate). Remaining funds were cashed out before freeze. Case referred to relevant authorities for further investigation.",
     timeline: [
       { month: "Week 1", traced: 15000, recovered: 0 },
       { month: "Week 2", traced: 45000, recovered: 0 },
@@ -70,10 +70,10 @@ const caseStudies = [
       "Identified master wallet controlling the Ponzi scheme",
       "Traced outflows through DEX platforms (Uniswap, PancakeSwap)",
       "Detected mixer usage patterns and temporal correlation analysis",
-      "Coordinated with Australian Federal Police and INTERPOL",
+      "Coordinated with relevant law enforcement agencies",
       "Filed freeze orders with centralized exchanges where funds landed"
     ],
-    outcome: "Recovered $203,000 (100% of victim's investment). Total scheme recovered: $4.1M across all victims. 2 arrests made in Malaysia.",
+    outcome: "Recovered $203,000 (100% of victim's investment). Total scheme recovered: $4.1M across all victims. Case referred to relevant authorities for further investigation.",
     timeline: [
       { month: "Week 2", traced: 45000, recovered: 0 },
       { month: "Week 4", traced: 89000, recovered: 0 },
@@ -111,11 +111,11 @@ const caseStudies = [
       "Verified platform was not operating any actual mining equipment",
       "Traced initial Bitcoin deposits to USDT conversion points",
       "Identified stablecoin flows to major exchanges (Binance, OKX)",
-      "Coordinated with UK Action Fraud and NCA",
+      "Filed reports with relevant fraud reporting authorities",
       "Issued freeze orders within 12 days of case opening",
       "Recovered funds before scammers could cash out to fiat"
     ],
-    outcome: "Recovered £54,000 (100% recovery). Platform operators identified in Eastern Europe. Criminal prosecution underway.",
+    outcome: "Recovered £54,000 (100% recovery). Case referred to relevant authorities for further investigation.",
     timeline: [
       { month: "Week 1", traced: 18000, recovered: 0 },
       { month: "Week 2", traced: 38000, recovered: 18000 },
@@ -168,13 +168,13 @@ export default function CaseStudiesPage() {
               <div className="text-center max-w-4xl mx-auto">
                 <Badge className="mb-4 bg-white/20 text-white border-white/30">
                   <Shield className="h-4 w-4 mr-1" />
-                  Real Recovery Data
+                  Case Study Examples
                 </Badge>
                 <h1 className="text-4xl md:text-5xl font-bold mb-6">
                   Case Studies: How We Recover Stolen Crypto
                 </h1>
                 <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                  Discover how Cipher Trace's advanced blockchain intelligence has helped law enforcement agencies, financial institutions, and businesses solve complex cryptocurrency crimes worldwide.
+                  Illustrative examples of how Cipher Trace's blockchain intelligence approach applies to common cryptocurrency crime scenarios.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-8 text-sm">
                   <div className="flex items-center gap-2">

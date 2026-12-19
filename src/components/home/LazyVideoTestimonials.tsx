@@ -129,10 +129,10 @@ export function LazyVideoTestimonials() {
             Video Proof
           </Badge>
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-            Real Clients. Real Recovery. Real Hope.
+            Client Recovery Stories
           </h2>
           <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-            Watch actual clients share their journey from scam victim to successful fund recovery with Cipher Trace blockchain forensics.
+            Watch how clients describe their journey from scam victim to fund recovery with Cipher Trace blockchain forensics.
           </p>
         </div>
 
@@ -150,7 +150,7 @@ export function LazyVideoTestimonials() {
           <div className="flex items-center justify-center gap-2 mb-4">
             <CheckCircle className="h-6 w-6 text-green-600" />
             <span className="text-sm font-medium text-slate-700">
-              All testimonials verified • 2,400+ successful cases
+              Client recovery stories from around the world
             </span>
           </div>
           <h3 className="text-2xl font-bold text-slate-900 mb-4">
