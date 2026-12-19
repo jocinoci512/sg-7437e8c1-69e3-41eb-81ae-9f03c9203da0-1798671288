@@ -1,6 +1,6 @@
 ---
 title: Scam types dossier page
-status: todo
+status: done
 priority: high
 type: feature
 tags: [seo, keywords, fraud-awareness]

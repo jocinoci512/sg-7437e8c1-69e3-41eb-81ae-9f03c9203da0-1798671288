@@ -1,6 +1,6 @@
 ---
 title: Glossary page
-status: todo
+status: done
 priority: high
 type: feature
 tags: [seo, keywords, content]
