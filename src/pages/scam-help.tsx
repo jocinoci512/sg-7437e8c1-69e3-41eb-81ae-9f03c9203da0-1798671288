@@ -1,12 +1,14 @@
 import Head from "next/head";
 import Link from "next/link";
+import type { GetStaticProps } from "next";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { HelpToolkit } from "@/components/scam-help/HelpToolkit";
 import { checkSection, spotSection, type HelpSection } from "@/data/scamHelp";
 import { afterSection, traceSection } from "@/data/scamHelpAfter";
-import { SOURCES } from "@/data/sources";
+import { SOURCES, type ScamSource } from "@/data/sources";
+import { supabase } from "@/integrations/supabase/client";
 
 const pageUrl = "https://cipherstracers.com/scam-help";
 const pageTitle = "Scam Help: How to Check, Report and Respond to Online Scams | Cipher Trace";
@@ -15,8 +17,8 @@ const pageDescription =
 
 const sections: HelpSection[] = [checkSection, spotSection, afterSection, traceSection];
 
-const newsSources = [SOURCES.propublica, SOURCES.cnn, SOURCES.npr];
-const officialSources = [
+const fallbackNews: ScamSource[] = [SOURCES.propublica, SOURCES.cnn, SOURCES.npr];
+const fallbackOfficial: ScamSource[] = [
   SOURCES.ic3Report2024,
   SOURCES.ftcData2024,
   SOURCES.ftcCrypto,
@@ -30,7 +32,33 @@ const officialSources = [
   SOURCES.interpol,
 ];
 
-export default function ScamHelpPage() {
+interface ScamHelpProps {
+  newsSources: ScamSource[];
+  officialSources: ScamSource[];
+}
+
+export const getStaticProps: GetStaticProps<ScamHelpProps> = async () => {
+  const { data } = await supabase
+    .from("news_sources")
+    .select("outlet, title, url, kind")
+    .eq("is_published", true)
+    .order("sort_order", { ascending: true });
+
+  const rows = data ?? [];
+  const toSource = (r: { outlet: string; title: string; url: string }): ScamSource => ({ outlet: r.outlet, title: r.title, url: r.url });
+  const news = rows.filter((r) => r.kind === "news").map(toSource);
+  const official = rows.filter((r) => r.kind === "official").map(toSource);
+
+  return {
+    props: {
+      newsSources: news.length > 0 ? news : fallbackNews,
+      officialSources: official.length > 0 ? official : fallbackOfficial,
+    },
+    revalidate: 300,
+  };
+};
+
+export default function ScamHelpPage({ newsSources, officialSources }: ScamHelpProps) {
   const faqData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
