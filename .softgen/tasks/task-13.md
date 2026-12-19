@@ -1,6 +1,6 @@
 ---
 title: Admin dashboard access and status
-status: in_progress
+status: done
 priority: urgent
 type: bug
 tags: [admin, authentication, dashboard]

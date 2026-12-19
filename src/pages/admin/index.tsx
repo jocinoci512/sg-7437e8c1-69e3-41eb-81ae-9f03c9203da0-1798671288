@@ -35,7 +35,6 @@ export default function AdminDashboard() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [adminRole, setAdminRole] = useState<AdminRole | null>(null);
   const [roleChecked, setRoleChecked] = useState(false);
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [authForm, setAuthForm] = useState({ email: "", password: "" });
   const [authLoading, setAuthLoading] = useState(false);
   const { toast } = useToast();
@@ -123,11 +122,6 @@ export default function AdminDashboard() {
       active = false;
     };
   }, [isAuthenticated]);
-
-  const loadAdminRole = async () => {
-    const role = await authService.getAdminRole();
-    setAdminRole(role);
-  };
 
   const loadContentSections = async () => {
     setContentLoading(true);
