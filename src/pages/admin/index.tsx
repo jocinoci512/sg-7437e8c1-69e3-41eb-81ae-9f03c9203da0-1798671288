@@ -34,6 +34,7 @@ export default function AdminDashboard() {
   const [authChecked, setAuthChecked] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [adminRole, setAdminRole] = useState<AdminRole | null>(null);
+  const [roleChecked, setRoleChecked] = useState(false);
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [authForm, setAuthForm] = useState({ email: "", password: "" });
   const [authLoading, setAuthLoading] = useState(false);
@@ -86,21 +87,11 @@ export default function AdminDashboard() {
     e.preventDefault();
     setAuthLoading(true);
 
-    if (mode === "signin") {
-      const { error } = await authService.signIn(authForm.email, authForm.password);
-      if (error) {
-        toast({ title: "Login Failed", description: error.message, variant: "destructive" });
-      } else {
-        toast({ title: "Login Successful", description: "Welcome to the Cipher Trace CMS dashboard" });
-      }
+    const { error } = await authService.signIn(authForm.email, authForm.password);
+    if (error) {
+      toast({ title: "Login Failed", description: error.message, variant: "destructive" });
     } else {
-      const { error } = await authService.signUp(authForm.email, authForm.password);
-      if (error) {
-        toast({ title: "Sign Up Failed", description: error.message, variant: "destructive" });
-      } else {
-        toast({ title: "Account Created", description: "You can now sign in with these credentials. Check your email if confirmation is required." });
-        setMode("signin");
-      }
+      toast({ title: "Login Successful", description: "Checking your admin access..." });
     }
     setAuthLoading(false);
   };
@@ -111,13 +102,26 @@ export default function AdminDashboard() {
   };
 
   useEffect(() => {
-    if (isAuthenticated) {
-      loadContentSections();
-      loadBlogPosts();
-      loadMediaItems();
-      loadSeoPages();
-      loadAdminRole();
+    if (!isAuthenticated) {
+      setAdminRole(null);
+      setRoleChecked(false);
+      return;
     }
+    let active = true;
+    authService.getAdminRole().then((role) => {
+      if (!active) return;
+      setAdminRole(role);
+      setRoleChecked(true);
+      if (role) {
+        loadContentSections();
+        loadBlogPosts();
+        loadMediaItems();
+        loadSeoPages();
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [isAuthenticated]);
 
   const loadAdminRole = async () => {
@@ -318,9 +322,7 @@ export default function AdminDashboard() {
                 <Shield className="h-6 w-6 text-white" />
               </div>
               <CardTitle className="text-2xl">Admin Access</CardTitle>
-              <CardDescription>
-                {mode === "signin" ? "Secure login to Cipher Trace CMS dashboard" : "Create your first admin account"}
-              </CardDescription>
+              <CardDescription>Secure login to the Cipher Trace CMS dashboard</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleAuthSubmit} className="space-y-4">
@@ -349,16 +351,47 @@ export default function AdminDashboard() {
                 </div>
                 <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={authLoading}>
                   {authLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-                  {mode === "signin" ? "Sign In" : "Create Account"}
+                  Sign In
                 </Button>
               </form>
-              <button
-                type="button"
-                onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-                className="w-full text-center text-sm text-slate-500 hover:text-blue-600 mt-4"
-              >
-                {mode === "signin" ? "First time here? Create admin account" : "Already have an account? Sign in"}
-              </button>
+            </CardContent>
+          </Card>
+        </div>
+      </>
+    );
+  }
+
+  if (!roleChecked) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 to-blue-900 flex items-center justify-center">
+        <Loader2 className="h-8 w-8 text-white animate-spin" />
+      </div>
+    );
+  }
+
+  if (!adminRole) {
+    return (
+      <>
+        <Head>
+          <title>Access denied - Cipher Trace</title>
+          <meta name="robots" content="noindex, nofollow" />
+        </Head>
+        <div className="min-h-screen bg-gradient-to-br from-slate-900 to-blue-900 flex items-center justify-center p-4">
+          <Card className="w-full max-w-md text-center">
+            <CardHeader>
+              <div className="mx-auto mb-4 w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center">
+                <Shield className="h-6 w-6 text-white" />
+              </div>
+              <CardTitle className="text-2xl">Access denied</CardTitle>
+              <CardDescription>
+                This account is signed in but does not have admin access. Ask a super admin to add you.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3">
+              <Button onClick={handleLogout} className="w-full bg-blue-600 hover:bg-blue-700">Sign out</Button>
+              <Button asChild variant="outline" className="w-full">
+                <Link href="/">Back to website</Link>
+              </Button>
             </CardContent>
           </Card>
         </div>
