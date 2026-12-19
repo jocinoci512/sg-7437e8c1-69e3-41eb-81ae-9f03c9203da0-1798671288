@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,7 +14,7 @@ import AdminLayout from "@/components/admin/AdminLayout";
 import AnalyticsSection from "@/components/admin/AnalyticsSection";
 import { MessagesSection } from "@/components/admin/MessagesSection";
 import AuditLogSection from "@/components/admin/AuditLogSection";
-import { Shield, FileText, Image as ImageIcon, Search, BarChart3, Plus, Edit, Trash2, Save, Upload, Inbox, Loader2, History } from "lucide-react";
+import { Shield, FileText, Image as ImageIcon, Search, BarChart3, Plus, Edit, Trash2, Save, Upload, Inbox, Loader2, History, Eye } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import * as cmsContentService from "@/services/cmsContentService";
 import * as cmsBlogService from "@/services/cmsBlogService";
@@ -677,6 +678,11 @@ export default function AdminDashboard() {
                                 onCheckedChange={() => handlePublishToggle(post)}
                                 disabled={isViewer}
                               />
+                              <Button asChild size="sm" variant="outline" title="Preview draft as it will appear when published">
+                                <Link href={`/admin/preview/${post.slug}`} target="_blank" rel="noopener noreferrer">
+                                  <Eye className="h-4 w-4" />
+                                </Link>
+                              </Button>
                               {!isViewer && (
                                 <Button onClick={() => selectBlogPostForEdit(post)} size="sm" variant="outline">
                                   <Edit className="h-4 w-4" />
