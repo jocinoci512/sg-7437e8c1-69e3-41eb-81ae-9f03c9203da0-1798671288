@@ -1,6 +1,6 @@
 ---
 title: Header Article Search
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [search, header, blog]
@@ -28,7 +28,7 @@ Keep Header.tsx edit minimal — extract the actual search UI/logic into its own
 - [x] Close dropdown on outside click/Escape — handled natively by Radix Popover
 - [x] Already integrated into Header.tsx desktop nav and mobile menu
 - [x] blog/index.tsx now reads ?q= from the URL on mount to populate its own search field
-- [ ] Run check_for_errors
+- [x] Run check_for_errors — passed clean, no lint/type/runtime errors
 
 ## Acceptance
 - Typing a keyword that matches a published article's title shows it in a dropdown within ~1 second, clicking it navigates to the article.
