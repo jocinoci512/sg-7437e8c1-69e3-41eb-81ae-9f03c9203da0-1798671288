@@ -28,6 +28,7 @@ export default function AdminPreviewPage() {
   const [post, setPost] = useState<BlogPost | null>(null);
   const [author, setAuthor] = useState<BlogAuthor | null>(null);
   const [faqs, setFaqs] = useState<FaqItem[]>([]);
+  const [relatedPosts, setRelatedPosts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
@@ -65,6 +66,18 @@ export default function AdminPreviewPage() {
         supabase.from("faq_items").select("*").eq("article_id", data.id).order("display_order").then(({ data: f }) => {
           setFaqs(f || []);
         });
+        if (data.category) {
+          supabase
+            .from("blog_posts")
+            .select("id, title, slug, excerpt, category, featured_image, read_time, publish_date, created_at")
+            .eq("category", data.category)
+            .neq("id", data.id)
+            .order("created_at", { ascending: false })
+            .limit(3)
+            .then(({ data: rp }) => {
+              setRelatedPosts((rp || []).map((p) => ({ ...p, published_at: p.publish_date || p.created_at, read_time: p.read_time || 5 })));
+            });
+        }
         setLoading(false);
       });
   }, [isAuthenticated, slug]);
@@ -150,7 +163,7 @@ export default function AdminPreviewPage() {
               <p>Primary Keyword: {post.primary_keyword || "Not set"}</p>
             </div>
           </div>
-          <PreviewArticleBody post={post} author={author} faqs={faqs} />
+          <PreviewArticleBody post={post} author={author} faqs={faqs} relatedPosts={relatedPosts} />
         </>
       )}
     </>

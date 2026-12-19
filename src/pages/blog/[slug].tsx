@@ -82,11 +82,39 @@ export default function BlogPostPage({ post, exists, comments, relatedPosts }: B
         <title>{post.seo_title || post.title} | Cipher Trace Blog</title>
         <meta name="description" content={post.seo_description || post.content.substring(0, 160)} />
         <meta name="keywords" content={post.seo_keywords || "cryptocurrency, blockchain, security"} />
+        <meta property="og:type" content="article" />
         <meta property="og:title" content={`${post.seo_title || post.title} | Cipher Trace Blog`} />
         <meta property="og:description" content={post.seo_description || post.content.substring(0, 160)} />
         <meta property="og:image" content={post.featured_image || "https://cipherstracers.com/og-image.jpg"} />
+        <meta property="og:url" content={`https://cipherstracers.com/blog/${post.slug}`} />
+        <meta property="og:site_name" content="Cipher Trace" />
         <meta property="article:published_time" content={post.publish_date || post.created_at} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={post.seo_title || post.title} />
+        <meta name="twitter:description" content={post.seo_description || post.content.substring(0, 160)} />
+        <meta name="twitter:image" content={post.featured_image || "https://cipherstracers.com/og-image.jpg"} />
         <link rel="canonical" href={`https://cipherstracers.com/blog/${post.slug}`} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Article",
+              headline: post.title,
+              description: post.seo_description || post.excerpt || "",
+              image: post.featured_image || "https://cipherstracers.com/og-image.jpg",
+              datePublished: post.publish_date || post.created_at,
+              dateModified: post.publish_date || post.created_at,
+              author: { "@type": "Organization", name: post.author_name || "Cipher Trace Team" },
+              publisher: {
+                "@type": "Organization",
+                name: "Cipher Trace",
+                logo: { "@type": "ImageObject", url: "https://cipherstracers.com/favicon.ico" },
+              },
+              mainEntityOfPage: { "@type": "WebPage", "@id": `https://cipherstracers.com/blog/${post.slug}` },
+            }),
+          }}
+        />
         
         {/* PERFORMANCE: Prefetch critical navigation pages */}
         <link rel="prefetch" href="/blog" />

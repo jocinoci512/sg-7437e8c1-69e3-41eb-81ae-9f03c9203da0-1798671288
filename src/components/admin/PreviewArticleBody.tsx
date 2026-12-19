@@ -2,19 +2,32 @@ import Image from "next/image";
 import { Calendar, User } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
+import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import type { Tables } from "@/integrations/supabase/types";
 
 type BlogPost = Tables<"blog_posts">;
 type BlogAuthor = Tables<"blog_authors">;
 type FaqItem = Tables<"faq_items">;
 
+interface RelatedPost {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  category: string;
+  featured_image: string | null;
+  read_time: number;
+  published_at: string;
+}
+
 interface PreviewArticleBodyProps {
   post: BlogPost;
   author: BlogAuthor | null;
   faqs: FaqItem[];
+  relatedPosts?: RelatedPost[];
 }
 
-export function PreviewArticleBody({ post, author, faqs }: PreviewArticleBodyProps) {
+export function PreviewArticleBody({ post, author, faqs, relatedPosts = [] }: PreviewArticleBodyProps) {
   const toc = Array.isArray(post.table_of_contents)
     ? (post.table_of_contents as unknown as { id: string; title: string }[])
     : [];
@@ -89,6 +102,8 @@ export function PreviewArticleBody({ post, author, faqs }: PreviewArticleBodyPro
             </div>
           </div>
         )}
+
+        {relatedPosts.length > 0 && <RelatedPosts posts={relatedPosts} />}
       </div>
     </div>
   );
