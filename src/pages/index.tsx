@@ -37,7 +37,7 @@ export default function HomePage({ latestArticles }: HomePageProps) {
     "name": "Cipher Trace",
     "url": "https://cipherstracers.com",
     "logo": "https://cipherstracers.com/favicon.ico",
-    "description": "World-class blockchain intelligence and cryptocurrency forensics platform providing AML compliance, scam recovery, and fraud investigation services.",
+    "description": "Blockchain tracing and crypto scam reporting support. Cipher Trace helps people and businesses organise evidence, map where funds moved, and prepare reports for exchanges and authorities.",
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": CONTACT_INFO.phoneE164,
@@ -47,31 +47,29 @@ export default function HomePage({ latestArticles }: HomePageProps) {
     },
     "areaServed": "Worldwide",
     "serviceType": [
-      "Blockchain Intelligence",
-      "Cryptocurrency Forensics",
-      "AML Compliance",
+      "Blockchain Transaction Tracing",
+      "Crypto Scam Reporting Support",
       "Fraud Investigation",
-      "Scam Recovery",
-      "Crypto Asset Tracing"
+      "Compliance Research"
     ]
   };
 
   return (
     <>
       <Head>
-        <title>Cipher Trace | Blockchain Intelligence & Crypto Security</title>
+        <title>Cipher Trace | Crypto Scam Reporting & Blockchain Tracing</title>
         <meta 
           name="description" 
-          content="Leading blockchain intelligence platform. Recover stolen crypto, prevent fraud, ensure AML compliance. Expert cryptocurrency forensics, scam investigation, and asset tracing for individuals and businesses worldwide." 
+          content="Lost crypto to a scam? Cipher Trace helps you organise evidence, trace where funds moved on the blockchain, and prepare a clear report for exchanges and law enforcement." 
         />
         <meta 
           name="keywords" 
-          content="Cipher Trace, CipherTrace, blockchain intelligence, crypto security, cryptocurrency forensics, scam recovery, bitcoin recovery, crypto fraud investigation, AML compliance, anti-money laundering crypto, blockchain analytics, cryptocurrency tracking, stolen crypto recovery, digital asset tracing, crypto scam prevention, blockchain forensics tools, cryptocurrency AML, crypto transaction monitoring, blockchain investigation, cryptocurrency compliance solutions, crypto asset recovery, bitcoin forensics, ethereum tracing, DeFi security, crypto fraud detection, blockchain threat intelligence, ransomware crypto tracking, cryptocurrency investigation services, crypto KYC verification, blockchain AML software, digital currency forensics, crypto mixer tracing, privacy coin investigation, cryptocurrency wallet analysis, blockchain transaction analysis, crypto exchange compliance, virtual asset service provider VASP, crypto regulatory compliance, blockchain security solutions, cryptocurrency risk assessment, crypto fraud prevention, digital asset security, blockchain monitoring tools, cryptocurrency investigation platform, crypto sanctions screening, blockchain data intelligence, cryptocurrency suspicious activity reporting SAR, crypto travel rule compliance, virtual currency investigation, blockchain address clustering, cryptocurrency entity attribution, crypto on-chain analytics, blockchain off-chain investigation" 
+          content="crypto scam reporting, blockchain tracing, cryptocurrency fraud investigation, report crypto fraud, crypto scam help, bitcoin transaction tracing, blockchain forensics, crypto scam evidence, pig butchering scam help, crypto compliance research" 
         />
         
         {/* Enhanced Open Graph tags */}
-        <meta property="og:title" content="Cipher Trace: World-Class Blockchain Intelligence & Crypto Security" />
-        <meta property="og:description" content="Industry-leading blockchain intelligence platform. Expert crypto forensics, scam recovery, AML compliance. Track & recover stolen cryptocurrency with industry-leading tools." />
+        <meta property="og:title" content="Cipher Trace | Crypto Scam Reporting & Blockchain Tracing" />
+        <meta property="og:description" content="Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
         <meta property="og:url" content="https://cipherstracers.com" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cipherstracers.com/og-image.jpg" />
@@ -80,8 +78,8 @@ export default function HomePage({ latestArticles }: HomePageProps) {
         
         {/* Enhanced Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Cipher Trace | Blockchain Intelligence & Crypto Security" />
-        <meta name="twitter:description" content="Leading blockchain forensics platform. Recover stolen crypto, prevent fraud, ensure compliance. Trusted by businesses worldwide." />
+        <meta name="twitter:title" content="Cipher Trace | Crypto Scam Reporting & Blockchain Tracing" />
+        <meta name="twitter:description" content="Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
         <meta name="twitter:image" content="https://cipherstracers.com/og-image.jpg" />
         
         {/* Additional SEO meta tags */}
