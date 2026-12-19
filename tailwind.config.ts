@@ -10,8 +10,8 @@ const config: Config = {
   theme: {
   	extend: {
   		fontFamily: {
-  			sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
-  			mono: ['IBM Plex Mono', 'ui-monospace', 'monospace']
+  			sans: ['var(--font-sans)', 'IBM Plex Sans', 'system-ui', 'sans-serif'],
+  			mono: ['var(--font-mono)', 'IBM Plex Mono', 'ui-monospace', 'monospace']
   		},
   		colors: {
   			background: 'hsl(var(--background))',

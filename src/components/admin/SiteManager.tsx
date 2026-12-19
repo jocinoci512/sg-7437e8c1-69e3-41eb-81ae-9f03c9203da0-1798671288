@@ -1,6 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RecordManager, type FieldConfig } from "@/components/admin/RecordManager";
 import { RatingsOverview } from "@/components/admin/RatingsOverview";
+import { ErrorLogSection } from "@/components/admin/ErrorLogSection";
 
 interface SiteManagerProps {
   canEdit: boolean;
@@ -57,6 +58,7 @@ export function SiteManager({ canEdit }: SiteManagerProps) {
           <TabsTrigger value="countries">Countries</TabsTrigger>
           <TabsTrigger value="sources">News outlets</TabsTrigger>
           <TabsTrigger value="ratings">Ratings</TabsTrigger>
+          <TabsTrigger value="errors">Errors</TabsTrigger>
         </TabsList>
         <TabsContent value="alerts" className="mt-6">
           <RecordManager
@@ -106,6 +108,9 @@ export function SiteManager({ canEdit }: SiteManagerProps) {
         </TabsContent>
         <TabsContent value="ratings" className="mt-6">
           <RatingsOverview />
+        </TabsContent>
+        <TabsContent value="errors" className="mt-6">
+          <ErrorLogSection />
         </TabsContent>
       </Tabs>
     </div>
