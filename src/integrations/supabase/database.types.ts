@@ -1,4 +1,4 @@
- 
+/* eslint-disable @typescript-eslint/no-empty-object-type */
 export type Json =
   | string
   | number
@@ -447,6 +447,46 @@ export type Database = {
           },
         ]
       }
+      client_videos: {
+        Row: {
+          country: string | null
+          country_code: string | null
+          created_at: string
+          description: string | null
+          id: string
+          is_published: boolean
+          scam_type: string | null
+          sort_order: number
+          title: string
+          vimeo_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          country?: string | null
+          country_code?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_published?: boolean
+          scam_type?: string | null
+          sort_order?: number
+          title: string
+          vimeo_id: string
+        }
+        Update: {
+          country?: string | null
+          country_code?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_published?: boolean
+          scam_type?: string | null
+          sort_order?: number
+          title?: string
+          vimeo_id?: string
+        }
+        Relationships: []
+      }
       contact_submissions: {
         Row: {
           company: string | null
@@ -539,6 +579,71 @@ export type Database = {
           pillar_article_id?: string | null
           slug?: string
           updated_at?: string | null
+        }
+        Relationships: []
+      }
+      content_ratings: {
+        Row: {
+          comment: string | null
+          content_slug: string
+          content_type: string
+          created_at: string
+          id: string
+          rating: number
+          updated_at: string
+          voter_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment?: string | null
+          content_slug: string
+          content_type: string
+          created_at?: string
+          id?: string
+          rating: number
+          updated_at?: string
+          voter_id: string
+        }
+        Update: {
+          comment?: string | null
+          content_slug?: string
+          content_type?: string
+          created_at?: string
+          id?: string
+          rating?: number
+          updated_at?: string
+          voter_id?: string
+        }
+        Relationships: []
+      }
+      countries_helped: {
+        Row: {
+          country: string
+          country_code: string
+          created_at: string
+          focus: string | null
+          id: string
+          is_published: boolean
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          country: string
+          country_code: string
+          created_at?: string
+          focus?: string | null
+          id?: string
+          is_published?: boolean
+          sort_order?: number
+        }
+        Update: {
+          country?: string
+          country_code?: string
+          created_at?: string
+          focus?: string | null
+          id?: string
+          is_published?: boolean
+          sort_order?: number
         }
         Relationships: []
       }
@@ -828,6 +933,40 @@ export type Database = {
           },
         ]
       }
+      news_sources: {
+        Row: {
+          created_at: string
+          id: string
+          is_published: boolean
+          kind: string
+          outlet: string
+          sort_order: number
+          title: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          kind?: string
+          outlet: string
+          sort_order?: number
+          title: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          kind?: string
+          outlet?: string
+          sort_order?: number
+          title?: string
+          url?: string
+        }
+        Relationships: []
+      }
       page_seo: {
         Row: {
           canonical_url: string | null
@@ -890,6 +1029,46 @@ export type Database = {
         }
         Relationships: []
       }
+      scam_alerts: {
+        Row: {
+          category: string | null
+          created_at: string
+          id: string
+          is_published: boolean
+          published_at: string
+          severity: string
+          source_name: string | null
+          source_url: string | null
+          summary: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          published_at?: string
+          severity?: string
+          source_name?: string | null
+          source_url?: string | null
+          summary: string
+          title: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          published_at?: string
+          severity?: string
+          source_name?: string | null
+          source_url?: string | null
+          summary?: string
+          title?: string
+        }
+        Relationships: []
+      }
       website_content: {
         Row: {
           content_text: string
@@ -946,6 +1125,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      get_rating_summary: {
+        Args: { p_slug: string; p_type: string }
+        Returns: Json
+      }
       get_related_articles: {
         Args: { p_article_id: string; p_limit?: number }
         Returns: {
@@ -967,6 +1150,16 @@ export type Database = {
           p_entity_type: string
         }
         Returns: undefined
+      }
+      submit_rating: {
+        Args: {
+          p_comment?: string
+          p_rating: number
+          p_slug: string
+          p_type: string
+          p_voter: string
+        }
+        Returns: Json
       }
     }
     Enums: {

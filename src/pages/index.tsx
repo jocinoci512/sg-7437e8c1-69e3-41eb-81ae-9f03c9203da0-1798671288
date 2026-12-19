@@ -8,11 +8,13 @@ import TrustSignals from "@/components/home/TrustSignals";
 import ServicesOverview from "@/components/home/ServicesOverview";
 import HowWeHelp from "@/components/home/HowWeHelp";
 import BlogPreview, { type PreviewArticle } from "@/components/home/BlogPreview";
+import { ScamAlertFeed, type ScamAlert } from "@/components/home/ScamAlertFeed";
 import { CONTACT_INFO } from "@/lib/contactConfig";
 import { supabase } from "@/integrations/supabase/client";
 
 interface HomePageProps {
   latestArticles: PreviewArticle[];
+  latestAlerts: ScamAlert[];
 }
 
 export async function getStaticProps() {
@@ -23,13 +25,20 @@ export async function getStaticProps() {
     .order("publish_date", { ascending: false })
     .limit(3);
 
+  const { data: alerts } = await supabase
+    .from("scam_alerts")
+    .select("id, title, summary, severity, category, source_name, source_url, published_at")
+    .eq("is_published", true)
+    .order("published_at", { ascending: false })
+    .limit(6);
+
   return {
-    props: { latestArticles: data || [] },
-    revalidate: 3600,
+    props: { latestArticles: data || [], latestAlerts: (alerts || []) as ScamAlert[] },
+    revalidate: 300,
   };
 }
 
-export default function HomePage({ latestArticles }: HomePageProps) {
+export default function HomePage({ latestArticles, latestAlerts }: HomePageProps) {
   // JSON-LD Structured Data for rich snippets in Google Search
   const structuredData = {
     "@context": "https://schema.org",
@@ -101,6 +110,8 @@ export default function HomePage({ latestArticles }: HomePageProps) {
         <main>
           {/* Hero Section */}
           <HeroSection />
+
+          <ScamAlertFeed initialAlerts={latestAlerts} />
 
           {/* Trust Signals */}
           <TrustSignals />
