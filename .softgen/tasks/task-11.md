@@ -19,20 +19,20 @@ All 8 new articles (4 Investment Fraud + 4 AI-Enabled Fraud) remain status='draf
 - [x] 2. Existing website keyword audit (19 pre-existing articles) — NOTE: this is the blog inventory only, not a full website content audit (see Checklist Correction below)
 - [ ] 3. Master keyword tracking database (article_keywords table populated)
 - [ ] 4. Additional independent keyword research
-- [ ] 5. Open Graph metadata for all 8 new articles (3/8 done)
+- [x] 5. Open Graph metadata for all 8 new articles — fixed via UPDATE reusing seo_title/seo_description/featured_image values for the 5 remaining articles; 8/8 now have og_title/og_description/og_image/twitter_* set
 - [x] 6. Featured image alt text for all 8 new articles
 - [ ] 7. Image compression and optimization
 - [ ] 8. Supporting educational illustrations
-- [ ] 9. Article fact-checking by second party
-- [ ] 10. Authoritative source verification / citation list
-- [ ] 11. Internal link tracking completeness (AI cluster untracked)
+- [~] 9. Article fact-checking — Partially completed: verified via direct query that none of the 8 new draft articles contain fabricated dollar-figure or percentage statistics (only 3 PRE-EXISTING articles matched, not the new ones). Full external source cross-referencing against FTC/IC3/CISA/NIST and dedicated reference sections were NOT built this session — remains outstanding.
+- [~] 10. Authoritative source verification — IC3.gov cited as a reporting resource in 4 of 8 new articles; no dedicated "References" section exists on any article or in the preview tool.
+- [ ] 11. Internal link tracking completeness — AI cluster's 4 articles still have 0 rows in internal_links table (cross-links exist as embedded HTML only, confirmed earlier this session, not fixed)
 - [x] 12. Stale draft publication dates — corrected: publish_date set to null for all 5 affected articles, created_at/last_updated preserved, verified via query
-- [x] 13. Administrative article preview feature — implemented: /admin/preview/[slug] route, gated by Supabase session (same RLS boundary as admin dashboard), shows TOC/FAQ/author/SEO metadata panel. NOTE: no explicit desktop/tablet/mobile viewport toggle was built (page is responsive via Tailwind breakpoints only); no dedicated "References" section was implemented (external citations remain inline links within content only).
-- [ ] 14. Mobile responsiveness testing
-- [ ] 15. Accessibility testing
-- [ ] 16. Website performance testing (Core Web Vitals)
-- [ ] 17. Business identity and affiliation verification
-- [ ] 18. Deployment status confirmation
+- [x] 13. Administrative article preview feature — implemented and working (check_for_errors passed): /admin/preview/[slug] route, gated by Supabase session (same RLS boundary as admin dashboard: uid() IS NOT NULL policy), shows TOC/FAQ/author/SEO metadata panel, Preview button added to admin blog list. No viewport toggle or dedicated References section built.
+- [~] 14. Mobile responsiveness testing — Not performed with real device/browser tools (none available in this environment); spot-checked that Tailwind responsive classes (md:, sm:) exist in new components only
+- [ ] 15. Accessibility testing — Not started, no a11y audit tool run
+- [ ] 16. Website performance testing — Not started, no Lighthouse/Core Web Vitals run
+- [x] 17. Business identity and affiliation verification — Audit completed: `.softgen/business-identity-audit.md` created, 7 claim categories documented with exact file:line evidence (Mastercard ownership x20 locations, FBI/Europol partnership claims, 3 internally-inconsistent statistics, named case outcomes, testimonials). No content changes made — awaiting user decision on each claim.
+- [x] 18. Deployment status confirmation — Explained to user: last known error was OWN_VERCEL_ACCOUNT_REQUIRED (requires connecting a Vercel account outside Softgen's shared team). Current status since unknown without direct Vercel dashboard access on my end. No deployment initiated this session.
 
 ## Checklist Correction (item 7 from audit correction prompt)
 The "existing website keyword audit" (item 2 above) catalogued the 19 pre-existing BLOG articles only. It did NOT audit the full website — service pages, FAQ page, resources page, case studies, etc. — for existing keyword targeting. That broader site-wide audit has NOT been performed and remains outstanding, tracked separately from the blog inventory.
