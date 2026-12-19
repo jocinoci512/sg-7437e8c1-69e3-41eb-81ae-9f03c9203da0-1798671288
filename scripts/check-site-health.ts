@@ -1,10 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 
-interface HealthIssue {
-  slug: s
+const url = process.env.NEXT_PUBLIC_S
 ...
-+ i.type + "] " + i.slug + ": " + i.detail));
-  }
+ticles. Issues found: " + issueCount);
 }
 
-checkSiteHealth();
+main();
