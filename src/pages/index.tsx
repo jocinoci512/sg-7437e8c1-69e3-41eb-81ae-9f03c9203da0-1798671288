@@ -1,4 +1,6 @@
 import Head from "next/head";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { HeroSection } from "@/components/home/HeroSection";
@@ -33,7 +35,6 @@ export default function HomePage({ latestArticles }: HomePageProps) {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Cipher Trace",
-    "alternateName": "CipherTrace",
     "url": "https://cipherstracers.com",
     "logo": "https://cipherstracers.com/favicon.ico",
     "description": "World-class blockchain intelligence and cryptocurrency forensics platform providing AML compliance, scam recovery, and fraud investigation services.",
@@ -91,10 +92,6 @@ export default function HomePage({ latestArticles }: HomePageProps) {
         {/* Additional SEO meta tags */}
         <meta name="author" content="Cipher Trace" />
         
-        {/* Geo tags for better local SEO */}
-        <meta name="geo.region" content="US" />
-        <meta name="geo.placename" content="Menlo Park, California" />
-        
         {/* Canonical URL */}
         <link rel="canonical" href="https://cipherstracers.com" />
         
@@ -105,7 +102,7 @@ export default function HomePage({ latestArticles }: HomePageProps) {
         />
       </Head>
 
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
+      <div className="min-h-screen bg-background">
         <Header />
         
         <main>
@@ -123,6 +120,34 @@ export default function HomePage({ latestArticles }: HomePageProps) {
 
           {/* Blog Preview / Resources */}
           <BlogPreview articles={latestArticles} />
+
+          <section className="bg-ink text-ink-foreground" aria-labelledby="closing-title">
+            <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 md:flex-row md:items-center md:justify-between md:px-6 md:py-20 lg:px-8">
+              <div className="max-w-2xl">
+                <h2 id="closing-title" className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">
+                  The sooner the records are reviewed, the clearer the trail.
+                </h2>
+                <p className="mt-4 text-lg leading-relaxed text-slate-300">
+                  Start a report with the transaction details you have. Never include a seed phrase or private key.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/report-scam"
+                  className="group inline-flex items-center justify-center gap-2 bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                >
+                  Start a report
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center border border-white/25 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  Contact us
+                </Link>
+              </div>
+            </div>
+          </section>
         </main>
 
         <Footer />

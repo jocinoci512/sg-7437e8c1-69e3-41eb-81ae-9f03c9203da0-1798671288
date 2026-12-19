@@ -47,7 +47,7 @@ export default function TrustSignals() {
           </div>
         </div>
 
-        <div className="grid gap-6 py-10 md:grid-cols-3">
+        <div className="grid gap-6 pt-10 md:grid-cols-3">
           {nextSteps.map((step) => (
             <div key={step.number} className="group flex flex-col border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md md:p-8">
               <div className="mb-8 flex items-center justify-between">
@@ -62,18 +62,6 @@ export default function TrustSignals() {
               </Link>
             </div>
           ))}
-        </div>
-
-        <div className="flex flex-col gap-5 bg-foreground px-6 py-8 text-background md:flex-row md:items-center md:justify-between md:px-10">
-          <div>
-            <h3 className="text-xl font-semibold">Looking for a way forward?</h3>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-background/80">
-              Tell us what happened. Never share a wallet seed phrase or private key in a report.
-            </p>
-          </div>
-          <Link href="/report-scam" className="inline-flex shrink-0 items-center justify-center gap-2 bg-background px-6 py-3 text-sm font-semibold text-foreground transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background">
-            Start a report <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </Link>
         </div>
       </div>
     </section>

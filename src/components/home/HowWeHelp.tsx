@@ -1,98 +1,73 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Shield, Users, Lock, BookOpen, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { AlertTriangle, ArrowRight } from "lucide-react";
+
+const steps = [
+  {
+    number: "01",
+    title: "Share the details",
+    description: "Send the wallet addresses, transaction hashes, dates, and messages connected to the incident."
+  },
+  {
+    number: "02",
+    title: "Review the records",
+    description: "The transactions are checked against the public ledger to confirm what moved, when, and from where."
+  },
+  {
+    number: "03",
+    title: "Map the fund path",
+    description: "Funds are followed hop by hop to identify consolidation wallets and exchange deposit addresses."
+  },
+  {
+    number: "04",
+    title: "Prepare a report",
+    description: "Findings are organised into a written summary you can share with exchanges and authorities such as IC3 (US) or Action Fraud (UK)."
+  }
+];
 
 export default function HowWeHelp() {
-  const benefits = [
-    {
-      icon: Shield,
-      title: "Scam Recovery Assistance",
-      description: "Our forensics experts help trace stolen funds and provide evidence for law enforcement and legal proceedings."
-    },
-    {
-      icon: Users,
-      title: "Transaction Safety",
-      description: "Ensure your exchanges and wallets use compliant platforms with our AML screening technology."
-    },
-    {
-      icon: Lock,
-      title: "Privacy Protection",
-      description: "Advanced tools that protect legitimate privacy while combating illicit financial activities."
-    },
-    {
-      icon: BookOpen,
-      title: "Education & Awareness",
-      description: "Comprehensive resources to help you identify and avoid cryptocurrency scams and fraud."
-    }
-  ];
-
-  const steps = [
-    { step: "1", title: "Report to Authorities", description: "File a complaint with IC3.gov (US) or ActionFraud.police.uk (UK)" },
-    { step: "2", title: "Contact Your Exchange", description: "Immediately notify your cryptocurrency exchange or wallet provider" },
-    { step: "3", title: "Gather Evidence", description: "Collect all transaction IDs, addresses, and communication records" },
-    { step: "4", title: "Seek Professional Help", description: "Contact Cipher Trace for advanced blockchain forensics assistance" }
-  ];
-
   return (
-    <section className="py-16 bg-white">
-      <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <Badge variant="outline" className="mb-4">
-            Individual Protection
-          </Badge>
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-            How We Help Individuals
-          </h2>
-          <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-            Whether you're a victim of crypto fraud or want to protect your investments, 
-            Cipher Trace provides the tools and expertise to secure your digital assets.
+    <section className="border-y border-border bg-card py-20 md:py-24" aria-labelledby="process-title">
+      <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-end lg:gap-16">
+          <div>
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">How it works</p>
+            <h2 id="process-title" className="mt-4 text-3xl font-semibold tracking-tight text-foreground text-balance md:text-4xl">
+              How a case is reviewed
+            </h2>
+          </div>
+          <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Public blockchains record every transfer. The work is reading those records carefully and turning them into evidence that exchanges and investigators can act on.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {benefits.map((benefit, index) => (
-            <Card key={index} className="text-center h-full">
-              <CardHeader>
-                <benefit.icon className="h-12 w-12 text-blue-600 mx-auto mb-3" />
-                <CardTitle className="text-lg">{benefit.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription>{benefit.description}</CardDescription>
-              </CardContent>
-            </Card>
+        <ol className="mt-14 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step) => (
+            <li key={step.number} className="group relative bg-card p-6 transition-colors hover:bg-muted md:p-8">
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100"
+              />
+              <span className="font-mono text-sm tabular-nums text-muted-foreground">{step.number}</span>
+              <h3 className="mt-6 text-lg font-semibold text-foreground">{step.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        <div className="bg-slate-50 rounded-2xl p-8 mb-8">
-          <h3 className="text-2xl font-bold text-slate-900 mb-6 text-center">
-            Steps After a Crypto Scam
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {steps.map((step, index) => (
-              <div key={index} className="relative">
-                <div className="flex items-start space-x-3">
-                  <div className="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">
-                    {step.step}
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-slate-900 mb-2">{step.title}</h4>
-                    <p className="text-sm text-slate-600">{step.description}</p>
-                  </div>
-                </div>
-                {index < steps.length - 1 && (
-                  <ArrowRight className="hidden lg:block absolute top-4 -right-3 h-4 w-4 text-slate-400" />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="text-center">
-          <Button size="lg" asChild>
-            <Link href="/contact">Report a Scam Now</Link>
-          </Button>
+        <div className="mt-10 flex flex-col gap-5 border-l-2 border-signal bg-muted px-6 py-5 md:flex-row md:items-center md:justify-between">
+          <p className="flex items-start gap-3 text-sm leading-relaxed text-foreground">
+            <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
+            <span>
+              No one can guarantee the return of stolen crypto. Be cautious of anyone who promises full recovery or asks for an upfront fee to release funds.
+            </span>
+          </p>
+          <Link
+            href="/how-we-help-individuals"
+            className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          >
+            How we help individuals
+            <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>

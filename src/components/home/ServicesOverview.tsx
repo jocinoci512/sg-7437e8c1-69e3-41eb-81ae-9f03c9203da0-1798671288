@@ -1,88 +1,117 @@
-
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Shield, Search, AlertTriangle, Eye, Zap, Users } from "lucide-react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+interface ServiceItem {
+  title: string;
+  description: string;
+}
+
+interface ServiceGroup {
+  audience: string;
+  title: string;
+  href: string;
+  linkLabel: string;
+  dark: boolean;
+  items: ServiceItem[];
+}
+
+const groups: ServiceGroup[] = [
+  {
+    audience: "For individuals",
+    title: "Support after a crypto scam",
+    href: "/how-we-help-individuals",
+    linkLabel: "How we help individuals",
+    dark: false,
+    items: [
+      {
+        title: "Reporting guidance",
+        description: "Help organising your evidence and identifying the right agencies and platforms to report to."
+      },
+      {
+        title: "Fund path tracing",
+        description: "A review of where your transactions went on the public blockchain after they left your wallet."
+      },
+      {
+        title: "Account safety checks",
+        description: "Practical steps to secure remaining wallets and exchange accounts and avoid follow-up scams."
+      }
+    ]
+  },
+  {
+    audience: "For businesses",
+    title: "Investigation and compliance support",
+    href: "/services",
+    linkLabel: "View business services",
+    dark: true,
+    items: [
+      {
+        title: "Transaction investigation",
+        description: "Analysis of suspicious transfers, counterparties, and wallet exposure across public ledgers."
+      },
+      {
+        title: "Incident response",
+        description: "Prompt review of unexpected outflows after a breach, fraud event, or compromised account."
+      },
+      {
+        title: "Compliance research",
+        description: "Background research on wallets and counterparties to support internal AML reviews."
+      }
+    ]
+  }
+];
 
 export default function ServicesOverview() {
-  const services = [
-    {
-      icon: Shield,
-      title: "AML Compliance",
-      description: "Comprehensive anti-money laundering solutions including Sentry and Traveler for regulatory compliance.",
-      features: ["Real-time monitoring", "Regulatory reporting", "Risk assessment"]
-    },
-    {
-      icon: Search,
-      title: "Blockchain Forensics",
-      description: "Advanced Inspector tools for investigating cryptocurrency transactions and tracing digital assets.",
-      features: ["Transaction analysis", "Address clustering", "Fund flow tracking"]
-    },
-    {
-      icon: AlertTriangle,
-      title: "Threat Intelligence",
-      description: "Armada platform providing comprehensive threat detection and analysis for crypto security.",
-      features: ["Threat monitoring", "Risk scoring", "Intelligence feeds"]
-    },
-    {
-      icon: Eye,
-      title: "De-Anonymization",
-      description: "Cutting-edge tools to identify entities behind cryptocurrency addresses and transactions.",
-      features: ["Entity identification", "Address attribution", "Privacy analysis"]
-    },
-    {
-      icon: Zap,
-      title: "Ransomware Detection",
-      description: "Specialized detection and tracking of ransomware-related cryptocurrency transactions.",
-      features: ["Ransomware tracking", "Payment analysis", "Attribution support"]
-    },
-    {
-      icon: Users,
-      title: "Individual Support",
-      description: "Dedicated services for individuals affected by crypto scams and fraud.",
-      features: ["Scam recovery", "Asset tracing", "Legal support"]
-    }
-  ];
-
   return (
-    <section className="py-16 bg-slate-50">
-      <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-            Comprehensive Blockchain Intelligence
+    <section className="bg-background py-20 md:py-24" aria-labelledby="services-title">
+      <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">Services</p>
+          <h2 id="services-title" className="mt-4 text-3xl font-semibold tracking-tight text-foreground text-balance md:text-4xl">
+            Support for people and organisations affected by crypto fraud
           </h2>
-          <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-            Our suite of advanced tools and services provides complete visibility into the cryptocurrency ecosystem, 
-            helping businesses and individuals navigate the digital asset landscape safely.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {services.map((service, index) => (
-            <Card key={index} className="h-full hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <service.icon className="h-10 w-10 text-blue-600 mb-3" />
-                <CardTitle className="text-xl">{service.title}</CardTitle>
-                <CardDescription>{service.description}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center text-sm text-slate-600">
-                      <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2"></div>
-                      {feature}
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          {groups.map((group) => {
+            const mutedText = group.dark ? "text-slate-400" : "text-muted-foreground";
+            return (
+              <div
+                key={group.audience}
+                className={
+                  "flex flex-col border p-8 md:p-10 " +
+                  (group.dark ? "border-ink bg-ink text-ink-foreground" : "border-border bg-card text-card-foreground shadow-sm")
+                }
+              >
+                <p className={"font-mono text-xs uppercase tracking-[0.2em] " + (group.dark ? "text-blue-200" : "text-primary")}>
+                  {group.audience}
+                </p>
+                <h3 className="mt-4 text-2xl font-semibold tracking-tight">{group.title}</h3>
+
+                <ul className={"mt-8 flex-1 divide-y border-y " + (group.dark ? "divide-white/10 border-white/10" : "divide-border border-border")}>
+                  {group.items.map((item, index) => (
+                    <li key={item.title} className="grid grid-cols-[2.5rem_1fr] gap-2 py-5">
+                      <span className={"font-mono text-sm tabular-nums " + mutedText}>{"0" + (index + 1)}</span>
+                      <div>
+                        <p className="font-semibold">{item.title}</p>
+                        <p className={"mt-1 text-sm leading-relaxed " + mutedText}>{item.description}</p>
+                      </div>
                     </li>
                   ))}
                 </ul>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
 
-        <div className="text-center">
-          <Button size="lg" asChild>
-            <Link href="/services">Contact Us for Solutions</Link>
-          </Button>
+                <Link
+                  href={group.href}
+                  className={
+                    "group mt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 " +
+                    (group.dark ? "text-white focus-visible:outline-white" : "text-primary focus-visible:outline-ring")
+                  }
+                >
+                  {group.linkLabel}
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
