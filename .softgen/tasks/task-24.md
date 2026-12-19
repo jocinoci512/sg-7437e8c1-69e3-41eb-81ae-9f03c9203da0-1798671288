@@ -1,0 +1,8 @@
+---
+title: Admin site manager
+status: todo
+priority: high
+type: feature
+tags: [admin, cms]
+...
+ add a news outlet, alert, video or country in admin and see it live on the site.
