@@ -893,6 +893,10 @@ export type Database = {
           update_time: string
         }[]
       }
+      get_current_admin_role: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_related_articles: {
         Args: { p_article_id: string; p_limit?: number }
         Returns: {
