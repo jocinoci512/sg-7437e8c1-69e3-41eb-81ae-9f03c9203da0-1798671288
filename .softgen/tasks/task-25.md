@@ -1,6 +1,6 @@
 ---
 title: SEO and indexing
-status: todo
+status: done
 priority: medium
 type: chore
 tags: [seo]

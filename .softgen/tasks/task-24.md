@@ -1,6 +1,6 @@
 ---
 title: Admin site manager
-status: todo
+status: done
 priority: high
 type: feature
 tags: [admin, cms]

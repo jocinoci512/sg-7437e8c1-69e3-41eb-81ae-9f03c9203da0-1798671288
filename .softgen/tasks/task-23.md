@@ -1,6 +1,6 @@
 ---
 title: Client videos and countries
-status: todo
+status: done
 priority: medium
 type: feature
 tags: [h

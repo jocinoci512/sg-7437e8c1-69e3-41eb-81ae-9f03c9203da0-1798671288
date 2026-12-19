@@ -1,6 +1,6 @@
 ---
 title: Star ratings and scam type pages
-status: todo
+status: done
 priority: high
 type: feature
 t
