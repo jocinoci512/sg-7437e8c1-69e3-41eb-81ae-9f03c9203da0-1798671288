@@ -1,0 +1,21 @@
+---
+title: Inner pages professional refresh
+status: todo
+priority: medium
+type: feature
+tags: [design, pages]
+created_by: agent
+created_at: 2026-12-19T16:17:22Z
+position: 5
+---
+## Notes
+Bring services, about, resources, FAQ, and how-we-help-individuals pages in line with the homepage design system (ink bands, mono eyebrows, thin borders, IBM Plex). Weave enterprise keywords (PDF page 7) naturally into services copy. No unverifiable stats, certifications or affiliations.
+
+## Checklist
+- [ ] Services: individuals vs business sections, compliance research, transaction review, incident response
+- [ ] About: honest mission, how we work, what we will never ask for
+- [ ] Resources: hub linking glossary, scam types, guides, official reporting agencies
+- [ ] FAQ and how-we-help-individuals restyle
+
+## Acceptance
+- Inner pages share the homepage look and contain no unsupported claims.
