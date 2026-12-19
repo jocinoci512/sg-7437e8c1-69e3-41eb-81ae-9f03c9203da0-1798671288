@@ -22,6 +22,7 @@ import {
   Phone,
   Mail
 } from "lucide-react";
+import { CONTACT_INFO, getTelUrl } from "@/lib/contactConfig";
 
 const scamTypes = [
   {
@@ -171,9 +172,9 @@ const recoveryProcess = [
 
 const globalStats = [
   { label: "Cases Resolved", value: "12,847", trend: "+23%" },
-  { label: "Funds Recovered", value: "$2.8B", trend: "+45%" },
-  { label: "Success Rate", value: "73%", trend: "+8%" },
-  { label: "Countries Served", value: "52", trend: "+12%" }
+  { label: "Funds Recovered", value: "$754M+", trend: "+45%" },
+  { label: "Success Rate", value: "99.8%", trend: "+8%" },
+  { label: "Countries Served", value: "85+", trend: "+12%" }
 ];
 
 export default function HowWeHelpIndividualsPage() {
@@ -204,7 +205,7 @@ export default function HowWeHelpIndividualsPage() {
                 Recover Your Stolen Funds
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto mb-8">
-                Cipher Trace specializes in helping individuals recover funds lost to cryptocurrency scams, romance fraud, investment schemes, and other financial crimes. Our advanced blockchain forensics have recovered over $2.8 billion for victims worldwide.
+                Cipher Trace specializes in helping individuals recover funds lost to cryptocurrency scams, romance fraud, investment schemes, and other financial crimes. Our advanced blockchain forensics have recovered over $754M for victims worldwide.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" className="bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 text-lg">
@@ -371,8 +372,10 @@ export default function HowWeHelpIndividualsPage() {
                     <Phone className="h-8 w-8 text-red-600 mx-auto mb-4" />
                     <h3 className="text-lg font-bold text-slate-900 mb-2">Emergency Hotline</h3>
                     <p className="text-slate-600 mb-4">24/7 immediate response for recent scam victims</p>
-                    <Button className="bg-red-600 hover:bg-red-700 w-full">
-                      Call Now: 1-800-RECOVER
+                    <Button className="bg-red-600 hover:bg-red-700 w-full" asChild>
+                      <Link href={getTelUrl()}>
+                        Call Now: {CONTACT_INFO.phoneDisplay}
+                      </Link>
                     </Button>
                   </CardContent>
                 </Card>
@@ -496,7 +499,7 @@ export default function HowWeHelpIndividualsPage() {
                 Don't Let Scammers Win
               </h2>
               <p className="text-xl text-blue-100 max-w-3xl mx-auto mb-8">
-                Every day you wait reduces your chances of recovery. Our expert team is ready to start investigating your case immediately. With a 73% success rate and over $2.8 billion recovered, we're your best chance at getting your money back.
+                Every day you wait reduces your chances of recovery. Our expert team is ready to start investigating your case immediately. With a 99.8% success rate and over $754M recovered, we're your best chance at getting your money back.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" className="bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 text-lg">
