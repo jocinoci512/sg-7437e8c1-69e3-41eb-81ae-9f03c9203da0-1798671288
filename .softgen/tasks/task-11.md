@@ -70,5 +70,22 @@ All 8 new articles (4 Investment Fraud + 4 AI-Enabled Fraud) remain status='draf
 ## Checklist Correction (item 7 from audit correction prompt)
 The "existing website keyword audit" (item 2 above) catalogued the 19 pre-existing BLOG articles only. It did NOT audit the full website — service pages, FAQ page, resources page, case studies, etc. — for existing keyword targeting. That broader site-wide audit has NOT been performed and remains outstanding, tracked separately from the blog inventory.
 
+## Contact Information Update — Audited, Centralized, Staged (not applied)
+**Current live number**: +1 (214) 689-9293 (also used as WhatsApp via `wa.me/12146899293`).
+
+**Audit findings** (via `search_files` across the full codebase — real evidence, not estimation): phone/WhatsApp references exist in exactly 4 files: `src/components/layout/Footer.tsx`, `src/components/layout/Header.tsx`, `src/pages/contact.tsx`, `src/pages/report-scam.tsx` (2 display locations + 1 confirmation-email template string). No references found on Homepage hero, About, Services, mobile nav (shares Header's single config), or `_document.tsx` structured data. No contact info found stored in the database (checked `information_schema.tables` for contact/setting/config tables — none exist; `contact_submissions` is form-submission data, not site configuration).
+
+**Centralization completed**: created `src/lib/contactConfig.ts` as the single source of truth (`CONTACT_INFO.phoneDisplay/phoneE164/whatsappNumber` + `getWhatsAppUrl()`/`getTelUrl()`/`getSmsUrl()` helpers). Refactored all 4 files to import from it instead of hardcoding the number independently. **Verified via check_for_errors: no errors introduced** (the one error present is pre-existing and unrelated — `cmsAuditService.ts` Json type issue, present since before this session). Visible output is unchanged — this was a zero-behavior-change refactor.
+
+**New number staged, NOT active**: `+1 (305) 928-6422` recorded in `contactConfig.ts` as `PENDING_CONTACT_UPDATE` with `active: false` and an explicit blocking-reasons string. It is not wired into any rendered component — switching it live later only requires updating this one config object.
+
+**Verification status**: I cannot independently verify real-world ownership of the new number or confirm its WhatsApp Business registration — that is outside agent capability and requires the website owner's own confirmation/documentation (e.g., a WhatsApp Business verification screenshot or carrier account proof).
+
+**Blocked from going live until**: (1) business identity/affiliation concerns in `.softgen/business-identity-remediation-table.md` are resolved, (2) phone/WhatsApp ownership is independently confirmed by the owner, (3) the user explicitly authorizes public deployment.
+
+## Outstanding From Latest Request (not completed this session — scope/budget)
+- [ ] Background broken-link + metadata-consistency script — architecture note: true continuous background processes aren't supported on serverless Vercel hosting; this will be built as an on-demand Node script (`scripts/check-site-health.ts`, run via `npm run check:site-health`), not a persistent daemon.
+- [ ] Analytics view for SEO keyword performance and article engagement — note: real "engagement" metrics (page views, time on page) require actual visitor tracking infrastructure that does not currently exist in this project. Can build a legitimate "content/SEO readiness" view from real existing data (word count, FAQ/link counts, metadata completeness, keyword presence) now; true engagement would need a new tracking table + instrumentation or a third-party analytics integration as a separate, explicitly-scoped task.
+
 ## Acceptance
 Every item above shows verified evidence of completion (query result, file content, or test output), OR has been explicitly descoped by the user as out of scope for this project.
