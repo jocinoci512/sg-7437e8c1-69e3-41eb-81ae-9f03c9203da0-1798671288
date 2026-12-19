@@ -14,7 +14,8 @@ import AdminLayout from "@/components/admin/AdminLayout";
 import AnalyticsSection from "@/components/admin/AnalyticsSection";
 import { MessagesSection } from "@/components/admin/MessagesSection";
 import AuditLogSection from "@/components/admin/AuditLogSection";
-import { Shield, FileText, Image as ImageIcon, Search, BarChart3, Plus, Edit, Trash2, Save, Upload, Inbox, Loader2, History, Eye } from "lucide-react";
+import { SiteManager } from "@/components/admin/SiteManager";
+import { Shield, FileText, Image as ImageIcon, Search, BarChart3, Plus, Edit, Trash2, Save, Upload, Inbox, Loader2, History, Eye, Radio } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import * as cmsContentService from "@/services/cmsContentService";
 import * as cmsBlogService from "@/services/cmsBlogService";
@@ -408,10 +409,14 @@ export default function AdminDashboard() {
           </div>
 
           <Tabs defaultValue="content" className="space-y-6">
-            <TabsList className={`grid w-full ${canSeeSensitive ? (isSuperAdmin ? "grid-cols-7" : "grid-cols-6") : "grid-cols-4"}`}>
+            <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1">
               <TabsTrigger value="content" className="flex items-center gap-2">
                 <FileText className="h-4 w-4" />
                 Content
+              </TabsTrigger>
+              <TabsTrigger value="site" className="flex items-center gap-2">
+                <Radio className="h-4 w-4" />
+                Site
               </TabsTrigger>
               <TabsTrigger value="blog" className="flex items-center gap-2">
                 <Edit className="h-4 w-4" />
@@ -921,6 +926,10 @@ export default function AdminDashboard() {
 
             <TabsContent value="audit">
               {isSuperAdmin && <AuditLogSection />}
+            </TabsContent>
+
+            <TabsContent value="site">
+              <SiteManager canEdit={!isViewer} />
             </TabsContent>
           </Tabs>
         </div>
