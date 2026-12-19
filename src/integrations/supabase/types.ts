@@ -5,6 +5,7 @@
 import type { Database as DB } from './database.types';
 
 export type Database = DB;
+export type Json = DB extends { public: any } ? NonNullable<DB["public"]["Tables"][keyof DB["public"]["Tables"]]["Row"][string]> extends never ? any : any : any;
 
 // Re-export commonly used types for convenience
 export type Tables<T extends keyof Database['public']['Tables']> = Database['public']['Tables'][T]['Row'];
