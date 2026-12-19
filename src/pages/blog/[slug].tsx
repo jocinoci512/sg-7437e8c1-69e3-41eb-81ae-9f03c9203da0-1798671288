@@ -142,7 +142,7 @@ export default function BlogPostPage({ post, exists, comments, relatedPosts }: B
               {/* Featured Image - Optimized with Next.js Image */}
               {post.featured_image && (
                 <div className="mb-8 -mx-8 md:-mx-12 -mt-8 md:-mt-12 relative h-64 md:h-96">
-                  <Image 
+                  <ImageWithShimmer
                     src={post.featured_image} 
                     alt={post.title}
                     fill

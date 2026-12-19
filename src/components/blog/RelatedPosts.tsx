@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ImageWithShimmer } from "@/components/ui/image-with-shimmer";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Clock } from "lucide-react";
@@ -45,7 +45,7 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
             <Card className="h-full border-slate-200 hover:border-blue-300 hover:shadow-xl transition-all duration-300">
               {post.featured_image && (
                 <div className="relative h-48 w-full overflow-hidden rounded-t-lg">
-                  <Image
+                  <ImageWithShimmer
                     src={post.featured_image}
                     alt={post.title}
                     fill

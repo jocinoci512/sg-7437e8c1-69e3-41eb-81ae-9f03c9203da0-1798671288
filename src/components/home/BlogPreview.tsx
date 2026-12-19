@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ImageWithShimmer } from "@/components/ui/image-with-shimmer";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 
 export interface PreviewArticle {
@@ -37,8 +38,14 @@ export default function BlogPreview({ articles }: BlogPreviewProps) {
             <Link key={article.slug} href={"/blog/" + article.slug}>
               <Card className="h-full hover:shadow-lg transition-shadow cursor-pointer overflow-hidden">
                 {article.featured_image && (
-                  <div className="h-44 w-full overflow-hidden">
-                    <img src={article.featured_image} alt={article.title} className="w-full h-full object-cover" />
+                  <div className="relative h-44 w-full overflow-hidden">
+                    <ImageWithShimmer
+                      src={article.featured_image}
+                      alt={article.title}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
+                    />
                   </div>
                 )}
                 <CardHeader>

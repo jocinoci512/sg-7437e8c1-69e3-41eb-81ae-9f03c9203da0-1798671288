@@ -1,7 +1,6 @@
 import { GetStaticProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import Header from "@/components/layout/Header";
@@ -13,6 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { Search, Calendar, User, ArrowRight, BookOpen } from "lucide-react";
+import { ImageWithShimmer } from "@/components/ui/image-with-shimmer";
 
 type BlogPost = Tables<"blog_posts">;
 
@@ -134,7 +134,7 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
                     <Card key={post.id} className="hover:shadow-xl transition-shadow border-blue-100 overflow-hidden">
                       {post.featured_image && (
                         <div className="relative h-48 w-full overflow-hidden">
-                          <Image
+                          <ImageWithShimmer
                             src={post.featured_image}
                             alt={post.title}
                             fill
@@ -212,7 +212,7 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
                     <Card key={post.id} className="hover:shadow-lg transition-shadow overflow-hidden">
                       {post.featured_image && (
                         <div className="relative h-48 w-full overflow-hidden">
-                          <Image
+                          <ImageWithShimmer
                             src={post.featured_image}
                             alt={post.title}
                             fill
