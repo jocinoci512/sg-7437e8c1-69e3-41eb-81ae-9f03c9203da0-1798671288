@@ -43,7 +43,6 @@ export default function Document() {
         
         {/* Twitter Card defaults */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@CipherTrace" />
       </Head>
       <body className="antialiased">
         <Main />
