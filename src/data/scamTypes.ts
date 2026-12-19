@@ -1,3 +1,7 @@
+import type { ScamSource } from "./sources";
+import { extraAliases, sourcesBySlug } from "./scamTypeEnrichment";
+import { additionalScamTypes } from "./scamTypesExtended";
+
 export interface ScamType {
   code: string;
   slug: string;
@@ -7,9 +11,10 @@ export interface ScamType {
   howItWorks: string;
   warningSigns: string[];
   guide?: string;
+  sources?: ScamSource[];
 }
 
-export const scamTypes: ScamType[] = [
+const baseScamTypes: ScamType[] = [
   {
     code: "SC-01",
     slug: "fake-investment-platforms",
@@ -196,6 +201,15 @@ export const scamTypes: ScamType[] = [
       "A fee required to release your own winnings",
     ],
   },
+];
+
+export const scamTypes: ScamType[] = [
+  ...baseScamTypes.map((scam) => ({
+    ...scam,
+    aliases: Array.from(new Set([...scam.aliases, ...(extraAliases[scam.slug] ?? [])])),
+    sources: [...(scam.sources ?? []), ...(sourcesBySlug[scam.slug] ?? [])],
+  })),
+  ...additionalScamTypes,
 ];
 
 export interface ResponseStep {

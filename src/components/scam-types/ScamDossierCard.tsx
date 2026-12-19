@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle, ArrowRight } from "lucide-react";
+import { AlertTriangle, ArrowRight, ExternalLink } from "lucide-react";
 import type { ScamType } from "@/data/scamTypes";
 
 interface ScamDossierCardProps {
@@ -45,6 +45,28 @@ export function ScamDossierCard({ scam, hasGuide }: ScamDossierCardProps) {
             </ul>
           </div>
         </div>
+
+        {scam.sources && scam.sources.length > 0 && (
+          <div className="mt-8 border-t border-dashed border-border pt-5">
+            <h3 className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Sources & coverage</h3>
+            <ul className="mt-3 flex flex-col gap-2 md:flex-row md:flex-wrap md:gap-x-6">
+              {scam.sources.map((source) => (
+                <li key={source.url}>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-start gap-1.5 text-sm text-foreground underline-offset-4 hover:text-primary hover:underline"
+                  >
+                    <span className="font-mono text-xs uppercase tracking-wider text-primary">{source.outlet}</span>
+                    <span>{source.title}</span>
+                    <ExternalLink aria-hidden="true" className="mt-0.5 h-3 w-3 shrink-0 text-muted-foreground group-hover:text-primary" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       <footer className="flex flex-col gap-4 border-t border-border bg-muted/50 px-6 py-4 md:flex-row md:items-center md:justify-between md:px-8">
