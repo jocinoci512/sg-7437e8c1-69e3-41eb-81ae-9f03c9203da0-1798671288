@@ -13,6 +13,8 @@ export interface AuthError {
   code?: string;
 }
 
+export type AdminRole = "super_admin" | "editor" | "viewer";
+
 // Dynamic URL Helper
 const getURL = () => {
   let url = process?.env?.NEXT_PUBLIC_VERCEL_URL ?? 
@@ -177,5 +179,12 @@ export const authService = {
   // Listen to auth state changes
   onAuthStateChange(callback: (event: string, session: Session | null) => void) {
     return supabase.auth.onAuthStateChange(callback);
+  },
+
+  // Get current user's admin role (null if not an active admin)
+  async getAdminRole(): Promise<AdminRole | null> {
+    const { data, error } = await supabase.rpc("get_current_admin_role");
+    if (error || !data) return null;
+    return data as AdminRole;
   }
 };
