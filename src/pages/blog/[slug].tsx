@@ -2,13 +2,12 @@ import { GetStaticProps, GetStaticPaths } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Library } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { CommentSection } from "@/components/blog/CommentSection";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { ImageWithShimmer } from "@/components/ui/image-with-shimmer";
-import { ArrowLeft, Calendar, User } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 
@@ -34,205 +33,191 @@ interface RelatedPost {
 
 interface BlogPostProps {
   post: BlogPost | null;
-  exists: boolean;
   comments: Comment[];
   relatedPosts: RelatedPost[];
 }
 
-export default function BlogPostPage({ post, exists, comments, relatedPosts }: BlogPostProps) {
+const siteUrl = "https://cipherstracers.com";
+const fallbackImage = `${siteUrl}/generated/crypto-recovery-hero.png`;
+
+const formatDate = (value: string) =>
+  new Date(value).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
+export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostProps) {
   const router = useRouter();
 
-  // Show loading state for fallback pages
-  if (router.isFallback) {
+  if (router.isFallback || !post) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50 flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-background">
         <div className="text-center">
-          <div className="animate-spin h-12 w-12 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4" />
-          <p className="text-slate-600">Loading article...</p>
+          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+          <p className="font-mono text-sm text-muted-foreground">Loading article…</p>
         </div>
       </div>
     );
   }
 
-  if (!exists || !post) {
-    return (
-      <>
-        <Head>
-          <title>Blog Post Not Found | Cipher Trace</title>
-          <meta name="robots" content="noindex" />
-        </Head>
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
-          <Header />
-          <main className="container mx-auto max-w-4xl px-4 py-20 text-center">
-            <h1 className="text-4xl font-bold text-slate-900 mb-4">Blog Post Not Found</h1>
-            <p className="text-slate-600 mb-8">The blog post you're looking for doesn't exist or hasn't been published yet.</p>
-            <Button asChild>
-              <Link href="/">Return to Home</Link>
-            </Button>
-          </main>
-          <Footer />
-        </div>
-      </>
-    );
-  }
+  const url = `${siteUrl}/blog/${post.slug}`;
+  const description = post.seo_description || post.excerpt || post.content.replace(/<[^>]+>/g, "").substring(0, 160);
+  const image = post.featured_image
+    ? post.featured_image.startsWith("http")
+      ? post.featured_image
+      : `${siteUrl}${post.featured_image}`
+    : fallbackImage;
+  const published = post.publish_date || post.created_at;
+  const modified = post.updated_at || published;
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description,
+    image,
+    datePublished: published,
+    dateModified: modified,
+    author: { "@type": "Organization", name: post.author_name || "Cipher Trace" },
+    publisher: { "@type": "Organization", name: "Cipher Trace", logo: { "@type": "ImageObject", url: `${siteUrl}/favicon.ico` } },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    keywords: post.seo_keywords || undefined,
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Guides", item: `${siteUrl}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
+    ],
+  };
 
   return (
     <>
       <Head>
-        <title>{post.seo_title || post.title} | Cipher Trace Blog</title>
-        <meta name="description" content={post.seo_description || post.content.substring(0, 160)} />
-        <meta name="keywords" content={post.seo_keywords || "cryptocurrency, blockchain, security"} />
+        <title>{`${post.seo_title || post.title} | Cipher Trace`}</title>
+        <meta name="description" content={description} />
+        {post.seo_keywords && <meta name="keywords" content={post.seo_keywords} />}
+        <link rel="canonical" href={url} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={`${post.seo_title || post.title} | Cipher Trace Blog`} />
-        <meta property="og:description" content={post.seo_description || post.content.substring(0, 160)} />
-        <meta property="og:image" content={post.featured_image || "https://cipherstracers.com/og-image.jpg"} />
-        <meta property="og:url" content={`https://cipherstracers.com/blog/${post.slug}`} />
+        <meta property="og:title" content={post.seo_title || post.title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={image} />
+        <meta property="og:url" content={url} />
         <meta property="og:site_name" content="Cipher Trace" />
-        <meta property="article:published_time" content={post.publish_date || post.created_at} />
+        <meta property="article:published_time" content={published} />
+        <meta property="article:modified_time" content={modified} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={post.seo_title || post.title} />
-        <meta name="twitter:description" content={post.seo_description || post.content.substring(0, 160)} />
-        <meta name="twitter:image" content={post.featured_image || "https://cipherstracers.com/og-image.jpg"} />
-        <link rel="canonical" href={`https://cipherstracers.com/blog/${post.slug}`} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Article",
-              headline: post.title,
-              description: post.seo_description || post.excerpt || "",
-              image: post.featured_image || "https://cipherstracers.com/og-image.jpg",
-              datePublished: post.publish_date || post.created_at,
-              dateModified: post.publish_date || post.created_at,
-              author: { "@type": "Organization", name: post.author_name || "Cipher Trace Team" },
-              publisher: {
-                "@type": "Organization",
-                name: "Cipher Trace",
-                logo: { "@type": "ImageObject", url: "https://cipherstracers.com/favicon.ico" },
-              },
-              mainEntityOfPage: { "@type": "WebPage", "@id": `https://cipherstracers.com/blog/${post.slug}` },
-            }),
-          }}
-        />
-        
-        {/* PERFORMANCE: Prefetch critical navigation pages */}
-        <link rel="prefetch" href="/blog" />
-        <link rel="prefetch" href="/contact" />
-        <link rel="prefetch" href="/report-scam" />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       </Head>
 
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
+      <div className="min-h-screen bg-background">
         <Header />
 
-        <main className="py-12">
-          {/* Back Button */}
-          <div className="container mx-auto max-w-4xl px-4 mb-8">
-            <Button variant="ghost" asChild className="group">
-              <Link href="/blog">
-                <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
-                Back to Blog
-              </Link>
-            </Button>
-          </div>
-
-          {/* Blog Post Content */}
-          <article className="container mx-auto max-w-4xl px-4">
-            <div className="bg-white rounded-lg shadow-lg p-8 md:p-12">
-              {/* Featured Image - Optimized with Next.js Image */}
-              {post.featured_image && (
-                <div className="mb-8 -mx-8 md:-mx-12 -mt-8 md:-mt-12 relative h-64 md:h-96">
-                  <ImageWithShimmer
-                    src={post.featured_image} 
-                    alt={post.title}
-                    fill
-                    className="object-cover rounded-t-lg"
-                    priority
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
-                  />
-                </div>
-              )}
-
-              {/* Blog Header */}
-              <header className="mb-8 pb-8 border-b border-slate-200">
-                <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-                  {post.title}
-                </h1>
-                
-                <div className="flex flex-wrap gap-4 text-sm text-slate-600">
-                  <div className="flex items-center">
-                    <Calendar className="h-4 w-4 mr-2 text-blue-600" />
-                    <time dateTime={post.publish_date || post.created_at}>
-                      {new Date(post.publish_date || post.created_at).toLocaleDateString("en-US", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                        timeZone: "UTC",
-                      })}
-                    </time>
-                  </div>
-                  <div className="flex items-center text-sm text-slate-600">
-                    <User className="h-4 w-4 mr-2" />
-                    <span>{post.author_name || "Cipher Trace Team"}</span>
-                  </div>
+        <main>
+          <section className="relative overflow-hidden bg-ink text-ink-foreground">
+            <div aria-hidden="true" className="ledger-grid absolute inset-0 opacity-50" />
+            <div className="relative mx-auto max-w-4xl px-4 pb-14 pt-10 md:px-6 md:pb-20 md:pt-14">
+              <nav aria-label="Breadcrumb" className="font-mono text-xs text-slate-400">
+                <ol className="flex flex-wrap items-center gap-2">
+                  <li><Link href="/" className="hover:text-white">Home</Link></li>
+                  <li aria-hidden="true">/</li>
+                  <li><Link href="/blog" className="hover:text-white">Guides</Link></li>
                   {post.category && (
-                    <div className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">
-                      {post.category}
-                    </div>
+                    <>
+                      <li aria-hidden="true">/</li>
+                      <li className="text-slate-300">{post.category}</li>
+                    </>
                   )}
-                </div>
-              </header>
+                </ol>
+              </nav>
 
-              {/* Blog Content */}
-              <div 
-                className="blog-content prose prose-slate max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-h2:text-3xl prose-h2:mt-8 prose-h2:mb-4 prose-h3:text-2xl prose-h3:mt-6 prose-h3:mb-3 prose-p:text-slate-900 prose-p:leading-relaxed prose-p:font-normal prose-a:text-blue-600 prose-a:font-semibold prose-a:no-underline hover:prose-a:underline prose-strong:text-slate-900 prose-strong:font-bold prose-ul:my-4 prose-ol:my-4 prose-li:text-slate-900 prose-li:leading-relaxed"
+              <h1 className="mt-8 text-3xl font-semibold leading-[1.1] tracking-tight text-balance md:text-5xl">{post.title}</h1>
+
+              {post.excerpt && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{post.excerpt}</p>}
+
+              <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-6 font-mono text-xs uppercase tracking-wider">
+                <div>
+                  <dt className="text-slate-500">Published</dt>
+                  <dd className="mt-1 text-slate-200"><time dateTime={published}>{formatDate(published)}</time></dd>
+                </div>
+                {post.read_time ? (
+                  <div>
+                    <dt className="text-slate-500">Reading time</dt>
+                    <dd className="mt-1 text-slate-200">{post.read_time} min</dd>
+                  </div>
+                ) : null}
+                <div>
+                  <dt className="text-slate-500">Author</dt>
+                  <dd className="mt-1 text-slate-200">{post.author_name || "Cipher Trace"}</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <article className="mx-auto max-w-4xl px-4 md:px-6">
+            {post.featured_image && (
+              <div className="relative -mt-0 aspect-[16/8] w-full overflow-hidden border-x border-b border-border bg-muted md:mt-10 md:border">
+                <ImageWithShimmer
+                  src={post.featured_image}
+                  alt={post.featured_image_alt || post.title}
+                  fill
+                  className="object-cover"
+                  priority
+                  sizes="(max-width: 896px) 100vw, 896px"
+                />
+              </div>
+            )}
+
+            <div className="mx-auto max-w-3xl py-12 md:py-16">
+              <div
+                className="blog-content prose prose-slate max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:mt-12 prose-h2:text-2xl md:prose-h2:text-3xl prose-h3:text-xl prose-p:leading-relaxed prose-p:text-foreground/90 prose-a:font-medium prose-a:text-primary prose-a:underline-offset-4 hover:prose-a:underline prose-strong:text-foreground prose-li:text-foreground/90"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
 
-              {/* Call to Action */}
-              <div className="mt-12 pt-8 border-t border-slate-200">
-                <div className="bg-blue-50 rounded-lg p-6 text-center">
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">
-                    Need Help with Crypto Security?
-                  </h3>
-                  <p className="text-slate-600 mb-4">
-                    Contact Cipher Trace for expert blockchain intelligence and fraud investigation services.
-                  </p>
-                  <div className="flex flex-wrap justify-center gap-3">
-                    <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">
-                      <Link href="/contact">Contact Us</Link>
-                    </Button>
-                    <Button asChild size="lg" variant="outline">
-                      <Link href="/report-scam">Report a Scam</Link>
-                    </Button>
-                  </div>
-                </div>
-              </div>
+              <aside className="mt-12 flex gap-3 border-l-2 border-signal bg-muted px-5 py-4 text-sm leading-relaxed text-foreground">
+                <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
+                <p>
+                  Blockchain tracing can show where funds went, but no one can guarantee their return. Be cautious of anyone who promises recovery or asks for an upfront fee.
+                </p>
+              </aside>
 
-              {/* Comment Section */}
+              <section className="mt-12 bg-ink p-8 text-ink-foreground md:p-10" aria-labelledby="article-cta">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-200">Need help with a case?</p>
+                <h2 id="article-cta" className="mt-3 text-2xl font-semibold tracking-tight">Start with the transaction records you have.</h2>
+                <p className="mt-3 text-slate-300">Share wallet addresses, transaction hashes and dates. Never include a seed phrase or private key.</p>
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <Link href="/report-scam" className="group inline-flex items-center justify-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
+                    Start a report
+                    <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <Link href="/contact" className="inline-flex items-center justify-center border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10">
+                    Contact us
+                  </Link>
+                </div>
+              </section>
+
               <CommentSection blogPostId={post.id} initialComments={comments} />
 
-              {/* Related Posts */}
               {relatedPosts.length > 0 && <RelatedPosts posts={relatedPosts} />}
+
+              <nav aria-label="Keep learning" className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-3">
+                {[
+                  { href: "/blog", label: "All guides", icon: ArrowLeft },
+                  { href: "/scam-types", label: "Scam types", icon: BookOpen },
+                  { href: "/glossary", label: "Glossary", icon: Library },
+                ].map((item) => (
+                  <Link key={item.href} href={item.href} className="flex items-center gap-3 bg-card px-5 py-4 text-sm font-medium text-foreground transition-colors hover:bg-muted hover:text-primary">
+                    <item.icon aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
             </div>
           </article>
-
-          {/* Related Content */}
-          <div className="container mx-auto max-w-4xl px-4 mt-8">
-            <div className="bg-white rounded-lg shadow-lg p-6">
-              <h3 className="text-xl font-bold text-slate-900 mb-4">More Resources</h3>
-              <div className="grid md:grid-cols-2 gap-4">
-                <Link href="/blog" className="p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50 transition-colors">
-                  <h4 className="font-semibold text-slate-900 mb-2">All Blog Posts</h4>
-                  <p className="text-sm text-slate-600">Explore our complete library of crypto security articles</p>
-                </Link>
-                <Link href="/how-we-help-individuals" className="p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50 transition-colors">
-                  <h4 className="font-semibold text-slate-900 mb-2">Recovery Services</h4>
-                  <p className="text-sm text-slate-600">Learn how we help scam victims recover their assets</p>
-                </Link>
-              </div>
-            </div>
-          </div>
         </main>
 
         <Footer />
@@ -241,56 +226,30 @@ export default function BlogPostPage({ post, exists, comments, relatedPosts }: B
   );
 }
 
-// PERFORMANCE: Generate static pages at build time with ISR
 export const getStaticPaths: GetStaticPaths = async () => {
-  // PERFORMANCE: Fetch only slugs (minimal data transfer)
-  const { data: posts } = await supabase
-    .from("blog_posts")
-    .select("slug")
-    .eq("status", "published");
-
-  const paths = (posts || []).map((post) => ({
-    params: { slug: post.slug },
-  }));
+  const { data: posts } = await supabase.from("blog_posts").select("slug").eq("status", "published");
 
   return {
-    paths,
-    fallback: true, // Enable ISR for new posts
+    paths: (posts || []).map((post) => ({ params: { slug: post.slug } })),
+    fallback: true,
   };
 };
 
-// PERFORMANCE: Use ISR instead of SSR - 100x faster
-export const getStaticProps: GetStaticProps = async ({ params }) => {
+export const getStaticProps: GetStaticProps<BlogPostProps> = async ({ params }) => {
   const slug = params?.slug as string;
+  if (!slug) return { notFound: true, revalidate: 60 };
 
-  if (!slug) {
-    return {
-      props: {
-        post: null,
-        exists: false,
-        comments: [],
-        relatedPosts: [],
-      },
-      revalidate: 3600,
-    };
-  }
-
-  // PERFORMANCE: Select only needed fields (60% less data transfer)
   const { data: post, error } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, content, featured_image, category, author_name, publish_date, created_at, seo_title, seo_description, seo_keywords, read_time, excerpt, tags")
+    .select("*")
     .eq("slug", slug)
     .eq("status", "published")
     .single();
 
   if (error || !post) {
-    return {
-      notFound: true,
-      revalidate: 60,
-    };
+    return { notFound: true, revalidate: 60 };
   }
 
-  // Fetch approved comments for this post
   const { data: comments } = await supabase
     .from("blog_comments")
     .select("id, author_name, comment_text, created_at")
@@ -299,12 +258,12 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     .eq("is_spam", false)
     .order("created_at", { ascending: false });
 
-  // Fetch related posts: combine category match and tag overlap, then score and rank in-app
   const postTags = (post.tags || []) as string[];
   const orFilters = [`category.eq.${post.category}`];
   if (postTags.length > 0) {
     orFilters.push(`tags.ov.{${postTags.join(",")}}`);
   }
+
   const { data: candidatePosts } = await supabase
     .from("blog_posts")
     .select("id, title, slug, excerpt, category, featured_image, read_time, publish_date, tags")
@@ -323,18 +282,17 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     })
     .sort((a, b) => b._score - a._score)
     .slice(0, 3)
-    .map((rp) => ({
-      ...rp,
-      published_at: rp.publish_date,
-    }));
+    .map(({ _score, tags, publish_date, ...rest }) => ({
+      ...rest,
+      published_at: publish_date,
+    })) as unknown as RelatedPost[];
 
   return {
     props: {
       post,
-      exists: true,
       comments: comments || [],
       relatedPosts,
     },
-    revalidate: 3600, // Regenerate page every hour (ISR)
+    revalidate: 3600,
   };
 };
