@@ -37,82 +37,29 @@ export default function SitemapXML() {
 // PERFORMANCE: Use getServerSideProps with caching headers for sitemap
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const currentDate = new Date().toISOString();
+  const staticLastmod = "2026-12-19";
 
-  // Define static pages with their SEO metadata
-  const staticPages: SitemapPage[] = [
-    {
-      url: `${baseUrl}/`,
-      lastmod: currentDate,
-      changefreq: "daily",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastmod: currentDate,
-      changefreq: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastmod: currentDate,
-      changefreq: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/how-we-help-individuals`,
-      lastmod: currentDate,
-      changefreq: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/resources`,
-      lastmod: currentDate,
-      changefreq: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastmod: currentDate,
-      changefreq: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/faq`,
-      lastmod: currentDate,
-      changefreq: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastmod: currentDate,
-      changefreq: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/report-scam`,
-      lastmod: currentDate,
-      changefreq: "monthly",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/track-case`,
-      lastmod: currentDate,
-      changefreq: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/case-studies`,
-      lastmod: currentDate,
-      changefreq: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/reviews`,
-      lastmod: currentDate,
-      changefreq: "weekly",
-      priority: 0.8,
-    },
+  const staticRoutes: Array<[string, SitemapPage["changefreq"], number]> = [
+    ["/", "weekly", 1.0],
+    ["/report-scam", "monthly", 0.9],
+    ["/how-we-help-individuals", "monthly", 0.9],
+    ["/services", "monthly", 0.9],
+    ["/blog", "daily", 0.8],
+    ["/glossary", "monthly", 0.8],
+    ["/resources", "monthly", 0.7],
+    ["/faq", "monthly", 0.7],
+    ["/about", "monthly", 0.7],
+    ["/contact", "monthly", 0.7],
+    ["/case-studies", "monthly", 0.6],
+    ["/reviews", "monthly", 0.5],
   ];
+
+  const staticPages: SitemapPage[] = staticRoutes.map(([path, changefreq, priority]) => ({
+    url: `${baseUrl}${path}`,
+    lastmod: staticLastmod,
+    changefreq,
+    priority,
+  }));
 
   // Get dynamic blog posts from database
   const { data: blogPosts } = await supabase

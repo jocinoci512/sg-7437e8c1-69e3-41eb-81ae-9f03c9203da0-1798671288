@@ -167,6 +167,7 @@ export default function BlogPostPage({ post, exists, comments, relatedPosts }: B
                         year: "numeric",
                         month: "long",
                         day: "numeric",
+                        timeZone: "UTC",
                       })}
                     </time>
                   </div>
@@ -284,12 +285,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 
   if (error || !post) {
     return {
-      props: {
-        post: null,
-        exists: false,
-        comments: [],
-        relatedPosts: [],
-      },
+      notFound: true,
       revalidate: 60,
     };
   }
@@ -337,10 +333,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
       post,
       exists: true,
       comments: comments || [],
-      relatedPosts: (relatedPosts || []).map(rp => ({
-        ...rp,
-        published_at: rp.publish_date,
-      })),
+      relatedPosts,
     },
     revalidate: 3600, // Regenerate page every hour (ISR)
   };
