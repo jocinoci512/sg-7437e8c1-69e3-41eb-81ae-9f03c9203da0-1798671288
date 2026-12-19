@@ -1,6 +1,6 @@
 ---
 title: Server error logging
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [mon
