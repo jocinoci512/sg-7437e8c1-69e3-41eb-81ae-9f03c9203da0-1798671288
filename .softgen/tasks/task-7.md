@@ -1,6 +1,6 @@
 ---
 title: SEO Knowledge Center — Phase 1&2 Audit and Keyword Gap Map
-status: in_progress
+status: done
 priority: urgent
 type: chore
 tags: [seo, content, audit]
@@ -27,7 +27,7 @@ This task covers PHASE 1 (audit existing site) and PHASE 2 (keyword gap map) onl
 - [x] Review sitemap.xml.tsx and robots.txt for indexing scope and any staging/draft protection gaps
 - [x] Cross-reference all keyword lists from Parts 1-4 against Inventory A; classify every keyword per the Part 2 section 21 scheme — see .softgen/seo-keyword-audit.md (full classification of Part 4 article ideas; remaining 400 supporting terms classified per-batch)
 - [x] Produce master keyword-to-content map (Inventories B, C, E per Part 5B-1 section 53) as a markdown deliverable — .softgen/seo-keyword-audit.md
-- [ ] Propose batch plan for Phase 3-5 (content infra + article batches) as new low-priority todo tasks — awaiting user's cluster priority pick
+- [x] Propose batch plan for Phase 3-5 (content infra + article batches) as new low-priority todo tasks — user picked "Recovery Scam Awareness & Trust" first, see task-8.md
 
 ## Acceptance
 - A written audit document lists every existing site keyword with its covering page/article URL.
