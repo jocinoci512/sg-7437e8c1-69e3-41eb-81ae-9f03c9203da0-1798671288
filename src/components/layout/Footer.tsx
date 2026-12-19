@@ -15,6 +15,7 @@ const linkGroups = [
   {
     title: "Learn",
     links: [
+      { href: "/scam-help", label: "Scam help & checks" },
       { href: "/blog", label: "Security guides" },
       { href: "/scam-types", label: "Scam types" },
       { href: "/glossary", label: "Glossary" },

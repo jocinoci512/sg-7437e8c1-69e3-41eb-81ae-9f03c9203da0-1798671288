@@ -13,9 +13,9 @@ interface ScamTypesPageProps {
 }
 
 const pageUrl = "https://cipherstracers.com/scam-types";
-const pageTitle = "Crypto Scam Types & Warning Signs | Cipher Trace";
+const pageTitle = "Scam Types & Warning Signs: Crypto, Bank, Phishing & More | Cipher Trace";
 const pageDescription =
-  "How 12 common crypto scams work and how to spot them: pig butchering, fake trading platforms, task scams, AI deepfakes, wallet drainers, address poisoning, USDT fraud, rug pulls and recovery scams.";
+  "How 22 common scams work and how to spot them: crypto and investment fraud, pig butchering, phishing, bank and payment fraud, job scams, identity theft, business email compromise, delivery scams and recovery scams.";
 
 const quickChecks = [
   "Is someone promising returns that are guaranteed or unusually steady?",
@@ -29,7 +29,7 @@ export default function ScamTypesPage({ publishedGuides }: ScamTypesPageProps) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Common cryptocurrency scam types",
+    name: "Common scam types",
     description: pageDescription,
     url: pageUrl,
     numberOfItems: scamTypes.length,
@@ -69,10 +69,10 @@ export default function ScamTypesPage({ publishedGuides }: ScamTypesPageProps) {
                   Fraud awareness
                 </p>
                 <h1 id="scam-types-title" className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight text-balance md:text-6xl">
-                  {scamTypes.length} crypto scam types, and how to spot each one
+                  {scamTypes.length} scam types, and how to spot each one
                 </h1>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
-                  Most crypto fraud follows a small number of scripts. Learn how each one works, and the moment it usually gives itself away.
+                  Most online fraud follows a small number of scripts. Learn how each one works, and the moment it usually gives itself away.
                 </p>
               </div>
               <div className="border border-white/10 bg-white/[0.04] p-6">
