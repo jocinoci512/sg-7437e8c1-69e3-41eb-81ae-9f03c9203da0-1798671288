@@ -5,10 +5,29 @@ import { HeroSection } from "@/components/home/HeroSection";
 import TrustSignals from "@/components/home/TrustSignals";
 import ServicesOverview from "@/components/home/ServicesOverview";
 import HowWeHelp from "@/components/home/HowWeHelp";
-import BlogPreview from "@/components/home/BlogPreview";
+import BlogPreview, { type PreviewArticle } from "@/components/home/BlogPreview";
 import { CONTACT_INFO } from "@/lib/contactConfig";
+import { supabase } from "@/integrations/supabase/client";
 
-export default function HomePage() {
+interface HomePageProps {
+  latestArticles: PreviewArticle[];
+}
+
+export async function getStaticProps() {
+  const { data } = await supabase
+    .from("blog_posts")
+    .select("slug, title, category, excerpt, read_time, publish_date, featured_image")
+    .eq("status", "published")
+    .order("publish_date", { ascending: false })
+    .limit(3);
+
+  return {
+    props: { latestArticles: data || [] },
+    revalidate: 3600,
+  };
+}
+
+export default function HomePage({ latestArticles }: HomePageProps) {
   // JSON-LD Structured Data for rich snippets in Google Search
   const structuredData = {
     "@context": "https://schema.org",
@@ -103,7 +122,7 @@ export default function HomePage() {
           <ServicesOverview />
 
           {/* Blog Preview / Resources */}
-          <BlogPreview />
+          <BlogPreview articles={latestArticles} />
         </main>
 
         <Footer />
