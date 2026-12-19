@@ -72,7 +72,7 @@ export default function ScamHelpPage() {
                 Check it, report it, and know what happens next
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">
-                Straight answers to the questions people search after an online scam or internet scam, whether it was a crypto scam, a cryptocurrency scam, a Bitcoin scam, bank fraud or identity theft. Check a website or link, report crypto fraud, Bitcoin fraud and other online fraud, and see what tracing can realistically achieve.
+                Straight answers to the questions people search after an online scam or internet scam, whether it was a crypto scam, a cryptocurrency scam, a Bitcoin scam, blockchain fraud, bank fraud or identity theft. Check a scam website or suspicious link, report crypto fraud, Bitcoin fraud and other online fraud, and see what tracing can realistically achieve.
               </p>
               <nav aria-label="Sections" className="mt-10 flex flex-wrap gap-2">
                 {sections.map((s) => (
@@ -118,7 +118,7 @@ export default function ScamHelpPage() {
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">References</p>
               <h2 id="sources-title" className="mt-3 text-3xl font-semibold tracking-tight text-foreground">Sources and news coverage</h2>
               <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
-                These answers draw on official fraud detection and fraud prevention guidance, and on independent news reporting. Victim protection resources and online consumer protection advice from these agencies are free to use.
+                These answers draw on official fraud detection and fraud prevention guidance, and on independent news reporting. Victim protection resources and online consumer protection advice from these agencies are free to use. For social media safety, employment scam detection and recovery company warning signs, the FTC and national cyber agencies publish regularly updated advice.
               </p>
               <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_2fr]">
                 <div>
