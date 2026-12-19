@@ -1,0 +1,1 @@
+CREATE POLICY public_read_faq_published ON faq_items FOR SELECT USING (is_admin(auth.uid()) OR EXISTS (SELECT 1 FROM blog_posts WHERE blog_posts.id = faq_items.article_id AND blog_posts.status = 'published'));

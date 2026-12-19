@@ -1,0 +1,1 @@
+CREATE POLICY admin_manage_faq ON faq_items FOR ALL USING (is_admin(auth.uid()));

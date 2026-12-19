@@ -1,0 +1,1 @@
+CREATE POLICY admin_manage_links ON internal_links FOR ALL USING (is_admin(auth.uid()));

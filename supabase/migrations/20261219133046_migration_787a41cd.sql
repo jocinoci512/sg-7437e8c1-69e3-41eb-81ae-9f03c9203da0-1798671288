@@ -1,0 +1,1 @@
+DROP POLICY "Authenticated users can manage links" ON internal_links;

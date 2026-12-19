@@ -1,0 +1,1 @@
+DROP POLICY "Authenticated users can manage FAQ items" ON faq_items;

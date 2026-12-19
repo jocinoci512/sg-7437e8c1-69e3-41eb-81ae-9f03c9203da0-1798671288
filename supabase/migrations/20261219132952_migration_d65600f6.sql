@@ -1,0 +1,1 @@
+DROP POLICY "Authenticated users can manage keywords" ON article_keywords;

@@ -1,0 +1,1 @@
+CREATE POLICY admin_manage_blog_posts ON blog_posts FOR ALL USING (is_admin(auth.uid()));

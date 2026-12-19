@@ -1,0 +1,1 @@
+DROP POLICY "Public can read links" ON internal_links;

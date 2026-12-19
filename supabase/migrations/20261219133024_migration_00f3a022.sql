@@ -1,0 +1,1 @@
+DROP POLICY "Public can read FAQ items" ON faq_items;

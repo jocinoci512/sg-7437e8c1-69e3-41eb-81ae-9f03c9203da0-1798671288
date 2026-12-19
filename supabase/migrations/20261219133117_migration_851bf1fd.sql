@@ -1,0 +1,1 @@
+CREATE POLICY public_read_links_published ON internal_links FOR SELECT USING (is_admin(auth.uid()) OR (EXISTS (SELECT 1 FROM blog_posts src WHERE src.id = internal_links.source_article_id AND src.status = 'published') AND EXISTS (SELECT 1 FROM blog_posts tgt WHERE tgt.id = internal_links.target_article_id AND tgt.status = 'published')));

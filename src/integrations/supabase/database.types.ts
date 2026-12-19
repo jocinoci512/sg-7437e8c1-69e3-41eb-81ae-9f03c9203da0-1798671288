@@ -1,4 +1,4 @@
- 
+/* eslint-disable @typescript-eslint/no-empty-object-type */
 export type Json =
   | string
   | number
@@ -953,6 +953,7 @@ export type Database = {
           title: string
         }[]
       }
+      is_admin: { Args: { check_uid: string }; Returns: boolean }
       is_super_admin: { Args: { check_user_id: string }; Returns: boolean }
       log_admin_action: {
         Args: {
