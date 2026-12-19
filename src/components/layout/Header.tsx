@@ -20,6 +20,7 @@ import { Menu, MessageCircle, Search, FileText, Briefcase, Home, Info, Settings,
 import { useState, useEffect } from "react";
 import { getAllBlogPosts } from "@/services/cmsBlogService";
 import type { Tables } from "@/integrations/supabase/types";
+import { getWhatsAppUrl } from "@/lib/contactConfig";
 
 type BlogPost = Tables<"blog_posts">;
 
@@ -34,7 +35,7 @@ const SERVICES = [
 ];
 
 export default function Header() {
-  const whatsappUrl = "https://wa.me/12146899293?text=Hello%2C%20I%20need%20help%20with%20a%20crypto%20fraud%20case.";
+  const whatsappUrl = getWhatsAppUrl("Hello, I need help with a crypto fraud case.");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

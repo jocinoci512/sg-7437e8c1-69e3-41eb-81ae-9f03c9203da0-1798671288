@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Shield, Twitter, Linkedin, Mail, Phone, MessageCircle } from "lucide-react";
+import { CONTACT_INFO, getWhatsAppUrl, getTelUrl } from "@/lib/contactConfig";
 
 export default function Footer() {
-  const phoneNumber = "+1 (214) 689-9293";
-  const whatsappUrl = "https://wa.me/12146899293?text=Hello%2C%20I%20need%20help%20with%20crypto%20security.";
-  const telUrl = "tel:+12146899293";
+  const phoneNumber = CONTACT_INFO.phoneDisplay;
+  const whatsappUrl = getWhatsAppUrl("Hello, I need help with crypto security.");
+  const telUrl = getTelUrl();
 
   return (
     <footer className="bg-slate-900 text-white">

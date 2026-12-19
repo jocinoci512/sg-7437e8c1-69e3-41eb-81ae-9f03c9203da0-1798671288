@@ -14,6 +14,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { CONTACT_INFO, getWhatsAppUrl, getSmsUrl, getTelUrl } from "@/lib/contactConfig";
 
 export default function ContactPage() {
   const { toast } = useToast();
@@ -210,11 +211,11 @@ Submitted: ${new Date().toLocaleString()}
   };
 
   // Contact URLs
-  const phoneNumber = "+12146899293";
-  const displayPhone = "+1 (214) 689-9293";
-  const whatsappUrl = `https://wa.me/12146899293?text=${encodeURIComponent("Hello, I need help with crypto fraud case support.")}`;
-  const smsUrl = `sms:${phoneNumber}`;
-  const telUrl = `tel:${phoneNumber}`;
+  const phoneNumber = CONTACT_INFO.phoneE164;
+  const displayPhone = CONTACT_INFO.phoneDisplay;
+  const whatsappUrl = getWhatsAppUrl("Hello, I need help with crypto fraud case support.");
+  const smsUrl = getSmsUrl();
+  const telUrl = getTelUrl();
 
   return (
     <>

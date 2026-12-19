@@ -14,6 +14,7 @@ import { AlertCircle, CheckCircle2, ArrowLeft, ArrowRight, ShieldCheck, Send, Sa
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { CONTACT_INFO, getWhatsAppUrl, getSmsUrl, getTelUrl } from "@/lib/contactConfig";
 
 const FRAUD_TYPES = [
   "Romance Scam",
@@ -322,7 +323,7 @@ Reference ID: ${newReferenceId}
           subject: `Fraud Case Confirmation - Reference ID: ${newReferenceId}`,
           from_name: "Cipher Trace Support",
           email: "support@cipherstracers.com",
-          message: `Dear ${formData.fullName},\n\nThank you for submitting your fraud case report to Cipher Trace.\n\nYour Case Reference ID: ${newReferenceId}\n\nPlease save this reference ID for tracking your case status.\n\nWhat happens next:\n✓ Our blockchain forensics team will review your case within 24-48 hours\n✓ We will analyze the blockchain transactions and evidence you provided\n✓ You will receive an email at ${formData.email} with our findings and recovery options\n✓ No upfront fees - we only charge if we successfully recover your funds\n\nCase Summary:\nFraud Type: ${formData.fraudType}\nAmount Lost: ${formData.amountLost} ${formData.currency}\nDate of Incident: ${formData.dateOfIncident}\n\nIf you have any questions, please contact us at support@cipherstracers.com or call +1 (214) 689-9293.\n\nBest regards,\nCipher Trace Fraud Investigation Team\nsupport@cipherstracers.com`
+          message: `Dear ${formData.fullName},\n\nThank you for submitting your fraud case report to Cipher Trace.\n\nYour Case Reference ID: ${newReferenceId}\n\nPlease save this reference ID for tracking your case status.\n\nWhat happens next:\n✓ Our blockchain forensics team will review your case within 24-48 hours\n✓ We will analyze the blockchain transactions and evidence you provided\n✓ You will receive an email at ${formData.email} with our findings and recovery options\n✓ No upfront fees - we only charge if we successfully recover your funds\n\nCase Summary:\nFraud Type: ${formData.fraudType}\nAmount Lost: ${formData.amountLost} ${formData.currency}\nDate of Incident: ${formData.dateOfIncident}\n\nIf you have any questions, please contact us at support@cipherstracers.com or call ${CONTACT_INFO.phoneDisplay}.\n\nBest regards,\nCipher Trace Fraud Investigation Team\nsupport@cipherstracers.com`
         }),
       });
 
@@ -381,15 +382,15 @@ Reference ID: ${newReferenceId}
     }
   };
 
-  const whatsappNumber = "12146899293";
+  const whatsappNumber = CONTACT_INFO.whatsappNumber;
   const whatsappMessage = referenceId 
     ? `Hello, I just submitted a fraud case. My reference ID is ${referenceId}.`
     : "Hello, I need help reporting a crypto fraud case.";
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = getWhatsAppUrl(whatsappMessage);
 
-  const phoneNumber = "+12146899293";
-  const smsUrl = `sms:${phoneNumber}${referenceId ? `&body=${encodeURIComponent(`My reference ID is ${referenceId}`)}` : ''}`;
-  const telUrl = `tel:${phoneNumber}`;
+  const phoneNumber = CONTACT_INFO.phoneE164;
+  const smsUrl = getSmsUrl(referenceId ? `My reference ID is ${referenceId}` : undefined);
+  const telUrl = getTelUrl();
 
   return (
     <>
@@ -460,7 +461,7 @@ Reference ID: ${newReferenceId}
                   </Button>
                 </div>
                 <p className="text-sm text-blue-200 mt-4">
-                  📱 Contact us: WhatsApp • iMessage • SMS • Call: <strong className="text-white">+1 (214) 689-9293</strong>
+                  📱 Contact us: WhatsApp • iMessage • SMS • Call: <strong className="text-white">{CONTACT_INFO.phoneDisplay}</strong>
                 </p>
               </div>
             </div>
@@ -927,7 +928,7 @@ Reference ID: ${newReferenceId}
                         </Button>
                       </div>
                       <p className="text-sm text-slate-600 text-center">
-                        Contact us directly at <strong>+1 (214) 689-9293</strong>
+                        Contact us directly at <strong>{CONTACT_INFO.phoneDisplay}</strong>
                       </p>
                     </div>
 
