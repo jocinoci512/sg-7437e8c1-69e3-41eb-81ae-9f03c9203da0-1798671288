@@ -125,7 +125,7 @@ export default function AboutPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-slate-600">Collaborating with leading exchanges like Crypto.com, financial institutions, and regulatory bodies worldwide to foster a safer crypto ecosystem for all participants.</p>
+                    <p className="text-slate-600">Collaborating with exchanges, financial institutions, and regulatory bodies worldwide to foster a safer crypto ecosystem for all participants.</p>
                   </CardContent>
                 </Card>
               </div>
