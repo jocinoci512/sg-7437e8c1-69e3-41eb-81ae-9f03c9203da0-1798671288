@@ -277,7 +277,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
   // PERFORMANCE: Select only needed fields (60% less data transfer)
   const { data: post, error } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, content, featured_image, category, author_name, publish_date, created_at, seo_title, seo_description, seo_keywords, read_time, excerpt")
+    .select("id, title, slug, content, featured_image, category, author_name, publish_date, created_at, seo_title, seo_description, seo_keywords, read_time, excerpt, tags")
     .eq("slug", slug)
     .eq("status", "published")
     .single();
@@ -303,15 +303,34 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     .eq("is_spam", false)
     .order("created_at", { ascending: false });
 
-  // Fetch related posts (same category, different post, limit 3)
-  const { data: relatedPosts } = await supabase
+  // Fetch related posts: combine category match and tag overlap, then score and rank in-app
+  const postTags = (post.tags || []) as string[];
+  const orFilters = [`category.eq.${post.category}`];
+  if (postTags.length > 0) {
+    orFilters.push(`tags.ov.{${postTags.join(",")}}`);
+  }
+  const { data: candidatePosts } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, excerpt, category, featured_image, read_time, publish_date")
-    .eq("category", post.category)
+    .select("id, title, slug, excerpt, category, featured_image, read_time, publish_date, tags")
     .eq("status", "published")
     .neq("id", post.id)
+    .or(orFilters.join(","))
     .order("publish_date", { ascending: false })
-    .limit(3);
+    .limit(10);
+
+  const relatedPosts = (candidatePosts || [])
+    .map((candidate) => {
+      const candidateTags = (candidate.tags || []) as string[];
+      const sharedTagCount = candidateTags.filter((t) => postTags.includes(t)).length;
+      const categoryMatch = candidate.category === post.category ? 2 : 0;
+      return { ...candidate, _score: categoryMatch + sharedTagCount };
+    })
+    .sort((a, b) => b._score - a._score)
+    .slice(0, 3)
+    .map((rp) => ({
+      ...rp,
+      published_at: rp.publish_date,
+    }));
 
   return {
     props: {
