@@ -21,13 +21,13 @@ Hard constraints carried into every later task:
 This task covers PHASE 1 (audit existing site) and PHASE 2 (keyword gap map) only. Phase 3+ (content infra, article batches, QA, publication) get their own follow-up tasks once the gap map determines the real article list.
 
 ## Checklist
-- [ ] Query blog_posts (or equivalent CMS table) for all existing titles, slugs, meta descriptions, categories to build Inventory A (existing website keywords)
-- [ ] Review static marketing pages (services, about, how-we-help-individuals, report-scam, track-case, case-studies, reviews) for primary/secondary keywords already targeted
-- [ ] Review resources.tsx and faq.tsx for topics/questions already answered on-site
-- [ ] Review sitemap.xml.tsx and robots.txt for indexing scope and any staging/draft protection gaps
-- [ ] Cross-reference all keyword lists from Parts 1-4 against Inventory A; classify every keyword per the Part 2 section 21 scheme (already targeted / genuinely new / duplicate / similar intent / supporting / research required / article / glossary / technical guide / pillar page / excluded)
-- [ ] Produce master keyword-to-content map (Inventories B, C, E per Part 5B-1 section 53) as a markdown deliverable
-- [ ] Propose batch plan for Phase 3-5 (content infra + article batches) as new low-priority todo tasks, sized realistically (e.g. 4-6 articles per batch)
+- [x] Query blog_posts (or equivalent CMS table) for all existing titles, slugs, meta descriptions, categories to build Inventory A (existing website keywords)
+- [x] Review static marketing pages (services, about, how-we-help-individuals, report-scam, track-case, case-studies, reviews) for primary/secondary keywords already targeted
+- [x] Review resources.tsx and faq.tsx for topics/questions already answered on-site
+- [x] Review sitemap.xml.tsx and robots.txt for indexing scope and any staging/draft protection gaps
+- [x] Cross-reference all keyword lists from Parts 1-4 against Inventory A; classify every keyword per the Part 2 section 21 scheme — see .softgen/seo-keyword-audit.md (full classification of Part 4 article ideas; remaining 400 supporting terms classified per-batch)
+- [x] Produce master keyword-to-content map (Inventories B, C, E per Part 5B-1 section 53) as a markdown deliverable — .softgen/seo-keyword-audit.md
+- [ ] Propose batch plan for Phase 3-5 (content infra + article batches) as new low-priority todo tasks — awaiting user's cluster priority pick
 
 ## Acceptance
 - A written audit document lists every existing site keyword with its covering page/article URL.
