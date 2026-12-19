@@ -74,15 +74,24 @@ export function ScamDossierCard({ scam, hasGuide }: ScamDossierCardProps) {
           <span className="font-mono text-xs uppercase tracking-wider">Also searched as: </span>
           {scam.aliases.join(", ")}
         </p>
-        {hasGuide && scam.guide && (
+        <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2">
           <Link
-            href={`/blog/${scam.guide}`}
-            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            href={`/scam-types/${scam.slug}`}
+            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
           >
-            Full guide
+            Full profile & rating
             <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
-        )}
+          {hasGuide && scam.guide && (
+            <Link
+              href={`/blog/${scam.guide}`}
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline"
+            >
+              Full guide
+              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          )}
+        </div>
       </footer>
     </article>
   );

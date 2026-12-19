@@ -1,5 +1,6 @@
 import { GetServerSideProps } from "next";
 import { supabase } from "@/integrations/supabase/client";
+import { scamTypes } from "@/data/scamTypes";
 
 const baseUrl = "https://cipherstracers.com";
 
@@ -77,8 +78,15 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     priority: 0.7,
   }));
 
+  const scamTypePages: SitemapPage[] = scamTypes.map((scam) => ({
+    url: `${baseUrl}/scam-types/${scam.slug}`,
+    lastmod: staticLastmod,
+    changefreq: "monthly" as const,
+    priority: 0.8,
+  }));
+
   // Combine static pages and blog posts
-  const allPages = [...staticPages, ...blogPages];
+  const allPages = [...staticPages, ...scamTypePages, ...blogPages];
 
   // Generate the XML sitemap
   const sitemap = generateSiteMap(allPages);

@@ -7,6 +7,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { CommentSection } from "@/components/blog/CommentSection";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
+import { StarRating } from "@/components/feedback/StarRating";
 import { ImageWithShimmer } from "@/components/ui/image-with-shimmer";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
@@ -199,6 +200,8 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
                   </Link>
                 </div>
               </section>
+
+              <StarRating contentType="blog" slug={post.slug} prompt="Was this guide useful?" className="mt-12" />
 
               <CommentSection blogPostId={post.id} initialComments={comments} />
 
