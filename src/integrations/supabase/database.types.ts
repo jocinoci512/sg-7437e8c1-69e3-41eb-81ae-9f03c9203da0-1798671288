@@ -1,4 +1,4 @@
- 
+/* eslint-disable @typescript-eslint/no-empty-object-type */
 export type Json =
   | string
   | number
@@ -278,6 +278,7 @@ export type Database = {
           slug: string
           status: string
           table_of_contents: Json | null
+          tags: string[] | null
           title: string
           twitter_card: string | null
           twitter_description: string | null
@@ -326,6 +327,7 @@ export type Database = {
           slug: string
           status?: string
           table_of_contents?: Json | null
+          tags?: string[] | null
           title: string
           twitter_card?: string | null
           twitter_description?: string | null
@@ -373,6 +375,7 @@ export type Database = {
           slug?: string
           status?: string
           table_of_contents?: Json | null
+          tags?: string[] | null
           title?: string
           twitter_card?: string | null
           twitter_description?: string | null
