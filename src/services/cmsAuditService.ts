@@ -1,5 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import type { Tables } from "@/integrations/supabase/types";
+import type { Tables, Json } from "@/integrations/supabase/types";
 
 export type AuditLog = Tables<"audit_logs">;
 
@@ -14,7 +14,7 @@ export async function logAction(
       p_action: action,
       p_entity_type: entityType,
       p_entity_id: entityId ?? null,
-      p_details: details ?? null
+      p_details: (details ?? null) as Json
     });
   } catch {
   }
