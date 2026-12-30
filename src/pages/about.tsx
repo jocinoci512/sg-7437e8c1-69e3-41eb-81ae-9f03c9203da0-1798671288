@@ -10,13 +10,13 @@ export default function AboutPage() {
   return (
     <>
       <Head>
-        <title>About Cipher Trace | Our Mission & History in Blockchain Security</title>
-        <meta name="description" content="Learn about Cipher Trace's mission to protect the blockchain economy and our commitment to combating illicit finance while preserving privacy." />
-        <meta name="keywords" content="Cipher Trace mission, blockchain security history, crypto compliance team" />
-        <meta property="og:title" content="About Cipher Trace | Our Mission & History" />
+        <title>About Cipherstracers | Our Mission & History in Blockchain Security</title>
+        <meta name="description" content="Learn about Cipherstracers's mission to protect the blockchain economy and our commitment to combating illicit finance while preserving privacy." />
+        <meta name="keywords" content="Cipherstracers mission, blockchain security history, crypto compliance team" />
+        <meta property="og:title" content="About Cipherstracers | Our Mission & History" />
         <meta property="og:description" content="Protecting the blockchain economy by combating illicit finance while preserving privacy." />
         <meta property="og:url" content="https://cipherstracers.com/about" />
-        <meta property="og:site_name" content="Cipher Trace" />
+        <meta property="og:site_name" content="Cipherstracers" />
         <link rel="canonical" href="https://cipherstracers.com/about" />
       </Head>
 
@@ -32,7 +32,7 @@ export default function AboutPage() {
                 Pioneering Trust in the Digital Asset Ecosystem
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                Cipher Trace is dedicated to making the crypto economy safer and more secure for everyone.
+                Cipherstracers is dedicated to making the crypto economy safer and more secure for everyone.
               </p>
             </div>
           </section>
@@ -48,12 +48,12 @@ export default function AboutPage() {
                     Protecting the blockchain economy by combating illicit finance while preserving privacy.
                   </p>
                   <p className="text-slate-600">
-                    Our stated mission is to help people understand fraud risks and preserve evidence. Blockchain analysis cannot guarantee recovery or replace official fraud reporting.
+                    Cipherstracers is independent and is not affiliated with Mastercard or its CipherTrace business. Our stated mission is to help people understand fraud risks and preserve evidence. Blockchain analysis cannot guarantee recovery or replace official fraud reporting.
                   </p>
                 </div>
                 <div className="relative h-64 md:h-80 rounded-lg overflow-hidden shadow-xl">
                   {/* You can ask the user to upload an image for this section */}
-                  <Image src="https://images.unsplash.com/photo-1639754390422-a97d07219757?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Cipher Trace Mission Abstract" layout="fill" objectFit="cover" />
+                  <Image src="https://images.unsplash.com/photo-1639754390422-a97d07219757?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Cipherstracers Mission Abstract" layout="fill" objectFit="cover" />
                    <div className="absolute inset-0 bg-blue-600 opacity-30"></div>
                 </div>
               </div>
