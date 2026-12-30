@@ -46,10 +46,10 @@ export default function HomePage({ latestArticles, latestAlerts }: HomePageProps
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "Cipher Trace",
+    "name": "Cipherstracers",
     "url": "https://cipherstracers.com",
     "logo": "https://cipherstracers.com/favicon.ico",
-    "description": "Blockchain tracing and crypto scam reporting support. Cipher Trace helps people and businesses organise evidence, map where funds moved, and prepare reports for exchanges and authorities.",
+    "description": "Blockchain tracing and crypto scam reporting support. Cipherstracers helps people and businesses organise evidence, map where funds moved, and prepare reports for exchanges and authorities.",
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": CONTACT_INFO.phoneE164,
@@ -69,10 +69,10 @@ export default function HomePage({ latestArticles, latestAlerts }: HomePageProps
   return (
     <>
       <Head>
-        <title>Cipher Trace | Crypto Scam Reporting & Blockchain Tracing</title>
+        <title>Cipherstracers | Crypto Scam Reporting & Blockchain Tracing</title>
         <meta 
           name="description" 
-          content="Lost crypto to a scam? Cipher Trace helps you organise evidence, trace where funds moved on the blockchain, and prepare a clear report for exchanges and law enforcement." 
+          content="Lost crypto to a scam? Cipherstracers helps you organise evidence, trace where funds moved on the blockchain, and prepare a clear report for exchanges and law enforcement." 
         />
         <meta 
           name="keywords" 
@@ -80,22 +80,22 @@ export default function HomePage({ latestArticles, latestAlerts }: HomePageProps
         />
         
         {/* Enhanced Open Graph tags */}
-        <meta property="og:title" content="Cipher Trace | Crypto Scam Reporting & Blockchain Tracing" />
+        <meta property="og:title" content="Cipherstracers | Crypto Scam Reporting & Blockchain Tracing" />
         <meta property="og:description" content="Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
         <meta property="og:url" content="https://cipherstracers.com" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cipherstracers.com/og-image.jpg" />
-        <meta property="og:site_name" content="Cipher Trace" />
+        <meta property="og:site_name" content="Cipherstracers" />
         <meta property="og:locale" content="en_US" />
         
         {/* Enhanced Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Cipher Trace | Crypto Scam Reporting & Blockchain Tracing" />
+        <meta name="twitter:title" content="Cipherstracers | Crypto Scam Reporting & Blockchain Tracing" />
         <meta name="twitter:description" content="Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
         <meta name="twitter:image" content="https://cipherstracers.com/og-image.jpg" />
         
         {/* Additional SEO meta tags */}
-        <meta name="author" content="Cipher Trace" />
+        <meta name="author" content="Cipherstracers" />
         
         {/* Canonical URL */}
         <link rel="canonical" href="https://cipherstracers.com" />
