@@ -32,3 +32,19 @@ test('map paginates, deduplicates, rejects invalid slugs and respects review hol
   assert.doesNotMatch(xml,/bad.path|coinbase-scam|\/reviews|\/admin|track-case/);
   assert.match(xml,/test-499/);
 });
+
+test('metadata reader uses valid public records and rejects obsolete claims or failed reads',async()=>{
+  const mock = `let row;
+    export const set = value => row=value;
+    const supabase={from(){return this},select(){return this},eq(){return this},maybeSingle(){
+      if(row==="offline") throw Error("offline");
+      return {data:row};
+    }};`;
+  const mod=await loadModule(mock+read('lib/safetyMetadata.ts').replace(/^import .*$/gm,''));
+  mod.set({seo_title:'Safety',seo_description:'Direct reporting'});
+  assert.deepEqual(await mod.readSafetyMeta('about'),{title:'Safety',description:'Direct reporting'});
+  for (const value of [null,'offline',{seo_title:'A Mastercard Company',seo_description:'Old record'}]) {
+    mod.set(value);
+    assert.match((await mod.readSafetyMeta('about')).title,/transaction record/);
+  }
+});

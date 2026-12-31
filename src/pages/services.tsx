@@ -1,3 +1,4 @@
+import { readSafetyMeta, type SafetyMeta } from "@/lib/safetyMetadata";
 import Head from "next/head";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -6,75 +7,48 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { ShieldCheck, SearchCode, AlertTriangle, Eye, Zap, Briefcase, CheckSquare, Network } from "lucide-react";
+import { ShieldCheck, SearchCode, AlertTriangle, Briefcase, CheckSquare } from "lucide-react";
 
-export default function ServicesPage() {
+export async function getStaticProps() {
+  return { props: { safetyMeta: await readSafetyMeta("services") }, revalidate: 300 };
+}
+
+export default function ServicesPage({ safetyMeta }: { safetyMeta: SafetyMeta }) {
   const services = [
     {
-      icon: ShieldCheck,
-      title: "Cryptocurrency AML Compliance",
-      shortDescription: "Robust solutions for Anti-Money Laundering (AML) and Counter-Terrorist Financing (CTF) in the crypto space.",
+      icon: ShieldCheck, title: "Protect your accounts",
+      shortDescription: "Use a separate trusted device if someone has remote access.",
       details: [
-        { name: "Sentry", description: "Real-time transaction monitoring and risk scoring for exchanges, DeFi platforms, and financial institutions." },
-        { name: "Traveler", description: "Comprehensive solution for FATF Travel Rule compliance, ensuring secure and compliant information sharing." }
-      ],
-      ctaText: "Explore AML Solutions",
-      ctaLink: "/contact?subject=AMLInquiry"
+        { name: "Payment provider", description: "Use the number on your card or the official app to ask whether a transfer can be stopped." },
+        { name: "Access codes", description: "Never give a caller a one-time code, private key or recovery phrase." }
+      ], ctaText: "Check support impersonation risks", ctaLink: "/scam-types/tech-support-fake-customer-service"
     },
     {
-      icon: SearchCode,
-      title: "Blockchain Forensics",
-      shortDescription: "Advanced tools and expertise for tracing and analyzing cryptocurrency transactions.",
+      icon: SearchCode, title: "Understand a transaction",
+      shortDescription: "A public transfer is evidence of movement, not proof of identity.",
       details: [
-        { name: "Inspector", description: "Powerful blockchain analytics platform for visualizing fund flows, identifying illicit actors, and supporting investigations." },
-        { name: "Case Management", description: "Streamline your investigative workflow with our integrated case management tools." }
-      ],
-      ctaText: "Discover Forensics Tools",
-      ctaLink: "/contact?subject=ForensicsInquiry"
+        { name: "What to keep", description: "Save the original receipt, network name, transaction ID and the messages requesting payment." },
+        { name: "What stays uncertain", description: "Several customers may use a pooled exchange address. A label alone does not identify a suspect." }
+      ], ctaText: "Read about tracing limits", ctaLink: "/blog/why-blockchain-tracing-does-not-guarantee-fund-recovery"
     },
     {
-      icon: AlertTriangle,
-      title: "Threat Intelligence",
-      shortDescription: "Proactive identification and mitigation of crypto-related threats and vulnerabilities.",
+      icon: AlertTriangle, title: "Recognise repeat targeting",
+      shortDescription: "Someone who knows your loss amount may still be impersonating an investigator.",
       details: [
-        { name: "Armada", description: "Comprehensive threat intelligence feed covering high-risk addresses, malware, phishing sites, and emerging threats." },
-        { name: "Risk Scoring", description: "Assess the risk profile of cryptocurrency addresses, entities, and transactions." }
-      ],
-      ctaText: "Get Threat Intel",
-      ctaLink: "/contact?subject=ThreatIntelInquiry"
-    },
-    {
-      icon: Eye,
-      title: "De-Anonymization Tools",
-      shortDescription: "Cutting-edge technology to attribute real-world identities to cryptocurrency transactions when legally permissible.",
-      details: [
-        { name: "Attribution Engine", description: "Leverage vast datasets and advanced heuristics to link crypto activity to known entities." },
-        { name: "Dark Web Intelligence", description: "Monitor illicit marketplaces and forums for compromised data and threat actor activity." }
-      ],
-      ctaText: "Learn About De-Anonymization",
-      ctaLink: "/contact?subject=DeAnonymizationInquiry"
-    },
-    {
-      icon: Zap,
-      title: "Ransomware Detection",
-      shortDescription: "Specialized services to track, analyze, and combat ransomware attacks involving cryptocurrencies.",
-      details: [
-        { name: "Ransomware Payment Tracking", description: "Identify and trace ransomware payments to help victims and law enforcement." },
-        { name: "Proactive Defense", description: "Intelligence to help organizations defend against ransomware threats." }
-      ],
-      ctaText: "Combat Ransomware",
-      ctaLink: "/contact?subject=RansomwareInquiry"
+        { name: "Release fees", description: "Stop if someone demands another transfer to unlock a refund." },
+        { name: "Authority", description: "Private investigators cannot issue seizure orders. Report suspected fraud directly to the relevant authority." }
+      ], ctaText: "Identify refund scams", ctaLink: "/scam-types/recovery-scams-advance-fee"
     }
   ];
 
   return (
     <>
       <Head>
-        <title>Cipher Trace Services | AML, Forensics, Threat Intelligence</title>
-        <meta name="description" content="Explore Cipher Trace's comprehensive suite of services: Cryptocurrency AML Compliance (Sentry, Traveler), Blockchain Forensics (Inspector), Threat Intelligence (Armada), De-Anonymization, and Ransomware Detection." />
-        <meta name="keywords" content="Cipher Trace services, AML Sentry, Traveler FATF, Blockchain Inspector, Armada threat intelligence, crypto de-anonymization, ransomware detection" />
-        <meta property="og:title" content="Cipher Trace Services | Advanced Blockchain Security Solutions" />
-        <meta property="og:description" content="Empowering businesses and individuals with cutting-edge tools for crypto AML, forensics, and threat intelligence." />
+        <title>{safetyMeta.title}</title>
+        <meta name="description" content={safetyMeta.description} />
+        
+        <meta property="og:title" content={safetyMeta.title} />
+        <meta property="og:description" content={safetyMeta.description} />
         <meta property="og:url" content="https://cipherstracers.com/services" />
         <meta property="og:site_name" content="Cipher Trace" />
         <link rel="canonical" href="https://cipherstracers.com/services" />
@@ -89,10 +63,10 @@ export default function ServicesPage() {
             <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
               <Badge variant="secondary" className="mb-4 bg-white/20 text-white border-white/30">Our Services</Badge>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                Cipher Trace Solutions
+                What tracing can and cannot do
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                Industry-leading blockchain intelligence and AML compliance tools for financial institutions, exchanges, and law enforcement.
+                Tracing cannot freeze a payment or guarantee a refund. Contact your payment provider promptly.
               </p>
             </div>
           </section>
@@ -102,9 +76,9 @@ export default function ServicesPage() {
             <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
               <div className="text-center mb-12">
                 <Briefcase className="h-12 w-12 text-blue-600 mb-4 mx-auto" />
-                <h2 className="text-3xl font-bold text-slate-900 mb-4">Our Core Offerings</h2>
+                <h2 className="text-3xl font-bold text-slate-900 mb-4">Steps you can take</h2>
                 <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-                  From regulatory compliance to advanced threat detection, our tools are designed to provide clarity and security in the complex world of digital assets.
+                  Choose the step that matches your situation.
                 </p>
               </div>
 
@@ -122,10 +96,7 @@ export default function ServicesPage() {
                           <AccordionItem value={`item-${idx}`} key={idx}>
                             <AccordionTrigger className="text-base font-semibold hover:text-blue-600">
                               <div className="flex items-center">
-                                {detail.name === "Sentry" || detail.name === "Inspector" || detail.name === "Armada" ? 
-                                  <Network className="h-5 w-5 mr-2 text-blue-500" /> : 
-                                  <CheckSquare className="h-5 w-5 mr-2 text-blue-500" />
-                                }
+                                <CheckSquare aria-hidden="true" className="h-5 w-5 mr-2 text-blue-500" />
                                 {detail.name}
                               </div>
                             </AccordionTrigger>
@@ -146,12 +117,12 @@ export default function ServicesPage() {
               </div>
               
               <div className="text-center mt-16">
-                <h3 className="text-2xl font-bold text-slate-900 mb-4">Ready to Enhance Your Crypto Security?</h3>
+                <h3 className="text-2xl font-bold text-slate-900 mb-4">Where can I report fraud?</h3>
                 <p className="text-lg text-slate-600 max-w-xl mx-auto mb-8">
-                  Our experts are here to help you find the right solutions for your specific needs.
+                  You can contact the authorities directly without paying a private intermediary.
                 </p>
                 <Button size="lg" asChild className="bg-blue-600 hover:bg-blue-700 text-white">
-                  <Link href="/contact?subject=SolutionsInquiry">Contact Us for Solutions</Link>
+                  <Link href="/resources#official-reporting">Official reporting channels</Link>
                 </Button>
               </div>
             </div>

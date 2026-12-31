@@ -1,3 +1,4 @@
+import { readSafetyMeta, type SafetyMeta } from "@/lib/safetyMetadata";
 import Head from "next/head";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { CONTACT_INFO, getWhatsAppUrl, getSmsUrl, getTelUrl } from "@/lib/contactConfig";
 
-export default function ContactPage() {
+export async function getStaticProps() {
+  return { props: { safetyMeta: await readSafetyMeta("contact") }, revalidate: 300 };
+}
+
+export default function ContactPage({ safetyMeta }: { safetyMeta: SafetyMeta }) {
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -220,11 +225,11 @@ Submitted: ${new Date().toLocaleString()}
   return (
     <>
       <Head>
-        <title>Contact Cipher Trace | Get in Touch for Crypto Security Solutions</title>
-        <meta name="description" content="Contact Cipher Trace for inquiries about our blockchain analytics, AML compliance, and crypto security services. Report scams and connect with our team." />
-        <meta name="keywords" content="contact Cipher Trace, crypto security support, blockchain analytics inquiry, report crypto scam, Cipher Trace email" />
-        <meta property="og:title" content="Contact Cipher Trace | Secure Your Crypto Future" />
-        <meta property="og:description" content="Reach out to our team for expert solutions in cryptocurrency intelligence and security." />
+        <title>{safetyMeta.title}</title>
+        <meta name="description" content={safetyMeta.description} />
+        
+        <meta property="og:title" content={safetyMeta.title} />
+        <meta property="og:description" content={safetyMeta.description} />
         <meta property="og:url" content="https://cipherstracers.com/contact" />
         <meta property="og:site_name" content="Cipher Trace" />
         <link rel="canonical" href="https://cipherstracers.com/contact" />
@@ -242,7 +247,7 @@ Submitted: ${new Date().toLocaleString()}
                 Get in Touch
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                We&apos;re here to help with your cryptocurrency intelligence and security needs. Reach out to our team for support or inquiries.
+                Never include wallet recovery phrases, passwords, private keys or sign-in codes.
               </p>
             </div>
           </section>
@@ -528,7 +533,7 @@ Submitted: ${new Date().toLocaleString()}
                         </Button>
                       </div>
                        <p className="text-xs text-slate-500 mt-3">
-                        Note: Cipher Trace provides intelligence tools but does not directly handle individual scam recovery cases. Reporting to authorities is a crucial first step.
+                        This form is not a police report. Report suspected fraud directly to the authorities.
                       </p>
                     </CardContent>
                   </Card>

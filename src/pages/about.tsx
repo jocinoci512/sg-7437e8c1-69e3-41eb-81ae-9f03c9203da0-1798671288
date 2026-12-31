@@ -1,3 +1,4 @@
+import { readSafetyMeta, type SafetyMeta } from "@/lib/safetyMetadata";
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,14 +9,18 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Users, Briefcase, Award, Building } from "lucide-react";
 
-export default function AboutPage() {
+export async function getStaticProps() {
+  return { props: { safetyMeta: await readSafetyMeta("about") }, revalidate: 300 };
+}
+
+export default function AboutPage({ safetyMeta }: { safetyMeta: SafetyMeta }) {
   return (
     <>
       <Head>
-        <title>About Cipher Trace | What a transaction record can show</title>
-        <meta name="description" content="Learn what a blockchain record can establish, what stays uncertain and where to report suspected fraud." />
-        <meta property="og:title" content="What a transaction record can show" />
-        <meta property="og:description" content="Understand the limits of tracing and how to preserve evidence." />
+        <title>{safetyMeta.title}</title>
+        <meta name="description" content={safetyMeta.description} />
+        <meta property="og:title" content={safetyMeta.title} />
+        <meta property="og:description" content={safetyMeta.description} />
         <meta property="og:url" content="https://cipherstracers.com/about" />
         <meta property="og:site_name" content="Cipher Trace" />
         <link rel="canonical" href="https://cipherstracers.com/about" />

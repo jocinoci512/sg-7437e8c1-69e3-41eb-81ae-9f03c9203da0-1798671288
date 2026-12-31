@@ -1,3 +1,4 @@
+import { readSafetyMeta, type SafetyMeta } from "@/lib/safetyMetadata";
 import Head from "next/head";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -12,6 +13,7 @@ import { ScamAlertFeed, type ScamAlert } from "@/components/home/ScamAlertFeed";
 import { supabase } from "@/integrations/supabase/client";
 
 interface HomePageProps {
+  safetyMeta: SafetyMeta;
   latestArticles: PreviewArticle[];
   latestAlerts: ScamAlert[];
 }
@@ -33,6 +35,7 @@ export async function getStaticProps() {
 
   return {
     props: {
+      safetyMeta: await readSafetyMeta("home"),
       latestArticles: data || [],
       latestAlerts: (alerts || []) as ScamAlert[],
     },
@@ -40,7 +43,7 @@ export async function getStaticProps() {
   };
 }
 
-export default function HomePage({ latestArticles, latestAlerts }: HomePageProps) {
+export default function HomePage({ safetyMeta, latestArticles, latestAlerts }: HomePageProps) {
   // JSON-LD Structured Data for rich snippets in Google Search
   const structuredData = {
     "@context": "https://schema.org", "@type": "WebSite",
@@ -50,15 +53,12 @@ export default function HomePage({ latestArticles, latestAlerts }: HomePageProps
   return (
     <>
       <Head>
-        <title>Cipher Trace | Crypto Scam Reporting & Blockchain Tracing</title>
-        <meta 
-          name="description" 
-          content="Lost crypto to a scam? Cipher Trace helps you organise evidence, trace where funds moved on the blockchain, and prepare a clear report for exchanges and law enforcement." 
-        />
+        <title>{safetyMeta.title}</title>
+        <meta name="description" content={safetyMeta.description} />
         
         {/* Enhanced Open Graph tags */}
-        <meta property="og:title" content="Cipher Trace | Crypto Scam Reporting & Blockchain Tracing" />
-        <meta property="og:description" content="Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
+        <meta property="og:title" content={safetyMeta.title} />
+        <meta property="og:description" content={safetyMeta.description} />
         <meta property="og:url" content="https://cipherstracers.com" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
@@ -67,8 +67,8 @@ export default function HomePage({ latestArticles, latestAlerts }: HomePageProps
         
         {/* Enhanced Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Cipher Trace | Crypto Scam Reporting & Blockchain Tracing" />
-        <meta name="twitter:description" content="Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
+        <meta name="twitter:title" content={safetyMeta.title} />
+        <meta name="twitter:description" content={safetyMeta.description} />
         <meta name="twitter:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
         
         {/* Additional SEO meta tags */}
