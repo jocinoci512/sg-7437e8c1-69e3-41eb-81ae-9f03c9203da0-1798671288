@@ -23,7 +23,6 @@ export default function ResourcesPage({ latestPosts, topics }: ResourcesPageProp
       <Head>
         <title>Fraud Prevention & Crypto Safety Resources | Cipher Trace</title>
         <meta name="description" content="Browse practical guides about online scam warning signs, cryptocurrency wallet safety, evidence preservation and official fraud reporting." />
-        <meta name="keywords" content="crypto blog, blockchain security, cryptocurrency recovery, digital forensics, cybersecurity articles, scam prevention" />
         <meta property="og:title" content="Fraud Prevention & Crypto Safety Resources | Cipher Trace" />
         <meta property="og:description" content="Explore practical guidance on spotting scams, securing accounts and reporting suspected fraud." />
         <link rel="canonical" href="https://cipherstracers.com/resources" />
@@ -109,7 +108,7 @@ export default function ResourcesPage({ latestPosts, topics }: ResourcesPageProp
 
               <div className="text-center mt-12">
                 <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">
-                  <Link href="/blog">View All Articles ({latestPosts.length}+)</Link>
+                  <Link href="/blog">View All Articles</Link>
                 </Button>
               </div>
             </div>
@@ -118,10 +117,17 @@ export default function ResourcesPage({ latestPosts, topics }: ResourcesPageProp
           {/* Topics Section */}
           <section className="py-16 bg-slate-50">
             <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+              <div className="mb-8 border-l-2 border-primary pl-5">
+                <p className="font-mono text-xs uppercase tracking-widest text-primary">New safety guide</p>
+                <h2 className="mt-2 text-2xl font-semibold text-foreground">
+                  <Link href="/guides/qr-code-scams" className="hover:underline">How to spot QR code scams</Link>
+                </h2>
+                <p className="mt-2 max-w-2xl text-muted-foreground">Learn how malicious QR codes redirect payments or lead to phishing sites, and what to do if you scanned one.</p>
+              </div>
               <div className="text-center mb-12">
                 <h2 className="text-3xl font-bold text-slate-900 mb-4">Explore Topics</h2>
                 <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                  Browse guides by topic
+                  Browse practical consumer-safety guides about cryptocurrency security, online fraud and reporting.
                 </p>
               </div>
 
@@ -147,7 +153,7 @@ export default function ResourcesPage({ latestPosts, topics }: ResourcesPageProp
             <div className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8 text-center">
               <h2 className="text-3xl font-bold mb-4">Need Professional Assistance?</h2>
               <p className="text-xl text-blue-100 mb-8">
-                Our blockchain investigation team provides expert cryptocurrency recovery and fraud investigation services worldwide.
+                Find out what evidence to preserve, how to secure affected accounts and where to report suspected fraud. Tracing cannot guarantee recovery.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Button asChild size="lg" variant="secondary" className="bg-white text-blue-600 hover:bg-slate-100">
