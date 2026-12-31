@@ -70,7 +70,7 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
 
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description,
     image,
@@ -79,7 +79,6 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
     author: { "@type": "Organization", name: post.author_name || "Cipher Trace" },
     publisher: { "@type": "Organization", name: "Cipher Trace", logo: { "@type": "ImageObject", url: `${siteUrl}/favicon.ico` } },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    keywords: post.seo_keywords || undefined,
   };
 
   const breadcrumbSchema = {
@@ -97,7 +96,6 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
       <Head>
         <title>{`${post.seo_title || post.title} | Cipher Trace`}</title>
         <meta name="description" content={description} />
-        {post.seo_keywords && <meta name="keywords" content={post.seo_keywords} />}
         <link rel="canonical" href={url} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={post.seo_title || post.title} />

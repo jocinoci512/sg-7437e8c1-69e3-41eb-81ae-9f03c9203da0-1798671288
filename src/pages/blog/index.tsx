@@ -17,7 +17,7 @@ import { ImageWithShimmer } from "@/components/ui/image-with-shimmer";
 type BlogPost = Tables<"blog_posts">;
 
 interface BlogIndexProps {
-  posts: BlogPost[];
+  posts: Pick<BlogPost, "id" | "title" | "slug" | "excerpt" | "category" | "author_name" | "publish_date" | "created_at" | "read_time" | "featured_image" | "featured_image_alt">[];
   categories: string[];
 }
 
@@ -49,11 +49,11 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
   return (
     <>
       <Head>
-        <title>Cipher Trace Blog | Cryptocurrency Security & Blockchain Intelligence</title>
-        <meta name="description" content="Expert insights on cryptocurrency recovery, blockchain investigation, digital forensics, cybersecurity, and fraud prevention. Stay informed with Cipher Trace." />
+        <title>Scam Prevention & Cryptocurrency Safety Guides | Cipher Trace</title>
+        <meta name="description" content="Practical guides to spotting online fraud, protecting crypto wallets, preserving evidence and reporting scams to the appropriate authorities." />
         <meta name="keywords" content="crypto blog, blockchain security, cryptocurrency recovery, digital forensics, cybersecurity articles, scam prevention" />
-        <meta property="og:title" content="Cipher Trace Blog | Cryptocurrency Security Insights" />
-        <meta property="og:description" content="Expert articles on crypto recovery, blockchain investigation, and digital security." />
+        <meta property="og:title" content="Scam Prevention & Cryptocurrency Safety Guides | Cipher Trace" />
+        <meta property="og:description" content="Learn to identify scams, safeguard accounts and preserve evidence with practical consumer-protection guides." />
         <link rel="canonical" href="https://cipherstracers.com/blog" />
         
         {/* PERFORMANCE: Prefetch critical pages */}
@@ -77,7 +77,7 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
                 Cryptocurrency Security Insights
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto mb-8">
-                Expert guidance on crypto recovery, blockchain investigation, digital forensics, and fraud prevention
+                Practical guidance on protecting digital assets, recognizing scams, and reporting fraud
               </p>
 
               {/* Search Bar */}
@@ -136,7 +136,7 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
                         <div className="relative h-48 w-full overflow-hidden">
                           <ImageWithShimmer
                             src={post.featured_image}
-                            alt={post.title}
+                            alt={post.featured_image_alt || post.title}
                             fill
                             className="object-cover hover:scale-105 transition-transform duration-300"
                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
@@ -168,7 +168,7 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
                       </CardHeader>
                       <CardContent>
                         <p className="text-slate-600 text-sm mb-4 line-clamp-3">
-                          {post.excerpt || post.content.substring(0, 150)}
+                          {post.excerpt}
                         </p>
                         <Button variant="link" asChild className="p-0 h-auto text-blue-600 hover:text-blue-700">
                           <Link href={`/blog/${post.slug}`}>
@@ -214,7 +214,7 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
                         <div className="relative h-48 w-full overflow-hidden">
                           <ImageWithShimmer
                             src={post.featured_image}
-                            alt={post.title}
+                            alt={post.featured_image_alt || post.title}
                             fill
                             className="object-cover hover:scale-105 transition-transform duration-300"
                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
@@ -249,7 +249,7 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
                       </CardHeader>
                       <CardContent>
                         <p className="text-slate-600 text-sm mb-4 line-clamp-2">
-                          {post.excerpt || post.content.substring(0, 120)}
+                          {post.excerpt}
                         </p>
                         <Button variant="link" asChild className="p-0 h-auto text-blue-600 hover:text-blue-700">
                           <Link href={`/blog/${post.slug}`}>
@@ -292,11 +292,13 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
 // PERFORMANCE: Use ISR instead of SSR - 100x faster page loads
 export const getStaticProps: GetStaticProps = async () => {
   // PERFORMANCE: Select only needed fields INCLUDING featured_image for image display
-  const { data: posts } = await supabase
+  const { data: posts, error } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, excerpt, content, category, author_name, publish_date, created_at, read_time, featured_image")
+    .select("id, title, slug, excerpt, category, author_name, publish_date, created_at, read_time, featured_image, featured_image_alt")
     .eq("status", "published")
     .order("publish_date", { ascending: false });
+
+  if (error) throw error;
 
   // Get unique categories
   const categories = [...new Set((posts || []).map((p) => p.category).filter((c): c is string => c !== null))];
