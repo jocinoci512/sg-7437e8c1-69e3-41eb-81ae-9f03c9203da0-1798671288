@@ -1,452 +1,104 @@
 import Head from "next/head";
 import Link from "next/link";
+import { ArrowRight, FileSearch, ShieldAlert } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
-import { TrendingUp, Shield, Clock, DollarSign, Globe, CheckCircle, AlertTriangle, ArrowRight } from "lucide-react";
 
-const caseStudies = [
+const scenarios = [
   {
-    id: "romance-scam-127k",
-    title: "Romance Scam Recovery: $127,000 Traced Across 8 Exchanges",
-    category: "Romance Scam",
-    location: "United States",
-    amount: "$127,000",
-    duration: "47 days",
-    status: "Recovered",
-    dateRange: "Jan 2024 - Mar 2024",
-    overview: "Victim met scammer on dating app, lost $127K over 6 months through multiple crypto transfers. Cipher Trace tracked funds across 8 exchanges and 3 countries.",
-    challenge: "Funds were split across multiple wallets and exchanges, with some sent through privacy coins (Monero). The scammer used sophisticated layering techniques.",
-    approach: [
-      "Analyzed all transaction IDs and wallet addresses provided by victim",
-      "Traced Bitcoin transfers through blockchain explorers and proprietary tools",
-      "Identified exchange accounts where funds were deposited",
-      "Collaborated with exchange compliance teams to freeze accounts",
-      "Filed reports with relevant law enforcement and fraud reporting agencies",
-      "Tracked privacy coin conversions using temporal analysis"
-    ],
-    outcome: "In this hypothetical scenario, $102,000 (80%) of the traced funds would be recovered; the remainder would be assumed cashed out before any freeze could take effect.",
-    timeline: [
-      { month: "Week 1", traced: 15000, recovered: 0 },
-      { month: "Week 2", traced: 45000, recovered: 0 },
-      { month: "Week 3", traced: 78000, recovered: 12000 },
-      { month: "Week 4", traced: 105000, recovered: 34000 },
-      { month: "Week 5", traced: 127000, recovered: 67000 },
-      { month: "Week 6", traced: 127000, recovered: 102000 },
-      { month: "Week 7", traced: 127000, recovered: 102000 }
-    ],
-    fundFlow: [
-      { name: "Binance", value: 42000 },
-      { name: "Coinbase", value: 28000 },
-      { name: "Kraken", value: 19000 },
-      { name: "KuCoin", value: 15000 },
-      { name: "Other Exchanges", value: 23000 }
-    ],
-    metrics: {
-      walletsIdentified: 23,
-      exchangesInvolved: 8,
-      countriesTraced: 3,
-      recoveryRate: 80,
-      daysToFreeze: 19
-    }
+    title: "A fake investment platform",
+    question: "What if deposits were sent to an address shown in an investment dashboard?",
+    evidence: "Save the platform URL, deposit address, transaction hashes, screenshots, communications and dates.",
+    limits: "A public-chain explorer may show subsequent transfers, but it cannot establish who controls every address or compel a platform to return funds.",
+    action: "Contact the receiving exchange through its official support channel if identifiable, and file a report with the appropriate authorities.",
+    href: "/scam-types/fake-investment-platforms",
+    link: "Recognise fake investment platforms",
   },
   {
-    id: "investment-fraud-203k",
-    title: "Ponzi Scheme Collapse: $203,000 Recovered from Exit Scam",
-    category: "Ponzi Scheme",
-    location: "Australia",
-    amount: "$203,000",
-    duration: "68 days",
-    status: "Recovered",
-    dateRange: "Sep 2023 - Nov 2023",
-    overview: "Victim invested in fake DeFi yield farming platform promising 25% monthly returns. Platform exit scammed with $8.2M from 340 victims.",
-    challenge: "Scammers used smart contracts to automate fund collection and dispersal. Funds were quickly moved to DEX platforms and privacy mixers.",
-    approach: [
-      "Analyzed smart contract interactions on Ethereum and BSC chains",
-      "Identified master wallet controlling the Ponzi scheme",
-      "Traced outflows through DEX platforms (Uniswap, PancakeSwap)",
-      "Detected mixer usage patterns and temporal correlation analysis",
-      "Coordinated with relevant law enforcement agencies",
-      "Filed freeze orders with centralized exchanges where funds landed"
-    ],
-    outcome: "In this hypothetical scenario, the full $203,000 would be recovered, illustrating a best-case outcome for a scheme of this type.",
-    timeline: [
-      { month: "Week 2", traced: 45000, recovered: 0 },
-      { month: "Week 4", traced: 89000, recovered: 0 },
-      { month: "Week 6", traced: 156000, recovered: 34000 },
-      { month: "Week 8", traced: 203000, recovered: 98000 },
-      { month: "Week 9", traced: 203000, recovered: 167000 },
-      { month: "Week 10", traced: 203000, recovered: 203000 }
-    ],
-    fundFlow: [
-      { name: "Smart Contract", value: 203000, fill: "#ef4444" },
-      { name: "DEX Platforms", value: 178000, fill: "#f97316" },
-      { name: "Privacy Mixers", value: 89000, fill: "#eab308" },
-      { name: "CEX Deposits", value: 203000, fill: "#22c55e" }
-    ],
-    metrics: {
-      walletsIdentified: 47,
-      exchangesInvolved: 12,
-      countriesTraced: 5,
-      recoveryRate: 100,
-      daysToFreeze: 34
-    }
+    title: "An impersonated support account",
+    question: "What if a supposed support agent asks for your recovery phrase?",
+    evidence: "Keep the account handle, messages, links and screenshots without sharing your recovery phrase with anyone.",
+    limits: "A leaked seed phrase can allow an attacker to move assets. Tracing later transfers does not reverse them.",
+    action: "Stop engaging, use the provider's official website to check its security guidance, and move remaining assets to a secure wallet if appropriate.",
+    href: "/scam-types/tech-support-fake-customer-service",
+    link: "Spot fake customer support",
   },
   {
-    id: "mining-scam-54k",
-    title: "Fake Cloud Mining Platform: £54,000 Recovered via Exchange Collaboration",
-    category: "Mining Scam",
-    location: "United Kingdom",
-    amount: "£54,000",
-    duration: "31 days",
-    status: "Recovered",
-    dateRange: "Jun 2024 - Jul 2024",
-    overview: "Victim invested in fake Bitcoin mining operation with guaranteed daily returns. Platform disappeared after 4 months with £1.2M from UK victims.",
-    challenge: "Scammers created elaborate fake mining dashboards showing fabricated hashrates and earnings. Funds were immediately converted to stablecoins.",
-    approach: [
-      "Verified platform was not operating any actual mining equipment",
-      "Traced initial Bitcoin deposits to USDT conversion points",
-      "Identified stablecoin flows to major exchanges (Binance, OKX)",
-      "Filed reports with relevant fraud reporting authorities",
-      "Issued freeze orders within 12 days of case opening",
-      "Recovered funds before scammers could cash out to fiat"
-    ],
-    outcome: "In this hypothetical scenario, the full £54,000 would be recovered due to the speed of the hypothetical freeze order.",
-    timeline: [
-      { month: "Week 1", traced: 18000, recovered: 0 },
-      { month: "Week 2", traced: 38000, recovered: 18000 },
-      { month: "Week 3", traced: 54000, recovered: 42000 },
-      { month: "Week 4", traced: 54000, recovered: 54000 }
-    ],
-    fundFlow: [
-      { name: "Initial BTC", value: 54000 },
-      { name: "USDT Conversion", value: 54000 },
-      { name: "Binance", value: 35000 },
-      { name: "OKX", value: 19000 }
-    ],
-    metrics: {
-      walletsIdentified: 12,
-      exchangesInvolved: 4,
-      countriesTraced: 2,
-      recoveryRate: 100,
-      daysToFreeze: 12
-    }
-  }
+    title: "A follow-up recovery offer",
+    question: "What if someone claims to have located your funds and demands a release fee?",
+    evidence: "Preserve the offer, wallet addresses, payment request and any claimed affiliation with an authority.",
+    limits: "An address appearing in a trace is not proof that a private company can seize its funds. No private investigator can independently order an exchange to release assets.",
+    action: "Do not pay or provide credentials. Verify any claimed agency or exchange through its independently located official contact details.",
+    href: "/scam-types/recovery-scams-advance-fee",
+    link: "Identify recovery scams",
+  },
 ];
-
-const COLORS = ['#3b82f6', '#ef4444', '#22c55e', '#eab308', '#8b5cf6', '#ec4899'];
 
 export default function CaseStudiesPage() {
   return (
     <>
       <Head>
-        <title>Cipher Trace Case Studies | Hypothetical Educational Examples</title>
-        <meta name="description" content="Hypothetical, illustrative examples showing how blockchain intelligence techniques could apply to common cryptocurrency crime scenarios. These are educational examples, not real client cases." />
-        <meta name="keywords" content="blockchain forensics examples, crypto crime investigation methodology, cryptocurrency tracing techniques" />
-        <meta property="og:title" content="Cipher Trace | Hypothetical Case Study Examples" />
-        <meta property="og:description" content="Educational, hypothetical examples illustrating blockchain intelligence methodology. Not real client cases." />
-        <meta property="og:url" content="https://cipherstracers.com/case-studies" />
-        <meta property="og:site_name" content="Cipher Trace" />
+        <title>Fraud Investigation Examples: Evidence and Limits | Cipher Trace</title>
+        <meta name="description" content="Hypothetical fraud scenarios explaining what evidence to preserve, what blockchain tracing can and cannot show, and where to seek official help." />
         <link rel="canonical" href="https://cipherstracers.com/case-studies" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Fraud Investigation Examples: Evidence and Limits | Cipher Trace" />
+        <meta property="og:description" content="Educational scenarios about preserving evidence, tracing limitations and reporting suspected fraud." />
+        <meta property="og:url" content="https://cipherstracers.com/case-studies" />
+        <meta property="og:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Head>
-
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
+      <div className="min-h-screen bg-background">
         <Header />
-
         <main>
-          {/* Hero Section */}
-          <section className="relative py-16 md:py-20 bg-gradient-to-r from-blue-600 to-blue-700 text-white overflow-hidden">
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-              <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-            </div>
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 relative z-10">
-              <div className="text-center max-w-4xl mx-auto">
-                <Badge className="mb-4 bg-white/20 text-white border-white/30">
-                  <Shield className="h-4 w-4 mr-1" />
-                  Hypothetical Educational Examples
-                </Badge>
-                <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                  How Blockchain Intelligence Works: Hypothetical Examples
-                </h1>
-                <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                  The scenarios below are hypothetical and created for educational purposes only. They do not represent actual clients, real investigations, funds that were truly recovered, or real referrals to law enforcement.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Disclaimer Banner */}
-          <section className="py-6 bg-amber-50 border-y-2 border-amber-300">
-            <div className="container mx-auto max-w-5xl px-4 md:px-6 lg:px-8 text-center">
-              <p className="text-amber-900 font-semibold">
-                ⚠️ Important: Every scenario on this page is a hypothetical, illustrative example built to explain our methodology. No names, amounts, timelines, or outcomes below describe a real person, a real case, or funds that were actually recovered.
+          <section className="bg-ink px-4 py-16 text-ink-foreground md:py-24">
+            <div className="mx-auto max-w-5xl">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-200">Educational scenarios / not client cases</p>
+              <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight md:text-5xl">What an investigation can—and cannot—show</h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+                These examples are hypothetical. They do not describe clients, investigations or recovered funds. Use them to understand what records matter and why a transaction trace is not a recovery guarantee.
               </p>
             </div>
           </section>
-
-          {/* Case Studies Section */}
-          <section className="py-16 md:py-24">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-              <Tabs defaultValue={caseStudies[0].id} className="w-full">
-                <TabsList className="grid w-full grid-cols-1 md:grid-cols-3 mb-8 h-auto gap-2">
-                  {caseStudies.map((study) => (
-                    <TabsTrigger
-                      key={study.id}
-                      value={study.id}
-                      className="flex flex-col items-start p-4 h-auto data-[state=active]:bg-blue-600 data-[state=active]:text-white"
-                    >
-                      <div className="font-semibold text-left">{study.title.split(':')[0]}</div>
-                      <div className="text-xs opacity-80 mt-1">{study.amount} • {study.duration}</div>
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-
-                {caseStudies.map((study) => (
-                  <TabsContent key={study.id} value={study.id} className="space-y-8">
-                    {/* Case Header */}
-                    <Card className="border-blue-200 shadow-lg">
-                      <CardHeader>
-                        <div className="flex flex-wrap items-center gap-2 mb-3">
-                          <Badge variant="outline" className="bg-red-100 text-red-700 border-red-200">
-                            {study.category}
-                          </Badge>
-                          <Badge variant="outline" className="bg-green-100 text-green-700 border-green-200">
-                            <CheckCircle className="h-3 w-3 mr-1" />
-                            {study.status}
-                          </Badge>
-                          <span className="text-sm text-slate-600">{study.location}</span>
-                          <span className="text-sm text-slate-400">•</span>
-                          <span className="text-sm text-slate-600">{study.dateRange}</span>
-                        </div>
-                        <CardTitle className="text-2xl md:text-3xl">{study.title}</CardTitle>
-                        <CardDescription className="text-base">{study.overview}</CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="grid md:grid-cols-5 gap-4">
-                          <div className="text-center p-4 bg-blue-50 rounded-lg">
-                            <DollarSign className="h-6 w-6 text-blue-600 mx-auto mb-2" />
-                            <div className="text-2xl font-bold text-slate-900">{study.amount}</div>
-                            <div className="text-xs text-slate-600">Total Amount</div>
-                          </div>
-                          <div className="text-center p-4 bg-green-50 rounded-lg">
-                            <TrendingUp className="h-6 w-6 text-green-600 mx-auto mb-2" />
-                            <div className="text-2xl font-bold text-slate-900">{study.metrics.recoveryRate}%</div>
-                            <div className="text-xs text-slate-600">Recovery Rate</div>
-                          </div>
-                          <div className="text-center p-4 bg-purple-50 rounded-lg">
-                            <Clock className="h-6 w-6 text-purple-600 mx-auto mb-2" />
-                            <div className="text-2xl font-bold text-slate-900">{study.duration}</div>
-                            <div className="text-xs text-slate-600">Investigation Time</div>
-                          </div>
-                          <div className="text-center p-4 bg-amber-50 rounded-lg">
-                            <Globe className="h-6 w-6 text-amber-600 mx-auto mb-2" />
-                            <div className="text-2xl font-bold text-slate-900">{study.metrics.countriesTraced}</div>
-                            <div className="text-xs text-slate-600">Countries Traced</div>
-                          </div>
-                          <div className="text-center p-4 bg-red-50 rounded-lg">
-                            <AlertTriangle className="h-6 w-6 text-red-600 mx-auto mb-2" />
-                            <div className="text-2xl font-bold text-slate-900">{study.metrics.walletsIdentified}</div>
-                            <div className="text-xs text-slate-600">Wallets Identified</div>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    {/* Recovery Timeline Chart */}
-                    <Card>
-                      <CardHeader>
-                        <CardTitle>Recovery Timeline & Progress</CardTitle>
-                        <CardDescription>
-                          Funds traced vs. recovered over the investigation period
-                        </CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <ResponsiveContainer width="100%" height={350}>
-                          <LineChart data={study.timeline}>
-                            <CartesianGrid strokeDasharray="3 3" />
-                            <XAxis dataKey="month" />
-                            <YAxis tickFormatter={(value) => `$${(value / 1000).toFixed(0)}K`} />
-                            <Tooltip formatter={(value) => `$${Number(value).toLocaleString()}`} />
-                            <Legend />
-                            <Line type="monotone" dataKey="traced" stroke="#3b82f6" strokeWidth={2} name="Funds Traced" />
-                            <Line type="monotone" dataKey="recovered" stroke="#22c55e" strokeWidth={2} name="Funds Recovered" />
-                          </LineChart>
-                        </ResponsiveContainer>
-                      </CardContent>
-                    </Card>
-
-                    {/* Fund Flow Analysis */}
-                    <div className="grid md:grid-cols-2 gap-8">
-                      <Card>
-                        <CardHeader>
-                          <CardTitle>Fund Flow Distribution</CardTitle>
-                          <CardDescription>
-                            Where the stolen funds were routed
-                          </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                          <ResponsiveContainer width="100%" height={300}>
-                            <PieChart>
-                              <Pie
-                                data={study.fundFlow}
-                                cx="50%"
-                                cy="50%"
-                                labelLine={false}
-                                label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                                outerRadius={100}
-                                fill="#8884d8"
-                                dataKey="value"
-                              >
-                                {study.fundFlow.map((entry, index) => (
-                                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                                ))}
-                              </Pie>
-                              <Tooltip formatter={(value) => `$${Number(value).toLocaleString()}`} />
-                            </PieChart>
-                          </ResponsiveContainer>
-                        </CardContent>
-                      </Card>
-
-                      <Card>
-                        <CardHeader>
-                          <CardTitle>Key Metrics</CardTitle>
-                          <CardDescription>
-                            Investigation complexity indicators
-                          </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                          <div className="space-y-4">
-                            <div>
-                              <div className="flex justify-between mb-2">
-                                <span className="text-sm font-medium">Wallets Identified</span>
-                                <span className="text-sm text-slate-600">{study.metrics.walletsIdentified}</span>
-                              </div>
-                              <div className="w-full bg-slate-200 rounded-full h-2">
-                                <div
-                                  className="bg-blue-600 h-2 rounded-full"
-                                  style={{ width: `${Math.min((study.metrics.walletsIdentified / 50) * 100, 100)}%` }}
-                                ></div>
-                              </div>
-                            </div>
-                            <div>
-                              <div className="flex justify-between mb-2">
-                                <span className="text-sm font-medium">Exchanges Involved</span>
-                                <span className="text-sm text-slate-600">{study.metrics.exchangesInvolved}</span>
-                              </div>
-                              <div className="w-full bg-slate-200 rounded-full h-2">
-                                <div
-                                  className="bg-purple-600 h-2 rounded-full"
-                                  style={{ width: `${Math.min((study.metrics.exchangesInvolved / 15) * 100, 100)}%` }}
-                                ></div>
-                              </div>
-                            </div>
-                            <div>
-                              <div className="flex justify-between mb-2">
-                                <span className="text-sm font-medium">Days to Freeze</span>
-                                <span className="text-sm text-slate-600">{study.metrics.daysToFreeze} days</span>
-                              </div>
-                              <div className="w-full bg-slate-200 rounded-full h-2">
-                                <div
-                                  className="bg-green-600 h-2 rounded-full"
-                                  style={{ width: `${Math.min((study.metrics.daysToFreeze / 60) * 100, 100)}%` }}
-                                ></div>
-                              </div>
-                            </div>
-                            <div>
-                              <div className="flex justify-between mb-2">
-                                <span className="text-sm font-medium">Recovery Success Rate</span>
-                                <span className="text-sm text-slate-600">{study.metrics.recoveryRate}%</span>
-                              </div>
-                              <div className="w-full bg-slate-200 rounded-full h-2">
-                                <div
-                                  className="bg-amber-600 h-2 rounded-full"
-                                  style={{ width: `${study.metrics.recoveryRate}%` }}
-                                ></div>
-                              </div>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </div>
-
-                    {/* Case Details */}
-                    <div className="grid md:grid-cols-2 gap-8">
-                      <Card>
-                        <CardHeader>
-                          <CardTitle>The Challenge</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <p className="text-slate-700 leading-relaxed">{study.challenge}</p>
-                        </CardContent>
-                      </Card>
-
-                      <Card>
-                        <CardHeader>
-                          <CardTitle>Our Approach</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <ul className="space-y-2">
-                            {study.approach.map((step, index) => (
-                              <li key={index} className="flex items-start gap-2">
-                                <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-                                <span className="text-sm text-slate-700">{step}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </CardContent>
-                      </Card>
-                    </div>
-
-                    {/* Outcome */}
-                    <Card className="border-green-200 bg-green-50">
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-green-900">
-                          <CheckCircle className="h-6 w-6" />
-                          Hypothetical Outcome
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-green-900 font-medium text-lg">{study.outcome}</p>
-                      </CardContent>
-                    </Card>
-                  </TabsContent>
-                ))}
-              </Tabs>
+          <section className="mx-auto max-w-5xl px-4 py-14 md:py-20" aria-label="Hypothetical fraud scenarios">
+            <div className="space-y-10">
+              {scenarios.map((scenario, index) => (
+                <article key={scenario.title} className="border-t border-border pt-8 md:grid md:grid-cols-[11rem_1fr] md:gap-8">
+                  <div className="mb-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                    Scenario {String(index + 1).padStart(2, "0")} / hypothetical
+                  </div>
+                  <div>
+                    <h2 className="text-2xl font-semibold tracking-tight text-foreground">{scenario.title}</h2>
+                    <p className="mt-3 text-foreground">{scenario.question}</p>
+                    <dl className="mt-7 grid gap-6 sm:grid-cols-3">
+                      <div>
+                        <dt className="flex items-center gap-2 font-semibold text-foreground"><FileSearch aria-hidden="true" className="h-4 w-4 text-primary" /> Preserve</dt>
+                        <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{scenario.evidence}</dd>
+                      </div>
+                      <div>
+                        <dt className="flex items-center gap-2 font-semibold text-foreground"><ShieldAlert aria-hidden="true" className="h-4 w-4 text-signal" /> Know the limit</dt>
+                        <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{scenario.limits}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-foreground">Next step</dt>
+                        <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{scenario.action}</dd>
+                      </div>
+                    </dl>
+                    <Link href={scenario.href} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+                      {scenario.link} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
             </div>
           </section>
-
-          {/* CTA Section */}
-          <section className="py-16 md:py-20 bg-gradient-to-br from-blue-600 to-blue-700 text-white">
-            <div className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8 text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Think You Have a Case?
-              </h2>
-              <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-                Every recovery attempt starts with a report. Our blockchain forensics team will assess your specific situation and explain what's realistically possible.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button asChild size="lg" className="bg-white text-blue-600 hover:bg-blue-50">
-                  <Link href="/report-scam">
-                    Report Your Scam
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-                  <Link href="/how-we-help-individuals">Learn About Our Process</Link>
-                </Button>
-              </div>
-              <p className="text-sm text-blue-200 mt-6">
-                🔒 Confidential • No Recovery, No Fee • Available Worldwide
-              </p>
+          <section className="border-t border-border bg-muted px-4 py-12">
+            <div className="mx-auto flex max-w-5xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-xl text-sm leading-relaxed text-foreground">If you have lost funds, secure your accounts, preserve the records you have and report the incident to the relevant platform and authorities. Do not pay anyone who guarantees recovery.</p>
+              <Link href="/scam-help" className="inline-flex shrink-0 items-center gap-2 font-semibold text-primary hover:underline">Read the scam help guide <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
             </div>
           </section>
         </main>
-
         <Footer />
       </div>
     </>
