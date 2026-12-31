@@ -9,15 +9,12 @@ import ServicesOverview from "@/components/home/ServicesOverview";
 import HowWeHelp from "@/components/home/HowWeHelp";
 import BlogPreview, { type PreviewArticle } from "@/components/home/BlogPreview";
 import { ScamAlertFeed, type ScamAlert } from "@/components/home/ScamAlertFeed";
-import { ClientStories, type ClientVideo, type CountryHelped } from "@/components/home/ClientStories";
 import { CONTACT_INFO } from "@/lib/contactConfig";
 import { supabase } from "@/integrations/supabase/client";
 
 interface HomePageProps {
   latestArticles: PreviewArticle[];
   latestAlerts: ScamAlert[];
-  videos: ClientVideo[];
-  countries: CountryHelped[];
 }
 
 export async function getStaticProps() {
@@ -35,38 +32,24 @@ export async function getStaticProps() {
     .order("published_at", { ascending: false })
     .limit(6);
 
-  const { data: videos } = await supabase
-    .from("client_videos")
-    .select("id, vimeo_id, title, scam_type, country, country_code, description")
-    .eq("is_published", true)
-    .order("sort_order", { ascending: true });
-
-  const { data: countries } = await supabase
-    .from("countries_helped")
-    .select("id, country, country_code, focus")
-    .eq("is_published", true)
-    .order("sort_order", { ascending: true });
-
   return {
     props: {
       latestArticles: data || [],
       latestAlerts: (alerts || []) as ScamAlert[],
-      videos: (videos || []) as ClientVideo[],
-      countries: (countries || []) as CountryHelped[],
     },
     revalidate: 300,
   };
 }
 
-export default function HomePage({ latestArticles, latestAlerts, videos, countries }: HomePageProps) {
+export default function HomePage({ latestArticles, latestAlerts }: HomePageProps) {
   // JSON-LD Structured Data for rich snippets in Google Search
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "Cipher Trace",
+    "name": "Cipherstracers",
     "url": "https://cipherstracers.com",
     "logo": "https://cipherstracers.com/favicon.ico",
-    "description": "Blockchain tracing and crypto scam reporting support. Cipher Trace helps people and businesses organise evidence, map where funds moved, and prepare reports for exchanges and authorities.",
+    "description": "Blockchain tracing and crypto scam reporting support. Cipherstracers helps people and businesses organise evidence, map where funds moved, and prepare reports for exchanges and authorities.",
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": CONTACT_INFO.phoneE164,
@@ -86,10 +69,10 @@ export default function HomePage({ latestArticles, latestAlerts, videos, countri
   return (
     <>
       <Head>
-        <title>Cipher Trace | Crypto Scam Reporting & Blockchain Tracing</title>
+        <title>Cipherstracers | Crypto Scam Reporting & Blockchain Tracing</title>
         <meta 
           name="description" 
-          content="Lost crypto to a scam? Cipher Trace helps you organise evidence, trace where funds moved on the blockchain, and prepare a clear report for exchanges and law enforcement." 
+          content="Lost crypto to a scam? Cipherstracers helps you organise evidence, trace where funds moved on the blockchain, and prepare a clear report for exchanges and law enforcement." 
         />
         <meta 
           name="keywords" 
@@ -97,22 +80,22 @@ export default function HomePage({ latestArticles, latestAlerts, videos, countri
         />
         
         {/* Enhanced Open Graph tags */}
-        <meta property="og:title" content="Cipher Trace | Crypto Scam Reporting & Blockchain Tracing" />
+        <meta property="og:title" content="Cipherstracers | Crypto Scam Reporting & Blockchain Tracing" />
         <meta property="og:description" content="Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
         <meta property="og:url" content="https://cipherstracers.com" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cipherstracers.com/og-image.jpg" />
-        <meta property="og:site_name" content="Cipher Trace" />
+        <meta property="og:site_name" content="Cipherstracers" />
         <meta property="og:locale" content="en_US" />
         
         {/* Enhanced Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Cipher Trace | Crypto Scam Reporting & Blockchain Tracing" />
+        <meta name="twitter:title" content="Cipherstracers | Crypto Scam Reporting & Blockchain Tracing" />
         <meta name="twitter:description" content="Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
         <meta name="twitter:image" content="https://cipherstracers.com/og-image.jpg" />
         
         {/* Additional SEO meta tags */}
-        <meta name="author" content="Cipher Trace" />
+        <meta name="author" content="Cipherstracers" />
         
         {/* Canonical URL */}
         <link rel="canonical" href="https://cipherstracers.com" />
@@ -139,7 +122,10 @@ export default function HomePage({ latestArticles, latestAlerts, videos, countri
           {/* How We Help */}
           <HowWeHelp />
 
-          <ClientStories videos={videos} countries={countries} />
+          <section className="mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-8" aria-labelledby="recovery-limits">
+            <h2 id="recovery-limits" className="text-xl font-semibold">Understand the limits of recovery</h2>
+            <p className="mt-3 text-muted-foreground">Blockchain tracing does not guarantee recovery. Private investigators cannot independently seize funds or compel exchanges to return them. Report suspected fraud directly to your financial institution and the appropriate authorities. Never share your private keys or recovery phrase, or pay unexpected fees to unlock funds.</p>
+          </section>
 
           {/* Services Overview */}
           <ServicesOverview />
