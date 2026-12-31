@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import { GlossaryIndex } from "@/components/glossary/GlossaryIndex";
 import { GLOSSARY_CATEGORIES, glossaryTerms } from "@/data/glossary";
 import { supabase } from "@/integrations/supabase/client";
+import { SEO } from "@/components/SEO";
 
 interface GlossaryPageProps {
   publishedGuides: string[];
@@ -37,15 +38,8 @@ export default function GlossaryPage({ publishedGuides }: GlossaryPageProps) {
 
   return (
     <>
+      <SEO title={pageTitle} description={pageDescription} url={pageUrl} image="/generated/blockchain-investigation.png" />
       <Head>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDescription} />
-        <link rel="canonical" href={pageUrl} />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={pageDescription} />
-        <meta property="og:url" content={pageUrl} />
-        <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content={pageDescription} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </Head>
 

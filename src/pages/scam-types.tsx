@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import { ScamDossierCard } from "@/components/scam-types/ScamDossierCard";
 import { responseSteps, scamTypes } from "@/data/scamTypes";
 import { supabase } from "@/integrations/supabase/client";
+import { SEO } from "@/components/SEO";
 
 interface ScamTypesPageProps {
   publishedGuides: string[];
@@ -44,15 +45,8 @@ export default function ScamTypesPage({ publishedGuides }: ScamTypesPageProps) {
 
   return (
     <>
+      <SEO title={pageTitle} description={pageDescription} url={pageUrl} image="/generated/report-crypto-fraud.png" />
       <Head>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDescription} />
-        <link rel="canonical" href={pageUrl} />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={pageDescription} />
-        <meta property="og:url" content={pageUrl} />
-        <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content={pageDescription} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </Head>
 

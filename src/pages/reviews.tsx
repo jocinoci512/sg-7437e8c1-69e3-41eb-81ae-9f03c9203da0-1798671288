@@ -1,4 +1,4 @@
-import Head from "next/head";
+import { SEO } from "@/components/SEO";
 import Link from "next/link";
 import { Shield, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,12 +6,11 @@ import { Button } from "@/components/ui/button";
 export default function ReviewsPage() {
   return (
     <>
-      <Head>
-        <title>Client Reviews | Cipher Trace</title>
-        <meta name="description" content="Cipher Trace is committed to only publishing client testimonials with explicit, verified consent. We do not publish fabricated or unverified reviews." />
-        <meta name="keywords" content="Cipher Trace reviews" />
-        <link rel="canonical" href="https://cipherstracers.com/reviews" />
-      </Head>
+      <SEO
+        title="Client Reviews | Cipher Trace"
+        description="Cipher Trace publishes client testimonials only with explicit, verified consent. We do not publish fabricated or unverified reviews."
+        url="https://cipherstracers.com/reviews"
+      />
 
       <main>
         <section className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-slate-900 text-white py-20">

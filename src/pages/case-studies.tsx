@@ -47,6 +47,9 @@ export default function CaseStudiesPage() {
         <meta property="og:url" content="https://cipherstracers.com/case-studies" />
         <meta property="og:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Fraud Investigation Examples: Evidence and Limits | Cipher Trace" />
+        <meta name="twitter:description" content="Educational scenarios about preserving evidence, tracing limitations and reporting suspected fraud." />
+        <meta name="twitter:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
       </Head>
       <div className="min-h-screen bg-background">
         <Header />
