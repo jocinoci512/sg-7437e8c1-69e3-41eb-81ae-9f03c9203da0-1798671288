@@ -1,0 +1,20 @@
+name: Site health
+
+on:
+  schedule:
+    - cron: "17 7 * * *"
+  workflow_dispatch:
+
+jobs:
+  sitemap-and-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Test monitor
+        run: node --test scripts/monitor-sitemap.test.mjs
+      - name: Check published sitemap and links
+        run: node scripts/monitor-sitemap.mjs
