@@ -1,6 +1,6 @@
 ---
 title: Published post sitemap
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [seo, sitemap, blog]
@@ -13,6 +13,6 @@ The existing server-rendered /sitemap.xml route queries Supabase blog_posts filt
 ## Checklist
 - [x] Inspect the existing sitemap, blog schema, and query behavior.
 - [x] Correct any published-post coverage or XML issues found.
-- [ ] Validate XML, published URL coverage, and project checks.
+- [x] Validate XML, published URL coverage, and project checks.
 ## Acceptance
 The sitemap serves valid XML containing every published Supabase post and no drafts.
