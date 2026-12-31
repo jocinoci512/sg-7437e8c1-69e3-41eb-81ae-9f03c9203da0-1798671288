@@ -3,6 +3,22 @@ import { supabase } from "@/integrations/supabase/client";
 import { scamTypes } from "@/data/scamTypes";
 
 const baseUrl = "https://cipherstracers.com";
+const POST_PAGE_SIZE = 500;
+
+interface PublishedPost {
+  slug: string;
+  updated_at: string | null;
+  publish_date: string | null;
+}
+
+const escapeXml = (value: string): string =>
+  value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&apos;",
+  })[character] || character);
 
 interface SitemapPage {
   url: string;
@@ -21,8 +37,8 @@ const generateSiteMap = (pages: SitemapPage[]): string => {
 ${pages
   .map((page) => {
     return `  <url>
-    <loc>${page.url}</loc>
-    ${page.lastmod ? `<lastmod>${page.lastmod}</lastmod>` : ""}
+    <loc>${escapeXml(page.url)}</loc>
+    ${page.lastmod ? `<lastmod>${escapeXml(page.lastmod)}</lastmod>` : ""}
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`;
@@ -62,16 +78,22 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   }));
 
   // Get dynamic blog posts from database
-  const { data: blogPosts, error } = await supabase
-    .from("blog_posts")
-    .select("slug, updated_at, publish_date")
-    .eq("status", "published")
-    .order("publish_date", { ascending: false });
+  const blogPosts: PublishedPost[] = [];
+  for (let offset = 0; ; offset += POST_PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from("blog_posts")
+      .select("slug, updated_at, publish_date")
+      .eq("status", "published")
+      .order("slug", { ascending: true })
+      .range(offset, offset + POST_PAGE_SIZE - 1);
 
-  if (error) throw error;
+    if (error) throw error;
+    blogPosts.push(...(data || []));
+    if (!data || data.length < POST_PAGE_SIZE) break;
+  }
 
-  const blogPages: SitemapPage[] = (blogPosts || []).map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
+  const blogPages: SitemapPage[] = blogPosts.map((post) => ({
+    url: `${baseUrl}/blog/${encodeURIComponent(post.slug)}`,
     lastmod: post.updated_at || post.publish_date || undefined,
     changefreq: "monthly" as const,
     priority: 0.7,
