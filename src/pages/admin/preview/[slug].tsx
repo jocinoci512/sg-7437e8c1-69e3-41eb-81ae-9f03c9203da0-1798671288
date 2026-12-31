@@ -93,9 +93,15 @@ export default function AdminPreviewPage() {
 
   if (!authChecked) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-900">
-        <Loader2 className="h-8 w-8 text-white animate-spin" />
-      </div>
+      <>
+        <Head>
+          <title>Admin Preview - Cipher Trace</title>
+          <meta name="robots" content="noindex, nofollow" />
+        </Head>
+        <div className="min-h-screen flex items-center justify-center bg-slate-900">
+          <Loader2 className="h-8 w-8 text-white animate-spin" />
+        </div>
+      </>
     );
   }
 

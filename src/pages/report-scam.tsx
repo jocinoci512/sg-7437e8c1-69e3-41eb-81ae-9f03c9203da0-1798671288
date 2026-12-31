@@ -323,7 +323,7 @@ Reference ID: ${newReferenceId}
           subject: `Fraud Case Confirmation - Reference ID: ${newReferenceId}`,
           from_name: "Cipher Trace Support",
           email: "support@cipherstracers.com",
-          message: `Dear ${formData.fullName},\n\nThank you for submitting your fraud case report to Cipher Trace.\n\nYour Case Reference ID: ${newReferenceId}\n\nPlease save this reference ID for tracking your case status.\n\nWhat happens next:\n✓ Our blockchain forensics team will review your case within 24-48 hours\n✓ We will analyze the blockchain transactions and evidence you provided\n✓ You will receive an email at ${formData.email} with our findings and recovery options\n✓ No upfront fees - we only charge if we successfully recover your funds\n\nCase Summary:\nFraud Type: ${formData.fraudType}\nAmount Lost: ${formData.amountLost} ${formData.currency}\nDate of Incident: ${formData.dateOfIncident}\n\nIf you have any questions, please contact us at support@cipherstracers.com or call ${CONTACT_INFO.phoneDisplay}.\n\nBest regards,\nCipher Trace Fraud Investigation Team\nsupport@cipherstracers.com`
+          message: `Dear ${formData.fullName},\n\nThank you for submitting your fraud case report to Cipher Trace.\n\nYour Case Reference ID: ${newReferenceId}\n\nPlease save this reference ID for tracking your case status.\n\nWhat happens next:\nWe will review the information you provided and contact you if further details are needed. Blockchain tracing may document transactions but does not guarantee recovery. Never share a seed phrase or private key.\n\nCase Summary:\nFraud Type: ${formData.fraudType}\nAmount Lost: ${formData.amountLost} ${formData.currency}\nDate of Incident: ${formData.dateOfIncident}\n\nIf you have any questions, please contact us at support@cipherstracers.com or call ${CONTACT_INFO.phoneDisplay}.\n\nBest regards,\nCipher Trace Team\nsupport@cipherstracers.com`
         }),
       });
 
@@ -396,10 +396,10 @@ Reference ID: ${newReferenceId}
     <>
       <Head>
         <title>Report a Crypto Scam | Cipher Trace Fraud Case Submission</title>
-        <meta name="description" content="Report your cryptocurrency fraud case to Cipher Trace. Our blockchain forensics team will investigate and help recover your stolen crypto assets." />
+        <meta name="description" content="Submit information about a suspected cryptocurrency scam. Preserve transaction records, secure affected accounts, and report fraud to the appropriate authorities." />
         <meta name="keywords" content="report crypto scam, cryptocurrency fraud report, blockchain forensics case, crypto recovery service, stolen crypto recovery, fraud investigation" />
-        <meta property="og:title" content="Report a Crypto Scam | Cipher Trace Fraud Investigation" />
-        <meta property="og:description" content="Submit your crypto fraud case securely. Our forensic team provides 24-48 hour response with no upfront fees." />
+        <meta property="og:title" content="Report a Crypto Scam | Cipher Trace" />
+        <meta property="og:description" content="Document a suspected crypto scam and learn what evidence to preserve. Blockchain tracing cannot guarantee recovery." />
         <meta property="og:url" content="https://cipherstracers.com/report-scam" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Cipher Trace" />
@@ -432,7 +432,7 @@ Reference ID: ${newReferenceId}
                   Report a Crypto Scam
                 </h1>
                 <p className="text-xl text-blue-100 mb-6 max-w-3xl mx-auto">
-                  Submit your fraud case details securely. Our blockchain forensics team will review your case and contact you within 24-48 hours.
+                  Submit your fraud case details. Keep transaction records and messages, and report suspected fraud to the appropriate authorities.
                 </p>
                 <div className="flex items-center justify-center gap-4 text-sm flex-wrap">
                   <div className="flex items-center gap-2">
@@ -804,7 +804,7 @@ Reference ID: ${newReferenceId}
                         <Alert className="bg-green-50 border-green-200">
                           <CheckCircle2 className="h-4 w-4 text-green-600" />
                           <AlertDescription className="text-green-800">
-                            <strong>What happens next:</strong> Our blockchain forensics team will review your case within 24-48 hours and contact you at {formData.email} with next steps. There are no upfront fees.
+                            <strong>What happens next:</strong> Keep your case reference and preserve your evidence. We may contact you at {formData.email} if more details are needed. Tracing does not guarantee fund recovery.
                           </AlertDescription>
                         </Alert>
                       </div>
@@ -948,24 +948,9 @@ Reference ID: ${newReferenceId}
 
           <section className="py-12 bg-slate-900 text-white">
             <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                <div>
-                  <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-2">24-48h</div>
-                  <div className="text-slate-300">Response Time</div>
-                </div>
-                <div>
-                  <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-2">100%</div>
-                  <div className="text-slate-300">Confidential</div>
-                </div>
-                <div>
-                  <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-2">$0</div>
-                  <div className="text-slate-300">Upfront Fees</div>
-                </div>
-                <div>
-                  <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-2">78</div>
-                  <div className="text-slate-300">Countries Served</div>
-                </div>
-              </div>
+              <p className="mx-auto max-w-3xl text-center text-slate-300">
+                If you have already sent funds, contact the receiving exchange or bank and report the incident to your local authorities as soon as possible. Never send additional funds to someone promising recovery.
+              </p>
             </div>
           </section>
         </main>

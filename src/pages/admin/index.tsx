@@ -296,9 +296,15 @@ export default function AdminDashboard() {
 
   if (!authChecked) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 to-blue-900 flex items-center justify-center">
-        <Loader2 className="h-8 w-8 text-white animate-spin" />
-      </div>
+      <>
+        <Head>
+          <title>Admin Login - Cipher Trace</title>
+          <meta name="robots" content="noindex, nofollow" />
+        </Head>
+        <div className="min-h-screen bg-gradient-to-br from-slate-900 to-blue-900 flex items-center justify-center">
+          <Loader2 className="h-8 w-8 text-white animate-spin" />
+        </div>
+      </>
     );
   }
 
