@@ -91,17 +91,13 @@ export default function HomePage({ latestArticles, latestAlerts, videos, countri
           name="description" 
           content="Lost crypto to a scam? Cipher Trace helps you organise evidence, trace where funds moved on the blockchain, and prepare a clear report for exchanges and law enforcement." 
         />
-        <meta 
-          name="keywords" 
-          content="crypto scam reporting, blockchain tracing, cryptocurrency fraud investigation, report crypto fraud, crypto scam help, bitcoin transaction tracing, blockchain forensics, crypto scam evidence, pig butchering scam help, crypto compliance research" 
-        />
         
         {/* Enhanced Open Graph tags */}
         <meta property="og:title" content="Cipher Trace | Crypto Scam Reporting & Blockchain Tracing" />
         <meta property="og:description" content="Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
         <meta property="og:url" content="https://cipherstracers.com" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://cipherstracers.com/og-image.jpg" />
+        <meta property="og:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
         <meta property="og:site_name" content="Cipher Trace" />
         <meta property="og:locale" content="en_US" />
         
@@ -109,7 +105,7 @@ export default function HomePage({ latestArticles, latestAlerts, videos, countri
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Cipher Trace | Crypto Scam Reporting & Blockchain Tracing" />
         <meta name="twitter:description" content="Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
-        <meta name="twitter:image" content="https://cipherstracers.com/og-image.jpg" />
+        <meta name="twitter:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
         
         {/* Additional SEO meta tags */}
         <meta name="author" content="Cipher Trace" />

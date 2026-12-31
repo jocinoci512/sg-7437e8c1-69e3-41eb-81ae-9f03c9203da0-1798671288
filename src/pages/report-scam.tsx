@@ -397,7 +397,6 @@ Reference ID: ${newReferenceId}
       <Head>
         <title>Report a Crypto Scam | Cipher Trace Fraud Case Submission</title>
         <meta name="description" content="Submit information about a suspected cryptocurrency scam. Preserve transaction records, secure affected accounts, and report fraud to the appropriate authorities." />
-        <meta name="keywords" content="report crypto scam, cryptocurrency fraud report, blockchain forensics case, crypto recovery service, stolen crypto recovery, fraud investigation" />
         <meta property="og:title" content="Report a Crypto Scam | Cipher Trace" />
         <meta property="og:description" content="Document a suspected crypto scam and learn what evidence to preserve. Blockchain tracing cannot guarantee recovery." />
         <meta property="og:url" content="https://cipherstracers.com/report-scam" />
@@ -437,11 +436,11 @@ Reference ID: ${newReferenceId}
                 <div className="flex items-center justify-center gap-4 text-sm flex-wrap">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4" />
-                    <span>100% Confidential</span>
+                    <span>Keep a copy of your evidence</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4" />
-                    <span>No Upfront Fees</span>
+                    <span>No seed phrases or private keys</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4" />

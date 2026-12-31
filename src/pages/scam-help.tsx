@@ -100,7 +100,7 @@ export default function ScamHelpPage({ newsSources, officialSources }: ScamHelpP
                 Check it, report it, and know what happens next
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">
-                Straight answers to the questions people search after an online scam or internet scam, whether it was a crypto scam, a cryptocurrency scam, a Bitcoin scam, blockchain fraud, bank fraud or identity theft. Check a scam website or suspicious link, report crypto fraud, Bitcoin fraud and other online fraud, and see what tracing can realistically achieve.
+                Learn how to check a suspicious website or message, protect affected accounts, preserve evidence and report fraud. Blockchain transactions can sometimes be traced, but tracing cannot reverse a transfer or guarantee recovery.
               </p>
               <nav aria-label="Sections" className="mt-10 flex flex-wrap gap-2">
                 {sections.map((s) => (
@@ -178,7 +178,7 @@ export default function ScamHelpPage({ newsSources, officialSources }: ScamHelpP
               <div className="max-w-2xl">
                 <h2 id="help-cta-title" className="text-3xl font-semibold tracking-tight">Lost money already?</h2>
                 <p className="mt-3 leading-relaxed text-slate-300">
-                  Cipher Trace organises your evidence, traces where funds moved and prepares reports for exchanges and police, including investment fraud investigation and romance scam cases. We never guarantee recovery and never charge an upfront recovery fee.
+                  Cipher Trace can help organise evidence and map transactions for reports to exchanges and authorities. Tracing does not guarantee recovery, and private investigators cannot independently seize funds.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
