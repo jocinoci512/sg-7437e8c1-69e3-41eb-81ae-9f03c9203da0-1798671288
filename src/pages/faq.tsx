@@ -41,7 +41,7 @@ export default function FAQPage({ faqs, categories }: FAQPageProps) {
   return (
     <>
       <SEO
-        title="Crypto Scam &amp; Blockchain Tracing FAQ | Cipher Trace"
+        title="Crypto Scam & Blockchain Tracing FAQ | Cipher Trace"
         description="Answers to common questions about scam reporting, blockchain tracing, preserving evidence and cryptocurrency safety. Tracing does not guarantee recovery."
         url="https://cipherstracers.com/faq"
         image="/generated/report-crypto-fraud.png"
