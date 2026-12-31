@@ -37,9 +37,6 @@ export default function SitemapXML() {
 
 // PERFORMANCE: Use getServerSideProps with caching headers for sitemap
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
-  const currentDate = new Date().toISOString();
-  const staticLastmod = "2026-12-19";
-
   const staticRoutes: Array<[string, SitemapPage["changefreq"], number]> = [
     ["/", "weekly", 1.0],
     ["/report-scam", "monthly", 0.9],
@@ -64,11 +61,13 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   }));
 
   // Get dynamic blog posts from database
-  const { data: blogPosts } = await supabase
+  const { data: blogPosts, error } = await supabase
     .from("blog_posts")
     .select("slug, updated_at, publish_date")
     .eq("status", "published")
     .order("publish_date", { ascending: false });
+
+  if (error) throw error;
 
   const blogPages: SitemapPage[] = (blogPosts || []).map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,

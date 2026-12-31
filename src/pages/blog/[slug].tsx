@@ -230,11 +230,12 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const { data: posts } = await supabase.from("blog_posts").select("slug").eq("status", "published");
+  const { data: posts, error } = await supabase.from("blog_posts").select("slug").eq("status", "published");
+  if (error) throw error;
 
   return {
     paths: (posts || []).map((post) => ({ params: { slug: post.slug } })),
-    fallback: true,
+    fallback: "blocking",
   };
 };
 
@@ -247,9 +248,10 @@ export const getStaticProps: GetStaticProps<BlogPostProps> = async ({ params }) 
     .select("*")
     .eq("slug", slug)
     .eq("status", "published")
-    .single();
+    .maybeSingle();
 
-  if (error || !post) {
+  if (error) throw error;
+  if (!post) {
     return { notFound: true, revalidate: 60 };
   }
 
