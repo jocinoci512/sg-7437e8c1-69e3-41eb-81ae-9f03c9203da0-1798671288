@@ -140,12 +140,6 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
                     <dd className="mt-1 text-slate-200">{post.read_time} min</dd>
                   </div>
                 ) : null}
-                {post.author_name && (
-                  <div>
-                    <dt className="text-slate-500">Author</dt>
-                    <dd className="mt-1 text-slate-200">{post.author_name}</dd>
-                  </div>
-                )}
               </dl>
             </div>
           </section>
