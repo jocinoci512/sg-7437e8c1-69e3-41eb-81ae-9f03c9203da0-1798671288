@@ -10,6 +10,7 @@ import { StarRating } from "@/components/feedback/StarRating";
 import { ImageWithShimmer } from "@/components/ui/image-with-shimmer";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import { isEditorialHold } from "@/lib/editorialHolds";
 
 type BlogPost = Tables<"blog_posts">;
 
@@ -84,6 +85,7 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
   return (
     <>
       <Head>
+        {isEditorialHold(post.slug) && <meta name="robots" content="noindex, follow" />}
         <title>{post.seo_title || `${post.title} | Cipher Trace`}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonical} />
@@ -256,6 +258,7 @@ export const getServerSideProps: GetServerSideProps<BlogPostProps> = async ({ pa
     .limit(10);
 
   const relatedPosts: RelatedPost[] = (candidatePosts || [])
+    .filter((candidate) => !isEditorialHold(candidate.slug))
     .map((candidate) => {
       const candidateTags = (candidate.tags || []) as string[];
       const sharedTagCount = candidateTags.filter((t) => postTags.includes(t)).length;

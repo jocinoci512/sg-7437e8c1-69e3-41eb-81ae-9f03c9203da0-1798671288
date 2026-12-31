@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { Search, Calendar, User, ArrowRight, BookOpen } from "lucide-react";
 import { ImageWithShimmer } from "@/components/ui/image-with-shimmer";
+import { isEditorialHold } from "@/lib/editorialHolds";
 
 type BlogPost = Tables<"blog_posts">;
 
@@ -308,12 +309,12 @@ export const getStaticProps: GetStaticProps = async () => {
 
   if (error) throw error;
 
-  // Get unique categories
-  const categories = [...new Set((posts || []).map((p) => p.category).filter((c): c is string => c !== null))];
+  const eligiblePosts = (posts || []).filter((post) => !isEditorialHold(post.slug));
+  const categories = [...new Set(eligiblePosts.map((p) => p.category).filter((c): c is string => c !== null))];
 
   return {
     props: {
-      posts: posts || [],
+      posts: eligiblePosts,
       categories,
     },
     revalidate: 3600, // Regenerate every hour (ISR)

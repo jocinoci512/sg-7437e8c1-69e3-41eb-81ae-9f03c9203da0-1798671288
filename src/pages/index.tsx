@@ -12,6 +12,7 @@ import { ScamAlertFeed, type ScamAlert } from "@/components/home/ScamAlertFeed";
 import { ClientStories, type ClientVideo, type CountryHelped } from "@/components/home/ClientStories";
 import { CONTACT_INFO } from "@/lib/contactConfig";
 import { supabase } from "@/integrations/supabase/client";
+import { isEditorialHold } from "@/lib/editorialHolds";
 
 interface HomePageProps {
   latestArticles: PreviewArticle[];
@@ -26,7 +27,7 @@ export async function getStaticProps() {
     .select("slug, title, category, excerpt, read_time, publish_date, featured_image")
     .eq("status", "published")
     .order("publish_date", { ascending: false })
-    .limit(3);
+    .limit(30);
 
   const { data: alerts } = await supabase
     .from("scam_alerts")
@@ -49,7 +50,7 @@ export async function getStaticProps() {
 
   return {
     props: {
-      latestArticles: data || [],
+      latestArticles: (data || []).filter((post) => !isEditorialHold(post.slug)).slice(0, 3),
       latestAlerts: (alerts || []) as ScamAlert[],
       videos: (videos || []) as ClientVideo[],
       countries: (countries || []) as CountryHelped[],

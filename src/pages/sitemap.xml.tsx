@@ -1,6 +1,7 @@
 import { GetServerSideProps } from "next";
 import { supabase } from "@/integrations/supabase/client";
 import { scamTypes } from "@/data/scamTypes";
+import { isEditorialHold } from "@/lib/editorialHolds";
 
 const baseUrl = "https://cipherstracers.com";
 const POST_PAGE_SIZE = 500;
@@ -91,7 +92,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     if (!data || data.length < POST_PAGE_SIZE) break;
   }
 
-  const blogPages: SitemapPage[] = blogPosts.map((post) => ({
+  const blogPages: SitemapPage[] = blogPosts.filter((post) => !isEditorialHold(post.slug)).map((post) => ({
     url: `${baseUrl}/blog/${encodeURIComponent(post.slug)}`,
     lastmod: post.updated_at || post.publish_date || undefined,
     changefreq: "monthly" as const,
