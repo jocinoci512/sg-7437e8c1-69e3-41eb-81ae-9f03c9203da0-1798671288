@@ -1,158 +1,78 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Badge } from "@/components/ui/badge";
+import { ArrowRight, FileSearch, ShieldCheck, Scale, AlertTriangle } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { ShieldCheck, SearchCode, AlertTriangle, Eye, Zap, Briefcase, CheckSquare, Network } from "lucide-react";
 import { SEO } from "@/components/SEO";
 
-export default function ServicesPage() {
-  const services = [
-    {
-      icon: ShieldCheck,
-      title: "Cryptocurrency AML Compliance",
-      shortDescription: "Robust solutions for Anti-Money Laundering (AML) and Counter-Terrorist Financing (CTF) in the crypto space.",
-      details: [
-        { name: "Sentry", description: "Real-time transaction monitoring and risk scoring for exchanges, DeFi platforms, and financial institutions." },
-        { name: "Traveler", description: "Comprehensive solution for FATF Travel Rule compliance, ensuring secure and compliant information sharing." }
-      ],
-      ctaText: "Explore AML Solutions",
-      ctaLink: "/contact?subject=AMLInquiry"
-    },
-    {
-      icon: SearchCode,
-      title: "Blockchain Forensics",
-      shortDescription: "Advanced tools and expertise for tracing and analyzing cryptocurrency transactions.",
-      details: [
-        { name: "Inspector", description: "Powerful blockchain analytics platform for visualizing fund flows, identifying illicit actors, and supporting investigations." },
-        { name: "Case Management", description: "Streamline your investigative workflow with our integrated case management tools." }
-      ],
-      ctaText: "Discover Forensics Tools",
-      ctaLink: "/contact?subject=ForensicsInquiry"
-    },
-    {
-      icon: AlertTriangle,
-      title: "Threat Intelligence",
-      shortDescription: "Proactive identification and mitigation of crypto-related threats and vulnerabilities.",
-      details: [
-        { name: "Armada", description: "Comprehensive threat intelligence feed covering high-risk addresses, malware, phishing sites, and emerging threats." },
-        { name: "Risk Scoring", description: "Assess the risk profile of cryptocurrency addresses, entities, and transactions." }
-      ],
-      ctaText: "Get Threat Intel",
-      ctaLink: "/contact?subject=ThreatIntelInquiry"
-    },
-    {
-      icon: Eye,
-      title: "De-Anonymization Tools",
-      shortDescription: "Cutting-edge technology to attribute real-world identities to cryptocurrency transactions when legally permissible.",
-      details: [
-        { name: "Attribution Engine", description: "Leverage vast datasets and advanced heuristics to link crypto activity to known entities." },
-        { name: "Dark Web Intelligence", description: "Monitor illicit marketplaces and forums for compromised data and threat actor activity." }
-      ],
-      ctaText: "Learn About De-Anonymization",
-      ctaLink: "/contact?subject=DeAnonymizationInquiry"
-    },
-    {
-      icon: Zap,
-      title: "Ransomware Detection",
-      shortDescription: "Specialized services to track, analyze, and combat ransomware attacks involving cryptocurrencies.",
-      details: [
-        { name: "Ransomware Payment Tracking", description: "Identify and trace ransomware payments to help victims and law enforcement." },
-        { name: "Proactive Defense", description: "Intelligence to help organizations defend against ransomware threats." }
-      ],
-      ctaText: "Combat Ransomware",
-      ctaLink: "/contact?subject=RansomwareInquiry"
-    }
-  ];
+const services = [
+  {
+    icon: FileSearch,
+    title: "Transaction record review",
+    description: "Organise network, transaction hash, dates and addresses into a clear timeline. A transfer between addresses does not, by itself, identify who controls them.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Evidence organisation",
+    description: "Preserve original messages, payment records and account notices alongside transaction details so a report distinguishes observations from assumptions.",
+  },
+  {
+    icon: Scale,
+    title: "Business and compliance research",
+    description: "Review relevant transaction information and document questions for your own compliance and legal teams. An alert alone does not prove wrongdoing.",
+  },
+];
 
+export default function ServicesPage() {
   return (
     <>
       <SEO
-        title="Blockchain Investigation & Compliance Support | Cipher Trace"
-        description="Explore blockchain transaction tracing, evidence organisation and compliance research support for individuals and businesses."
+        title="Blockchain Tracing Limitations & Evidence Support | Cipher Trace"
+        description="Learn what blockchain transactions can show, how to organise evidence and why tracing cannot compel a freeze, seizure or refund."
         url="https://cipherstracers.com/services"
       />
-
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+      <div className="min-h-screen bg-background">
         <Header />
-
         <main>
-          {/* Hero Section */}
-          <section className="py-20 bg-blue-700 text-white">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
-              <Badge variant="secondary" className="mb-4 bg-white/20 text-white border-white/30">Our Services</Badge>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                Cipher Trace Solutions
-              </h1>
-              <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                Industry-leading blockchain intelligence and AML compliance tools for financial institutions, exchanges, and law enforcement.
+          <section className="relative overflow-hidden bg-ink py-20 text-ink-foreground md:py-28">
+            <div aria-hidden="true" className="ledger-grid absolute inset-0 opacity-50" />
+            <div className="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-200">Our services</p>
+              <h1 className="mt-6 max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">Start with the evidence. Understand its limits.</h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+                We help individuals and businesses organise transaction information and prepare clearer questions for payment providers, compliance teams and authorities.
               </p>
             </div>
           </section>
-
-          {/* Services Grid/Accordion Section */}
-          <section className="py-16 bg-white">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-              <div className="text-center mb-12">
-                <Briefcase className="h-12 w-12 text-blue-600 mb-4 mx-auto" />
-                <h2 className="text-3xl font-bold text-slate-900 mb-4">Our Core Offerings</h2>
-                <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-                  From regulatory compliance to advanced threat detection, our tools are designed to provide clarity and security in the complex world of digital assets.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                {services.map((service, index) => (
-                  <Card key={index} className="flex flex-col h-full hover:shadow-xl transition-shadow duration-300">
-                    <CardHeader className="items-center text-center">
-                      <service.icon className="h-12 w-12 text-blue-600 mb-3" />
-                      <CardTitle className="text-2xl">{service.title}</CardTitle>
-                      <CardDescription className="text-sm">{service.shortDescription}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex-grow">
-                      <Accordion type="single" collapsible className="w-full">
-                        {service.details.map((detail, idx) => (
-                          <AccordionItem value={`item-${idx}`} key={idx}>
-                            <AccordionTrigger className="text-base font-semibold hover:text-blue-600">
-                              <div className="flex items-center">
-                                {detail.name === "Sentry" || detail.name === "Inspector" || detail.name === "Armada" ? 
-                                  <Network className="h-5 w-5 mr-2 text-blue-500" /> : 
-                                  <CheckSquare className="h-5 w-5 mr-2 text-blue-500" />
-                                }
-                                {detail.name}
-                              </div>
-                            </AccordionTrigger>
-                            <AccordionContent className="text-sm text-slate-600 pl-2 border-l-2 border-blue-100">
-                              {detail.description}
-                            </AccordionContent>
-                          </AccordionItem>
-                        ))}
-                      </Accordion>
-                    </CardContent>
-                    <div className="p-6 pt-0 mt-auto">
-                       <Button size="lg" className="w-full mt-4" asChild>
-                         <Link href={service.ctaLink}>{service.ctaText}</Link>
-                       </Button>
-                    </div>
-                  </Card>
-                ))}
-              </div>
-              
-              <div className="text-center mt-16">
-                <h3 className="text-2xl font-bold text-slate-900 mb-4">Ready to Enhance Your Crypto Security?</h3>
-                <p className="text-lg text-slate-600 max-w-xl mx-auto mb-8">
-                  Our experts are here to help you find the right solutions for your specific needs.
-                </p>
-                <Button size="lg" asChild className="bg-blue-600 hover:bg-blue-700 text-white">
-                  <Link href="/contact?subject=SolutionsInquiry">Contact Us for Solutions</Link>
-                </Button>
+          <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-24 lg:px-8">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">What we can help with</p>
+            <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight text-foreground">A careful review, not a recovery promise</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {services.map(({ icon: Icon, title, description }) => (
+                <article key={title} className="border border-border bg-card p-6">
+                  <Icon aria-hidden="true" className="h-7 w-7 text-primary" />
+                  <h3 className="mt-5 text-xl font-semibold text-foreground">{title}</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+          <section className="border-y border-border bg-muted py-14">
+            <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 md:flex-row md:items-center md:px-6 lg:px-8">
+              <AlertTriangle aria-hidden="true" className="h-8 w-8 shrink-0 text-signal" />
+              <div>
+                <h2 className="text-2xl font-semibold text-foreground">Tracing does not confer legal authority.</h2>
+                <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">A transaction record cannot compel an exchange to freeze funds, issue a seizure order or guarantee a refund. Contact your payment provider through an independently verified channel and use official reporting routes.</p>
               </div>
             </div>
           </section>
+          <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20 lg:px-8">
+            <h2 className="text-2xl font-semibold text-foreground">Need to document a suspected scam?</h2>
+            <p className="mt-3 max-w-2xl text-muted-foreground">Keep your original records. Never send passwords, wallet recovery phrases, private keys or one-time codes.</p>
+            <Link href="/scam-help" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+              Find reporting guidance <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </section>
         </main>
-
         <Footer />
       </div>
     </>
