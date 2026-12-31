@@ -35,7 +35,6 @@ export default function SitemapXML() {
   return null;
 }
 
-// PERFORMANCE: Use getServerSideProps with caching headers for sitemap
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const staticRoutes: Array<[string, SitemapPage["changefreq"], number]> = [
     ["/", "weekly", 1.0],

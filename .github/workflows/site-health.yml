@@ -16,5 +16,5 @@ jobs:
           node-version: "20"
       - name: Test monitor
         run: node --test scripts/monitor-sitemap.test.mjs
-      - name: Check published sitemap and links
+      - name: Refresh published sitemap and check links
         run: node scripts/monitor-sitemap.mjs
