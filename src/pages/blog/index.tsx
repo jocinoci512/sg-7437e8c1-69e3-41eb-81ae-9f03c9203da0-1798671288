@@ -51,7 +51,6 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
       <Head>
         <title>Scam Prevention & Cryptocurrency Safety Guides | Cipher Trace</title>
         <meta name="description" content="Practical guides to spotting online fraud, protecting crypto wallets, preserving evidence and reporting scams to the appropriate authorities." />
-        <meta name="keywords" content="crypto blog, blockchain security, cryptocurrency recovery, digital forensics, cybersecurity articles, scam prevention" />
         <meta property="og:title" content="Scam Prevention & Cryptocurrency Safety Guides | Cipher Trace" />
         <meta property="og:description" content="Learn to identify scams, safeguard accounts and preserve evidence with practical consumer-protection guides." />
         <link rel="canonical" href="https://cipherstracers.com/blog" />
@@ -267,9 +266,9 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
           {/* CTA Section */}
           <section className="py-16 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
             <div className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8 text-center">
-              <h2 className="text-3xl font-bold mb-4">Need Expert Assistance?</h2>
+              <h2 className="text-3xl font-bold mb-4">Need help after a scam?</h2>
               <p className="text-xl text-blue-100 mb-8">
-                Our blockchain investigation team is available 24/7 to help with crypto recovery and fraud investigation.
+                Preserve transaction records and messages, secure affected accounts, and report the incident to the relevant authorities. Tracing transactions does not guarantee fund recovery.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Button asChild size="lg" variant="secondary" className="bg-white text-blue-600 hover:bg-slate-100">
