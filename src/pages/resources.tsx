@@ -9,6 +9,7 @@ import Footer from "@/components/layout/Footer";
 import { BookOpen, ArrowRight, Calendar, User } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import { SEO } from "@/components/SEO";
 
 type BlogPost = Pick<Tables<"blog_posts">, "id" | "title" | "slug" | "excerpt" | "category" | "author_name" | "publish_date" | "created_at" | "read_time">;
 
@@ -20,14 +21,12 @@ interface ResourcesPageProps {
 export default function ResourcesPage({ latestPosts, topics }: ResourcesPageProps) {
   return (
     <>
+      <SEO
+        title="Fraud Prevention & Crypto Safety Resources | Cipher Trace"
+        description="Browse guides about online scam warning signs, cryptocurrency wallet safety, evidence preservation and official fraud reporting."
+        url="https://cipherstracers.com/resources"
+      />
       <Head>
-        <title>Fraud Prevention & Crypto Safety Resources | Cipher Trace</title>
-        <meta name="description" content="Browse practical guides about online scam warning signs, cryptocurrency wallet safety, evidence preservation and official fraud reporting." />
-        <meta property="og:title" content="Fraud Prevention & Crypto Safety Resources | Cipher Trace" />
-        <meta property="og:description" content="Explore practical guidance on spotting scams, securing accounts and reporting suspected fraud." />
-        <link rel="canonical" href="https://cipherstracers.com/resources" />
-        
-        {/* PERFORMANCE: Prefetch critical pages */}
         <link rel="prefetch" href="/blog" />
         <link rel="prefetch" href="/contact" />
       </Head>

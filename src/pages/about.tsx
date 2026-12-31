@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Users, Briefcase, Award, Building } from "lucide-react";
+import { SEO } from "@/components/SEO";
 
 export default function AboutPage() {
   // Removed unused teamMembers variable
@@ -33,16 +34,11 @@ export default function AboutPage() {
 
   return (
     <>
-      <Head>
-        <title>About Cipher Trace | Our Mission & History in Blockchain Security</title>
-        <meta name="description" content="Learn about Cipher Trace's mission to protect the blockchain economy and our commitment to combating illicit finance while preserving privacy." />
-        <meta name="keywords" content="Cipher Trace mission, blockchain security history, crypto compliance team" />
-        <meta property="og:title" content="About Cipher Trace | Our Mission & History" />
-        <meta property="og:description" content="Protecting the blockchain economy by combating illicit finance while preserving privacy." />
-        <meta property="og:url" content="https://cipherstracers.com/about" />
-        <meta property="og:site_name" content="Cipher Trace" />
-        <link rel="canonical" href="https://cipherstracers.com/about" />
-      </Head>
+      <SEO
+        title="About Cipher Trace | Our Mission"
+        description="Learn how Cipher Trace helps people and businesses organise evidence, trace blockchain transactions and prepare reports about suspected fraud."
+        url="https://cipherstracers.com/about"
+      />
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
         <Header />

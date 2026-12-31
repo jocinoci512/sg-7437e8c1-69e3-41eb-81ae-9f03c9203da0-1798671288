@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { ShieldCheck, SearchCode, AlertTriangle, Eye, Zap, Briefcase, CheckSquare, Network } from "lucide-react";
+import { SEO } from "@/components/SEO";
 
 export default function ServicesPage() {
   const services = [
@@ -79,6 +80,12 @@ export default function ServicesPage() {
         <meta property="og:site_name" content="Cipher Trace" />
         <link rel="canonical" href="https://cipherstracers.com/services" />
       </Head>
+
+      <SEO
+        title="Blockchain Investigation & Compliance Support | Cipher Trace"
+        description="Explore blockchain transaction tracing, evidence organisation and compliance research support for individuals and businesses."
+        url="https://cipherstracers.com/services"
+      />
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
         <Header />
