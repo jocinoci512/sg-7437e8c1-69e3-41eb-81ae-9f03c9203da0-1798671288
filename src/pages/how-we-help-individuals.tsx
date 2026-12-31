@@ -1,394 +1,96 @@
 import Head from "next/head";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { ArrowRight, FileText, LockKeyhole, Search, ShieldAlert } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { 
-  Shield, 
-  Heart, 
-  DollarSign, 
-  Home, 
-  Building, 
-  Trophy, 
-  Briefcase, 
-  GraduationCap,
-  Search,
-  AlertTriangle,
-  CheckCircle,
-  TrendingUp,
-  FileText,
-  Phone,
-  Mail
-} from "lucide-react";
-import { CONTACT_INFO, getTelUrl } from "@/lib/contactConfig";
 
-const scamTypes = [
+const steps = [
   {
-    icon: Shield,
-    title: "Crypto & Investment Scams",
-    description: "Fraudulent cryptocurrency investments, fake trading platforms, and Ponzi schemes targeting crypto investors.",
-    recoveryMethods: [
-      "Blockchain transaction tracing to identify scammer wallets",
-      "Exchange cooperation to freeze suspicious accounts",
-      "Asset recovery through legal channels with forensic evidence",
-      "Pattern analysis to connect multiple victim cases"
-    ],
-    color: "bg-blue-500"
+    title: "Secure your accounts",
+    description: "Stop sending payments. Change affected passwords, enable multi-factor authentication and contact your bank, wallet provider or exchange through its official support channel.",
+    icon: LockKeyhole,
   },
   {
-    icon: Heart,
-    title: "Romance Scams",
-    description: "Online dating scams where criminals build fake relationships to steal money and cryptocurrency.",
-    recoveryMethods: [
-      "Digital forensics to trace cryptocurrency payments",
-      "Social media and communication analysis",
-      "Cross-platform investigation linking multiple accounts",
-      "Collaboration with international law enforcement"
-    ],
-    color: "bg-pink-500"
-  },
-  {
-    icon: DollarSign,
-    title: "Financial Scams",
-    description: "Fake loan offers, credit repair scams, and fraudulent financial services targeting vulnerable individuals.",
-    recoveryMethods: [
-      "Payment trail analysis through multiple financial systems",
-      "Bank and crypto exchange coordination",
-      "Regulatory body cooperation for asset freezing",
-      "Evidence compilation for legal proceedings"
-    ],
-    color: "bg-green-500"
-  },
-  {
-    icon: Home,
-    title: "Estate Scams",
-    description: "Inheritance fraud, fake estate sales, and property investment scams involving cryptocurrency payments.",
-    recoveryMethods: [
-      "Property record verification and blockchain analysis",
-      "Legal document authentication with crypto forensics",
-      "Multi-jurisdictional asset tracing",
-      "Coordination with estate attorneys and law enforcement"
-    ],
-    color: "bg-orange-500"
-  },
-  {
-    icon: Building,
-    title: "Government Impersonation Scams",
-    description: "Criminals posing as government officials demanding cryptocurrency payments for fake fines or services.",
-    recoveryMethods: [
-      "Government agency verification and reporting",
-      "Rapid blockchain tracing for quick asset recovery",
-      "Inter-agency cooperation for immediate action",
-      "Public awareness campaigns to prevent further victims"
-    ],
-    color: "bg-red-500"
-  },
-  {
-    icon: Trophy,
-    title: "Lottery Scams",
-    description: "Fake lottery winnings requiring upfront cryptocurrency payments to claim non-existent prizes.",
-    recoveryMethods: [
-      "Lottery organization verification and fraud reporting",
-      "Cryptocurrency transaction reversal attempts",
-      "Scammer network mapping and disruption",
-      "Victim education and prevention programs"
-    ],
-    color: "bg-yellow-500"
-  },
-  {
-    icon: Briefcase,
-    title: "Employment Scams",
-    description: "Fake job offers requiring cryptocurrency payments for training, equipment, or processing fees.",
-    recoveryMethods: [
-      "Employment verification with legitimate companies",
-      "Payment processing analysis and reversal",
-      "Fake company investigation and shutdown",
-      "Career platform cooperation for scammer removal"
-    ],
-    color: "bg-purple-500"
-  },
-  {
-    icon: GraduationCap,
-    title: "Scholarship Scams",
-    description: "Fraudulent scholarship offers requiring cryptocurrency payments for applications or processing.",
-    recoveryMethods: [
-      "Educational institution verification",
-      "Scholarship database cross-referencing",
-      "Student financial aid office coordination",
-      "Academic fraud prevention network collaboration"
-    ],
-    color: "bg-indigo-500"
-  }
-];
-
-const recoveryProcess = [
-  {
-    step: 1,
-    title: "Initial Assessment",
-    description: "We analyze your case details, transaction records, and evidence to determine recovery potential.",
-    icon: Search,
-    timeframe: "24-48 hours"
-  },
-  {
-    step: 2,
-    title: "Blockchain Investigation",
-    description: "Our forensics team traces cryptocurrency transactions across multiple blockchains and exchanges.",
-    icon: Shield,
-    timeframe: "3-7 days"
-  },
-  {
-    step: 3,
-    title: "Evidence Compilation",
-    description: "We prepare comprehensive forensic reports and evidence packages for legal proceedings.",
+    title: "Preserve your evidence",
+    description: "Keep transaction hashes, wallet addresses, dates, receipts, messages and screenshots. Do not share your seed phrase, private key or one-time codes.",
     icon: FileText,
-    timeframe: "5-10 days"
   },
   {
-    step: 4,
-    title: "Recovery Action",
-    description: "Working with law enforcement and legal teams to freeze assets and initiate recovery procedures.",
-    icon: CheckCircle,
-    timeframe: "2-8 weeks"
-  }
+    title: "Report the incident",
+    description: "File a report with the appropriate law-enforcement or consumer-protection authority in your country. Contact the receiving platform promptly if you can identify it.",
+    icon: ShieldAlert,
+  },
+  {
+    title: "Understand the transaction trail",
+    description: "On-chain analysis may document transfers between addresses and help prepare an evidence package. It cannot reverse a transaction or compel an exchange to freeze funds.",
+    icon: Search,
+  },
 ];
 
 export default function HowWeHelpIndividualsPage() {
   return (
     <>
       <Head>
-        <title>Cipher Trace Fund Recovery | Crypto Scam Recovery & Asset Tracing</title>
-        <meta name="description" content="Cipher Trace helps individuals recover funds from crypto scams, romance scams, investment fraud, and more. Expert blockchain forensics and asset recovery services." />
-        <meta name="keywords" content="crypto scam recovery, fund recovery, blockchain forensics, romance scam help, investment fraud recovery, Cipher Trace recovery services" />
-        <meta property="og:title" content="Cipher Trace | Professional Fund Recovery Services" />
-        <meta property="og:description" content="Recover your stolen cryptocurrency and assets with our expert blockchain forensics and investigation services." />
-        <meta property="og:url" content="https://cipherstracers.com/how-we-help-individuals" />
-        <meta property="og:site_name" content="Cipher Trace" />
+        <title>What to Do After a Crypto Scam | Cipher Trace</title>
+        <meta name="description" content="Practical steps after a crypto scam: secure accounts, preserve transaction evidence, contact platforms and report to authorities. Learn what blockchain tracing can and cannot do." />
         <link rel="canonical" href="https://cipherstracers.com/how-we-help-individuals" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="What to Do After a Crypto Scam | Cipher Trace" />
+        <meta property="og:description" content="Secure accounts, preserve evidence and report fraud. Blockchain tracing does not guarantee recovery." />
+        <meta property="og:url" content="https://cipherstracers.com/how-we-help-individuals" />
+        <meta property="og:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
       </Head>
-
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+      <div className="min-h-screen bg-background text-foreground">
         <Header />
-
         <main>
-          {/* Hero Section */}
-          <section className="py-20 bg-gradient-to-r from-blue-700 to-blue-900 text-white">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
-              <Badge variant="secondary" className="mb-4 bg-white/20 text-white border-white/30">
-                Fund Recovery Services
-              </Badge>
-              <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                Recover Your Stolen Funds
-              </h1>
-              <p className="text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto mb-8">
-                Cipher Trace specializes in helping individuals recover funds lost to cryptocurrency scams, romance fraud, investment schemes, and other financial crimes.
+          <section className="bg-ink text-ink-foreground">
+            <div className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-24">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-200">For individuals / immediate guidance</p>
+              <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">What to do after a crypto scam</h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+                Act quickly to protect your accounts, keep a reliable record of what happened and report the incident. No private investigator can independently seize funds or guarantee their return.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" className="bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 text-lg">
-                  Start Recovery Process
-                </Button>
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 px-8 py-4 text-lg">
-                  Free Consultation
-                </Button>
+              <Link href="/report-scam" className="mt-8 inline-flex items-center gap-2 bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                Organise a case report <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+          <section className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20" aria-labelledby="next-steps">
+            <h2 id="next-steps" className="text-3xl font-semibold">Four practical next steps</h2>
+            <div className="mt-9 grid gap-px border border-border bg-border md:grid-cols-2">
+              {steps.map((step, index) => (
+                <div key={step.title} className="bg-card p-6 md:p-8">
+                  <div className="flex items-center gap-3 text-primary">
+                    <span className="font-mono text-sm">0{index + 1}</span>
+                    <step.icon aria-hidden="true" className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-5 text-xl font-semibold">{step.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className="border-y border-border bg-muted">
+            <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-2 md:px-6">
+              <div>
+                <h2 className="text-2xl font-semibold">What tracing can tell you</h2>
+                <p className="mt-4 leading-relaxed text-muted-foreground">Public blockchain records may show transfers between addresses. An evidence package can support a report to an exchange or authorities, but identifying a wallet does not identify its owner, and tracing cannot undo a transaction.</p>
+              </div>
+              <div>
+                <h2 className="text-2xl font-semibold">Watch for follow-up scams</h2>
+                <p className="mt-4 leading-relaxed text-muted-foreground">People claiming they can recover funds for a guaranteed result, an upfront payment or access to your wallet may be attempting another scam. Verify any contact through official channels.</p>
+                <Link href="/scam-help" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">Read the scam help guide <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
               </div>
             </div>
           </section>
-
-          {/* Scam Types We Handle */}
-          <section className="py-20 bg-slate-50">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-              <div className="text-center mb-16">
-                <Badge variant="secondary" className="mb-4 bg-blue-100 text-blue-700">
-                  Comprehensive Coverage
-                </Badge>
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
-                  Types of Scams We Help Recover From
-                </h2>
-                <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                  Our expert team has experience recovering funds from all major types of financial and cryptocurrency scams. No case is too complex for our advanced forensics capabilities.
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                {scamTypes.map((scam, index) => (
-                  <Card key={index} className="shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
-                    <CardContent className="p-0">
-                      <div className={`${scam.color} p-4 text-white`}>
-                        <div className="flex items-center justify-between mb-3">
-                          <scam.icon className="h-8 w-8" />
-                        </div>
-                        <h3 className="text-lg font-bold">{scam.title}</h3>
-                      </div>
-                      <div className="p-6">
-                        <p className="text-slate-700 mb-4 leading-relaxed">
-                          {scam.description}
-                        </p>
-                        <div>
-                          <div className="text-sm font-semibold text-slate-900 mb-2">Recovery Methods:</div>
-                          <ul className="text-xs text-slate-600 space-y-1">
-                            {scam.recoveryMethods.map((method, idx) => (
-                              <li key={idx} className="flex items-start">
-                                <CheckCircle className="h-3 w-3 text-green-500 mr-2 mt-0.5 flex-shrink-0" />
-                                {method}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* Recovery Process */}
-          <section className="py-20 bg-white">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-              <div className="text-center mb-16">
-                <Badge variant="secondary" className="mb-4 bg-purple-100 text-purple-700">
-                  Our Process
-                </Badge>
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
-                  How We Recover Your Funds
-                </h2>
-                <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                  Our proven 4-step recovery process combines cutting-edge blockchain forensics with legal expertise to maximize your chances of fund recovery.
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                {recoveryProcess.map((process, index) => (
-                  <Card key={index} className="text-center shadow-lg hover:shadow-xl transition-shadow">
-                    <CardContent className="p-8">
-                      <div className="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
-                        <process.icon className="h-8 w-8 text-blue-600" />
-                      </div>
-                      <div className="text-2xl font-bold text-blue-600 mb-2">
-                        Step {process.step}
-                      </div>
-                      <h3 className="text-xl font-bold text-slate-900 mb-4">
-                        {process.title}
-                      </h3>
-                      <p className="text-slate-600 mb-4 leading-relaxed">
-                        {process.description}
-                      </p>
-                      <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
-                        {process.timeframe}
-                      </Badge>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* Emergency Contact Section */}
-          <section className="py-16 bg-red-50 border-l-4 border-l-red-500">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-              <div className="text-center mb-12">
-                <AlertTriangle className="h-12 w-12 text-red-600 mx-auto mb-4" />
-                <h2 className="text-3xl font-bold text-slate-900 mb-4">
-                  Recently Scammed? Act Fast!
-                </h2>
-                <p className="text-lg text-slate-700 max-w-3xl mx-auto mb-8">
-                  Time is critical in fund recovery. The sooner you contact us after being scammed, the higher your chances of successful recovery. Our emergency response team is available 24/7.
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-3 gap-8">
-                <Card className="text-center p-6 border-2 border-red-200">
-                  <CardContent className="p-0">
-                    <Phone className="h-8 w-8 text-red-600 mx-auto mb-4" />
-                    <h3 className="text-lg font-bold text-slate-900 mb-2">Emergency Hotline</h3>
-                    <p className="text-slate-600 mb-4">24/7 immediate response for recent scam victims</p>
-                    <Button className="bg-red-600 hover:bg-red-700 w-full" asChild>
-                      <Link href={getTelUrl()}>
-                        Call Now: {CONTACT_INFO.phoneDisplay}
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <Card className="text-center p-6 border-2 border-red-200">
-                  <CardContent className="p-0">
-                    <Mail className="h-8 w-8 text-red-600 mx-auto mb-4" />
-                    <h3 className="text-lg font-bold text-slate-900 mb-2">Priority Email</h3>
-                    <p className="text-slate-600 mb-4">Fast-track your case with our priority email</p>
-                    <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50 w-full" asChild>
-                      <Link href="mailto:support@cipherstracers.com">
-                        support@cipherstracers.com
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <Card className="text-center p-6 border-2 border-red-200">
-                  <CardContent className="p-0">
-                    <FileText className="h-8 w-8 text-red-600 mx-auto mb-4" />
-                    <h3 className="text-lg font-bold text-slate-900 mb-2">Online Report</h3>
-                    <p className="text-slate-600 mb-4">Submit your case details through our secure portal</p>
-                    <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50 w-full">
-                      File Emergency Report
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-
-              <div className="text-center mt-8">
-                <p className="text-sm text-slate-600">
-                  <strong>Important:</strong> Also report to authorities - 
-                  <Link href="https://www.ic3.gov" className="text-red-600 hover:underline ml-1" target="_blank">
-                    IC3.gov (US)
-                  </Link> or 
-                  <Link href="https://www.actionfraud.police.uk" className="text-red-600 hover:underline ml-1" target="_blank">
-                    ActionFraud (UK)
-                  </Link>
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Client Testimonials Note */}
-          <section className="py-16 bg-gradient-to-br from-slate-50 to-blue-50">
-            <div className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8 text-center">
-              <Badge variant="secondary" className="mb-4 bg-slate-200 text-slate-700">
-                Building Our Track Record
-              </Badge>
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">
-                We're Collecting Verified Client Testimonials
-              </h2>
-              <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                We do not publish client stories or recovery statistics without the client's explicit consent and independent verification. If you work with us and want to share your experience, we'll ask for your permission before publishing anything.
-              </p>
-            </div>
-          </section>
-
-          {/* CTA Section */}
-          <section className="py-20 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
-              <h2 className="text-4xl font-bold mb-6">
-                Don't Let Scammers Win
-              </h2>
-              <p className="text-xl text-blue-100 max-w-3xl mx-auto mb-8">
-                Every day you wait reduces your chances of recovery. Our expert team is ready to start investigating your case immediately.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" className="bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 text-lg">
-                  Start Your Recovery Today
-                </Button>
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 px-8 py-4 text-lg" asChild>
-                  <Link href="/contact">Get Free Consultation</Link>
-                </Button>
-              </div>
-              <p className="text-sm text-blue-200 mt-6">
-                No upfront fees • Success-based pricing • 100% confidential
-              </p>
-            </div>
+          <section className="mx-auto max-w-6xl px-4 py-16 md:px-6">
+            <h2 className="text-2xl font-semibold">Where to report</h2>
+            <p className="mt-3 max-w-2xl text-muted-foreground">Reporting options depend on your location. For US incidents, use the <a className="font-medium text-primary underline" href="https://www.ic3.gov/" target="_blank" rel="noopener noreferrer">FBI Internet Crime Complaint Center</a> and <a className="font-medium text-primary underline" href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener noreferrer">FTC ReportFraud</a>. Elsewhere, contact your local police or national cybercrime reporting service.</p>
+            <Link href="/scam-types" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">Explore scam warning signs <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
           </section>
         </main>
-
         <Footer />
       </div>
     </>
