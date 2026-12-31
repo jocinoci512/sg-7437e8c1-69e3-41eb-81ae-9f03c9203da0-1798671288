@@ -30,7 +30,10 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
     if (typeof router.query.q === "string") {
       setSearchQuery(router.query.q);
     }
-  }, [router.query.q]);
+    if (typeof router.query.category === "string") {
+      setSelectedCategory(router.query.category);
+    }
+  }, [router.query.q, router.query.category]);
 
   // Filter posts based on search and category
   const filteredPosts = posts.filter((post) => {

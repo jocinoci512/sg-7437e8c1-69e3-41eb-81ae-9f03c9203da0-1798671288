@@ -47,6 +47,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     ["/glossary", "monthly", 0.8],
     ["/scam-types", "monthly", 0.8],
     ["/resources", "monthly", 0.7],
+    ["/guides/qr-code-scams", "monthly", 0.7],
     ["/faq", "monthly", 0.7],
     ["/about", "monthly", 0.7],
     ["/contact", "monthly", 0.7],
@@ -56,6 +57,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
 
   const staticPages: SitemapPage[] = staticRoutes.map(([path, changefreq, priority]) => ({
     url: `${baseUrl}${path}`,
+    ...(path === "/guides/qr-code-scams" ? { lastmod: "2026-12-31" } : {}),
     changefreq,
     priority,
   }));
