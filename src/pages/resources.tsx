@@ -10,6 +10,7 @@ import { BookOpen, ArrowRight, Calendar, User } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { SEO } from "@/components/SEO";
+import { isEditorialHold } from "@/lib/editorialHolds";
 
 type BlogPost = Pick<Tables<"blog_posts">, "id" | "title" | "slug" | "excerpt" | "category" | "author_name" | "publish_date" | "created_at" | "read_time">;
 
@@ -182,7 +183,7 @@ export const getStaticProps: GetStaticProps<ResourcesPageProps> = async () => {
 
   if (error) throw error;
 
-  const published = posts || [];
+  const published = (posts || []).filter((post) => !isEditorialHold(post.slug));
   const counts = published.reduce<Record<string, number>>((acc, post) => {
     if (post.category) acc[post.category] = (acc[post.category] || 0) + 1;
     return acc;
