@@ -596,7 +596,7 @@ Reference ID: ${newReferenceId}
                         <Alert className="bg-blue-50 border-blue-200">
                           <AlertCircle className="h-4 w-4 text-blue-600" />
                           <AlertDescription className="text-blue-800">
-                            Your contact information is kept strictly confidential and will only be used to communicate about your case.
+                            Do not include passwords, private keys, seed phrases or authentication codes. Keep your own copies of any evidence you submit.
                           </AlertDescription>
                         </Alert>
                       </div>
@@ -760,7 +760,7 @@ Reference ID: ${newReferenceId}
                         <Alert className="bg-amber-50 border-amber-200">
                           <AlertCircle className="h-4 w-4 text-amber-600" />
                           <AlertDescription className="text-amber-800">
-                            After submitting this form, we will send you instructions on how to securely upload screenshots, documents, and other evidence.
+                            Keep screenshots, transaction records and messages in a safe place. We may contact you if further information is needed. Do not send seed phrases or private keys.
                           </AlertDescription>
                         </Alert>
                       </div>
@@ -895,11 +895,10 @@ Reference ID: ${newReferenceId}
                         <strong>What happens next:</strong>
                       </p>
                       <ul className="text-left text-slate-600 space-y-2">
-                        <li>✅ You will receive a confirmation email at <strong>{formData.email}</strong></li>
-                        <li>✅ Our team will analyze your case and blockchain transactions</li>
-                        <li>✅ We will contact you with our findings and recovery options</li>
-                        <li>✅ No upfront fees - we only charge if we successfully recover your funds</li>
-                        <li>✅ Use reference ID <strong>{referenceId}</strong> in all communications</li>
+                        <li>Keep a copy of your report and reference ID.</li>
+                        <li>Contact the receiving platform and the relevant authorities directly.</li>
+                        <li>Blockchain tracing does not guarantee recovery or give investigators the ability to seize funds.</li>
+                        <li>Use reference ID <strong>{referenceId}</strong> in communications with us.</li>
                       </ul>
                     </div>
 
