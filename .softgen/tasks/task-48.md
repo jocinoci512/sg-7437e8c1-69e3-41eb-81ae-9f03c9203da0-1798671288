@@ -1,6 +1,6 @@
 ---
 title: Part 2 verification and release report
-status: in_progress
+status: done
 priority: high
 type: chore
 tags: [qa, report, release]
