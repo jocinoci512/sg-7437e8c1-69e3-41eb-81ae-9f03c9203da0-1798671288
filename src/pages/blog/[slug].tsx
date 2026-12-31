@@ -45,8 +45,8 @@ const formatDate = (value: string) =>
   new Date(value).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostProps) {
-  const url = `${siteUrl}/blog/${post.slug}`;
-  const canonical = post.canonical_url?.startsWith(`${siteUrl}/`) ? post.canonical_url : url;
+  const url = `${siteUrl}/blog/${encodeURIComponent(post.slug)}`;
+  const canonical = url;
   const description = post.seo_description || post.excerpt || post.content.replace(/<[^>]+>/g, "").substring(0, 160);
   const imagePath = post.og_image || post.featured_image;
   const image = imagePath
@@ -101,8 +101,8 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
         <meta name="twitter:title" content={post.twitter_title || post.og_title || post.seo_title || post.title} />
         <meta name="twitter:description" content={post.twitter_description || post.og_description || description} />
         <meta name="twitter:image" content={twitterImage} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
       </Head>
 
       <div className="min-h-screen bg-background">
@@ -141,10 +141,12 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
                     <dd className="mt-1 text-slate-200">{post.read_time} min</dd>
                   </div>
                 ) : null}
-                <div>
-                  <dt className="text-slate-500">Author</dt>
-                  <dd className="mt-1 text-slate-200">{post.author_name || "Cipher Trace"}</dd>
-                </div>
+                {post.author_name && (
+                  <div>
+                    <dt className="text-slate-500">Author</dt>
+                    <dd className="mt-1 text-slate-200">{post.author_name}</dd>
+                  </div>
+                )}
               </dl>
             </div>
           </section>
