@@ -67,7 +67,6 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     ["/about", "monthly", 0.7],
     ["/contact", "monthly", 0.7],
     ["/case-studies", "monthly", 0.6],
-    ["/reviews", "monthly", 0.5],
   ];
 
   const staticPages: SitemapPage[] = staticRoutes.map(([path, changefreq, priority]) => ({

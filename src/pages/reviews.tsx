@@ -1,3 +1,4 @@
+import Head from "next/head";
 import { SEO } from "@/components/SEO";
 import Link from "next/link";
 import { Shield, Heart } from "lucide-react";
@@ -11,6 +12,7 @@ export default function ReviewsPage() {
         description="Cipher Trace publishes client testimonials only with explicit, verified consent. We do not publish fabricated or unverified reviews."
         url="https://cipherstracers.com/reviews"
       />
+      <Head><meta name="robots" content="noindex, nofollow" /></Head>
 
       <main>
         <section className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-slate-900 text-white py-20">
