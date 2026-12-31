@@ -46,25 +46,25 @@ export default function TrackCase() {
       label: "Pending Review",
       color: "bg-yellow-100 text-yellow-800 border-yellow-300",
       icon: <Clock className="h-4 w-4" />,
-      description: "Your case has been received and is awaiting initial review by our forensics team."
+      description: "Your report has been received and is awaiting review."
     },
     reviewing: {
       label: "Under Review",
       color: "bg-blue-100 text-blue-800 border-blue-300",
       icon: <FileText className="h-4 w-4" />,
-      description: "Our team is actively reviewing the evidence and blockchain transactions you provided."
+      description: "The information submitted with your report is being reviewed."
     },
     investigating: {
       label: "Active Investigation",
       color: "bg-purple-100 text-purple-800 border-purple-300",
       icon: <Search className="h-4 w-4" />,
-      description: "Our blockchain forensics team is conducting a detailed investigation to trace your funds."
+      description: "Your case is marked as under investigation. This status does not mean funds have been located or recovered."
     },
     resolved: {
       label: "Resolved",
       color: "bg-green-100 text-green-800 border-green-300",
       icon: <CheckCircle className="h-4 w-4" />,
-      description: "Your case has been resolved. We've sent you a detailed report via email."
+      description: "Your case is marked resolved. Contact support if you need clarification about this status."
     },
     closed: {
       label: "Closed",
@@ -145,24 +145,24 @@ export default function TrackCase() {
   const getNextSteps = (status: CaseStatus) => {
     const steps: Record<CaseStatus, string[]> = {
       pending: [
-        "Our team will review your case within 24-48 hours",
-        "You will receive an email confirmation once review begins",
-        "Ensure you check your email (including spam folder) regularly"
+        "Keep your reference ID and copies of your submitted evidence",
+        "Secure affected accounts and report the incident to the appropriate authorities",
+        "Contact the receiving platform through its official support channel"
       ],
       reviewing: [
-        "Our forensics team is analyzing the blockchain transactions",
-        "We may contact you for additional information",
-        "Average review time: 3-5 business days"
+        "Keep transaction records, messages and screenshots available",
+        "We may contact you if further information is needed",
+        "Never send a seed phrase, private key or authentication code"
       ],
       investigating: [
-        "Advanced blockchain tracing is in progress",
-        "We're working with law enforcement and exchanges",
-        "You'll receive updates via email as progress is made"
+        "Review the timeline above for recorded status changes",
+        "Contact the relevant exchange or authorities directly if you have new evidence",
+        "Tracing cannot reverse a transaction or guarantee fund recovery"
       ],
       resolved: [
-        "Check your email for the detailed investigation report",
-        "Review the recovery options and recommendations provided",
-        "Contact us if you have questions about the findings"
+        "Review any information you have received about your case",
+        "Contact support if you have questions about the status",
+        "Do not pay anyone who guarantees recovery of your funds"
       ],
       closed: [
         "This case has been finalized",
@@ -410,18 +410,18 @@ export default function TrackCase() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-slate-600">
-                        Most cases are reviewed within 24-48 hours. Full investigations typically take 5-10 business days depending on complexity.
+                        Timeframes vary by case. A status shown here is not a promise of an outcome or a completion date.
                       </p>
                     </CardContent>
                   </Card>
 
                   <Card>
                     <CardHeader>
-                      <CardTitle className="text-lg">Will I get email updates?</CardTitle>
+                      <CardTitle className="text-lg">How can I check for updates?</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <p className="text-slate-600">
-                        Yes! We'll email you when your case status changes and send regular updates on investigation progress.
+                        Enter your reference ID above to check the current recorded status. Contact support if you have questions.
                       </p>
                     </CardContent>
                   </Card>
