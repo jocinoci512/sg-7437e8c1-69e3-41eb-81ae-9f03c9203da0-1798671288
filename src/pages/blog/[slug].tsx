@@ -255,7 +255,7 @@ export const getServerSideProps: GetServerSideProps<BlogPostProps> = async ({ pa
     .order("publish_date", { ascending: false })
     .limit(10);
 
-  const relatedPosts = (candidatePosts || [])
+  const relatedPosts: RelatedPost[] = (candidatePosts || [])
     .map((candidate) => {
       const candidateTags = (candidate.tags || []) as string[];
       const sharedTagCount = candidateTags.filter((t) => postTags.includes(t)).length;
@@ -264,10 +264,16 @@ export const getServerSideProps: GetServerSideProps<BlogPostProps> = async ({ pa
     })
     .sort((a, b) => b._score - a._score)
     .slice(0, 3)
-    .map(({ _score, tags, publish_date, ...rest }) => ({
-      ...rest,
-      published_at: publish_date,
-    })) as unknown as RelatedPost[];
+    .map((candidate) => ({
+      id: candidate.id,
+      title: candidate.title,
+      slug: candidate.slug,
+      excerpt: candidate.excerpt || "",
+      category: candidate.category || "",
+      featured_image: candidate.featured_image,
+      read_time: candidate.read_time || 5,
+      published_at: candidate.publish_date || "",
+    }));
 
   return {
     props: {

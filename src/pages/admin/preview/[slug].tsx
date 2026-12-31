@@ -11,6 +11,7 @@ import { authService } from "@/services/authService";
 import type { AdminRole } from "@/services/authService";
 import { supabase } from "@/integrations/supabase/client";
 import { PreviewArticleBody } from "@/components/admin/PreviewArticleBody";
+import type { RelatedPost } from "@/components/admin/PreviewArticleBody";
 import type { Tables } from "@/integrations/supabase/types";
 
 type BlogPost = Tables<"blog_posts">;
@@ -31,7 +32,7 @@ export default function AdminPreviewPage() {
   const [post, setPost] = useState<BlogPost | null>(null);
   const [author, setAuthor] = useState<BlogAuthor | null>(null);
   const [faqs, setFaqs] = useState<FaqItem[]>([]);
-  const [relatedPosts, setRelatedPosts] = useState<any[]>([]);
+  const [relatedPosts, setRelatedPosts] = useState<RelatedPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 

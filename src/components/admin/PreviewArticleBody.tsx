@@ -9,7 +9,7 @@ type BlogPost = Tables<"blog_posts">;
 type BlogAuthor = Tables<"blog_authors">;
 type FaqItem = Tables<"faq_items">;
 
-interface RelatedPost {
+export interface RelatedPost {
   id: string;
   title: string;
   slug: string;
