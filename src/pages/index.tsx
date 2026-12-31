@@ -9,7 +9,6 @@ import ServicesOverview from "@/components/home/ServicesOverview";
 import HowWeHelp from "@/components/home/HowWeHelp";
 import BlogPreview, { type PreviewArticle } from "@/components/home/BlogPreview";
 import { ScamAlertFeed, type ScamAlert } from "@/components/home/ScamAlertFeed";
-import { CONTACT_INFO } from "@/lib/contactConfig";
 import { supabase } from "@/integrations/supabase/client";
 import { isEditorialHold } from "@/lib/editorialHolds";
 

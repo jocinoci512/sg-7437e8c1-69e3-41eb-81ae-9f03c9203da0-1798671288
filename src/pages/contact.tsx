@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { Mail, MessageSquare, Send, Twitter, ExternalLink, AlertOctagon, Phone, MessageCircle, Smartphone, Loader2 } from "lucide-react";
+import { Mail, MessageSquare, Send, Twitter, ExternalLink, AlertOctagon, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
@@ -246,32 +246,9 @@ Submitted: ${new Date().toLocaleString()}
           {/* Quick Contact Banner */}
           <section className="py-8 bg-gradient-to-r from-green-600 to-green-700">
             <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div className="text-white text-center md:text-left">
-                  <h2 className="text-2xl md:text-3xl font-bold mb-2">Contact options</h2>
-                  <p className="text-green-100 text-lg">Use an independently verified contact method before sharing case details.</p>
-                  <p className="text-white font-mono font-bold text-xl mt-2">{displayPhone}</p>
-                </div>
-                <div className="flex flex-wrap justify-center gap-3">
-                  <Button asChild size="lg" className="bg-white text-green-700 hover:bg-green-50 min-w-[140px]">
-                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                      <MessageCircle className="mr-2 h-5 w-5" />
-                      WhatsApp
-                    </a>
-                  </Button>
-                  <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10 min-w-[140px]">
-                    <a href={smsUrl}>
-                      <Smartphone className="mr-2 h-5 w-5" />
-                      iMessage/SMS
-                    </a>
-                  </Button>
-                  <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10 min-w-[140px]">
-                    <a href={telUrl}>
-                      <Phone className="mr-2 h-5 w-5" />
-                      Call Now
-                    </a>
-                  </Button>
-                </div>
+              <div className="text-center text-white">
+                <h2 className="text-2xl md:text-3xl font-bold mb-2">Contact and reporting</h2>
+                <p className="text-green-100 text-lg">Use the form below for general inquiries. For suspected fraud, use the official reporting links below. Never share account secrets.</p>
               </div>
             </div>
           </section>
@@ -411,60 +388,11 @@ Submitted: ${new Date().toLocaleString()}
                 <div className="space-y-8">
                   {/* Quick Contact Card */}
                   <Card className="shadow-lg border-green-200 bg-gradient-to-br from-green-50 to-white">
-                    <CardHeader className="border-b bg-green-50/50">
-                      <CardTitle className="text-2xl flex items-center text-green-700">
-                        <Phone className="h-7 w-7 mr-2" />
-                        Quick Contact
-                      </CardTitle>
-                      <CardDescription className="text-green-600">
-                        Connect with us instantly through your preferred channel
-                      </CardDescription>
+                    <CardHeader>
+                      <CardTitle className="text-2xl text-green-700">Before you send a message</CardTitle>
                     </CardHeader>
-                    <CardContent className="pt-6">
-                      <div className="text-center mb-6">
-                        <p className="text-sm font-medium text-slate-600 mb-2">Phone contact</p>
-                        <a href={telUrl} className="text-3xl font-bold text-green-700 hover:text-green-800 font-mono">
-                          {displayPhone}
-                        </a>
-                      </div>
-                      
-                      <div className="grid grid-cols-1 gap-3">
-                        <Button asChild size="lg" className="bg-green-600 hover:bg-green-700 w-full h-16 text-lg">
-                          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                            <MessageCircle className="mr-3 h-6 w-6" />
-                            <div className="text-left flex-1">
-                              <div className="font-semibold">WhatsApp Chat</div>
-                              <div className="text-xs text-green-100">Message through WhatsApp</div>
-                            </div>
-                          </a>
-                        </Button>
-                        
-                        <Button asChild size="lg" variant="outline" className="border-green-600 text-green-700 hover:bg-green-50 w-full h-16 text-lg">
-                          <a href={smsUrl}>
-                            <Smartphone className="mr-3 h-6 w-6" />
-                            <div className="text-left flex-1">
-                              <div className="font-semibold">iMessage / SMS</div>
-                              <div className="text-xs text-slate-500">Text message support</div>
-                            </div>
-                          </a>
-                        </Button>
-                        
-                        <Button asChild size="lg" variant="outline" className="border-green-600 text-green-700 hover:bg-green-50 w-full h-16 text-lg">
-                          <a href={telUrl}>
-                            <Phone className="mr-3 h-6 w-6" />
-                            <div className="text-left flex-1">
-                              <div className="font-semibold">Direct Phone Call</div>
-                              <div className="text-xs text-slate-500">Speak with our team</div>
-                            </div>
-                          </a>
-                        </Button>
-                      </div>
-
-                      <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                        <p className="text-sm text-slate-700">
-                          Response times vary. For urgent account protection, contact your bank or payment provider directly using its official number.
-                        </p>
-                      </div>
+                    <CardContent>
+                      <p className="text-slate-700">Do not include passwords, private keys, recovery phrases or one-time codes. For urgent account protection, contact your bank or payment provider using its official contact details.</p>
                     </CardContent>
                   </Card>
 
