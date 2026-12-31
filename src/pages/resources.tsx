@@ -58,7 +58,7 @@ export default function ResourcesPage({ latestPosts, topics }: ResourcesPageProp
               <div className="text-center mb-12">
                 <h2 className="text-3xl font-bold text-slate-900 mb-4">Latest Articles & Insights</h2>
                 <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                  Stay informed with expert analysis on cryptocurrency security, compliance, and fraud prevention from our investigation team.
+                  Read practical guides to spotting scams, protecting accounts and finding official reporting channels.
                 </p>
               </div>
 
