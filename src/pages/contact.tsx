@@ -238,7 +238,7 @@ Submitted: ${new Date().toLocaleString()}
                 Get in Touch
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                We&apos;re here to help with your cryptocurrency intelligence and security needs. Reach out to our team for support or inquiries.
+                Ask about transaction records and evidence organisation. Never send passwords, private keys, wallet recovery phrases or one-time codes.
               </p>
             </div>
           </section>
@@ -248,8 +248,8 @@ Submitted: ${new Date().toLocaleString()}
             <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
               <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="text-white text-center md:text-left">
-                  <h2 className="text-2xl md:text-3xl font-bold mb-2">Need Immediate Assistance?</h2>
-                  <p className="text-green-100 text-lg">Connect with us instantly via phone, WhatsApp, or message</p>
+                  <h2 className="text-2xl md:text-3xl font-bold mb-2">Contact options</h2>
+                  <p className="text-green-100 text-lg">Use an independently verified contact method before sharing case details.</p>
                   <p className="text-white font-mono font-bold text-xl mt-2">{displayPhone}</p>
                 </div>
                 <div className="flex flex-wrap justify-center gap-3">
@@ -288,7 +288,7 @@ Submitted: ${new Date().toLocaleString()}
                       Send Us a Message
                     </CardTitle>
                     <CardDescription>
-                      Fill out the form below, and we will get back to you as soon as possible.
+                      Fill out the form below. Do not include passwords, private keys, recovery phrases or one-time codes.
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -422,7 +422,7 @@ Submitted: ${new Date().toLocaleString()}
                     </CardHeader>
                     <CardContent className="pt-6">
                       <div className="text-center mb-6">
-                        <p className="text-sm font-medium text-slate-600 mb-2">24/7 Support Line</p>
+                        <p className="text-sm font-medium text-slate-600 mb-2">Phone contact</p>
                         <a href={telUrl} className="text-3xl font-bold text-green-700 hover:text-green-800 font-mono">
                           {displayPhone}
                         </a>
@@ -434,7 +434,7 @@ Submitted: ${new Date().toLocaleString()}
                             <MessageCircle className="mr-3 h-6 w-6" />
                             <div className="text-left flex-1">
                               <div className="font-semibold">WhatsApp Chat</div>
-                              <div className="text-xs text-green-100">Instant messaging support</div>
+                              <div className="text-xs text-green-100">Message through WhatsApp</div>
                             </div>
                           </a>
                         </Button>
@@ -462,7 +462,7 @@ Submitted: ${new Date().toLocaleString()}
 
                       <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
                         <p className="text-sm text-slate-700">
-                          <strong>Response Time:</strong> We typically respond within 1-2 hours during business hours (9 AM - 6 PM EST) and within 24 hours outside business hours.
+                          Response times vary. For urgent account protection, contact your bank or payment provider directly using its official number.
                         </p>
                       </div>
                     </CardContent>
@@ -513,18 +513,18 @@ Submitted: ${new Date().toLocaleString()}
                       </p>
                       <div className="space-y-2">
                         <Button variant="outline" className="w-full border-red-500 text-red-600 hover:bg-red-50" asChild>
-                          <Link href="https://www.ic3.gov" target="_blank" rel="noopener noreferrer">
-                            Report to IC3.gov (USA) <ExternalLink className="ml-2 h-4 w-4" />
+                          <Link href="https://complaint.ic3.gov/" target="_blank" rel="noopener noreferrer">
+                            Report to IC3 (USA) <ExternalLink className="ml-2 h-4 w-4" />
                           </Link>
                         </Button>
                         <Button variant="outline" className="w-full border-red-500 text-red-600 hover:bg-red-50" asChild>
-                          <Link href="https://www.actionfraud.police.uk" target="_blank" rel="noopener noreferrer">
-                            Report to ActionFraud (UK) <ExternalLink className="ml-2 h-4 w-4" />
+                          <Link href="https://www.reportfraud.police.uk/reporting-a-fraud/" target="_blank" rel="noopener noreferrer">
+                            Report Fraud (England, Wales and Northern Ireland) <ExternalLink className="ml-2 h-4 w-4" />
                           </Link>
                         </Button>
                       </div>
                        <p className="text-xs text-slate-500 mt-3">
-                        Note: Cipher Trace provides intelligence tools but does not directly handle individual scam recovery cases. Reporting to authorities is a crucial first step.
+                        For Scotland, contact Police Scotland through its official channels. Report directly to the appropriate authority; a transaction trace does not guarantee recovery.
                       </p>
                     </CardContent>
                   </Card>
