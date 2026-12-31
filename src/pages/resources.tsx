@@ -10,21 +10,22 @@ import { BookOpen, ArrowRight, Calendar, User } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 
-type BlogPost = Tables<"blog_posts">;
+type BlogPost = Pick<Tables<"blog_posts">, "id" | "title" | "slug" | "excerpt" | "category" | "author_name" | "publish_date" | "created_at" | "read_time">;
 
 interface ResourcesPageProps {
   latestPosts: BlogPost[];
+  topics: { name: string; count: number }[];
 }
 
-export default function ResourcesPage({ latestPosts }: ResourcesPageProps) {
+export default function ResourcesPage({ latestPosts, topics }: ResourcesPageProps) {
   return (
     <>
       <Head>
-        <title>Cipher Trace Resources | Crypto Security Blog & Knowledge Center</title>
-        <meta name="description" content="Access Cipher Trace's comprehensive knowledge center with expert articles on cryptocurrency recovery, blockchain investigation, digital forensics, and fraud prevention." />
+        <title>Fraud Prevention & Crypto Safety Resources | Cipher Trace</title>
+        <meta name="description" content="Browse practical guides about online scam warning signs, cryptocurrency wallet safety, evidence preservation and official fraud reporting." />
         <meta name="keywords" content="crypto blog, blockchain security, cryptocurrency recovery, digital forensics, cybersecurity articles, scam prevention" />
-        <meta property="og:title" content="Cipher Trace Resources | Knowledge Center" />
-        <meta property="og:description" content="Expert insights on crypto security, blockchain investigation, and fraud prevention." />
+        <meta property="og:title" content="Fraud Prevention & Crypto Safety Resources | Cipher Trace" />
+        <meta property="og:description" content="Explore practical guidance on spotting scams, securing accounts and reporting suspected fraud." />
         <link rel="canonical" href="https://cipherstracers.com/resources" />
         
         {/* PERFORMANCE: Prefetch critical pages */}
@@ -47,7 +48,7 @@ export default function ResourcesPage({ latestPosts }: ResourcesPageProps) {
                 Knowledge is Power in Crypto Security
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                Expert insights on cryptocurrency recovery, blockchain investigation, digital forensics, and fraud prevention
+                Practical guides on cryptocurrency safety, fraud prevention and reporting suspected scams
               </p>
             </div>
           </section>
@@ -94,7 +95,7 @@ export default function ResourcesPage({ latestPosts }: ResourcesPageProps) {
                     </CardHeader>
                     <CardContent className="flex-grow">
                       <p className="text-slate-600 text-sm mb-4 line-clamp-3">
-                        {post.excerpt || post.content.substring(0, 150)}
+                        {post.excerpt || "Read this guide for practical safety information."}
                       </p>
                       <Button variant="link" asChild className="p-0 h-auto text-blue-600 hover:text-blue-700">
                         <Link href={`/blog/${post.slug}`}>
@@ -120,28 +121,21 @@ export default function ResourcesPage({ latestPosts }: ResourcesPageProps) {
               <div className="text-center mb-12">
                 <h2 className="text-3xl font-bold text-slate-900 mb-4">Explore Topics</h2>
                 <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                  Browse our comprehensive knowledge center organized by topic
+                  Browse guides by topic
                 </p>
               </div>
 
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[
-                  { name: "Cryptocurrency Recovery", count: "8 articles", href: "/blog?category=Cryptocurrency+Recovery" },
-                  { name: "Blockchain Investigation", count: "4 articles", href: "/blog?category=Blockchain+Investigation" },
-                  { name: "Digital Forensics", count: "3 articles", href: "/blog?category=Digital+Forensics" },
-                  { name: "Cybersecurity", count: "2 articles", href: "/blog?category=Cybersecurity" },
-                  { name: "Incident Response", count: "2 articles", href: "/blog?category=Incident+Response" },
-                  { name: "Fraud Prevention", count: "5 articles", href: "/blog" },
-                ].map((topic) => (
+                {topics.map((topic) => (
                   <Link
                     key={topic.name}
-                    href={topic.href}
+                    href={`/blog?category=${encodeURIComponent(topic.name)}`}
                     className="p-6 bg-white border border-slate-200 rounded-lg hover:border-blue-600 hover:shadow-md transition-all group"
                   >
                     <h3 className="font-semibold text-slate-900 mb-2 group-hover:text-blue-600">
                       {topic.name}
                     </h3>
-                    <p className="text-sm text-slate-600">{topic.count}</p>
+                    <p className="text-sm text-slate-600">{topic.count} {topic.count === 1 ? "article" : "articles"}</p>
                   </Link>
                 ))}
               </div>
@@ -174,19 +168,25 @@ export default function ResourcesPage({ latestPosts }: ResourcesPageProps) {
 }
 
 // PERFORMANCE: Use ISR instead of SSR - 100x faster
-export const getStaticProps: GetStaticProps = async () => {
-  // PERFORMANCE: Select only needed fields (60% less data transfer)
-  const { data: latestPosts } = await supabase
+export const getStaticProps: GetStaticProps<ResourcesPageProps> = async () => {
+  const { data: posts, error } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, excerpt, content, category, author_name, publish_date, created_at, read_time")
+    .select("id, title, slug, excerpt, category, author_name, publish_date, created_at, read_time")
     .eq("status", "published")
-    .order("publish_date", { ascending: false })
-    .limit(9);
+    .order("publish_date", { ascending: false });
 
+  if (error) throw error;
+
+  const published = posts || [];
+  const counts = published.reduce<Record<string, number>>((acc, post) => {
+    if (post.category) acc[post.category] = (acc[post.category] || 0) + 1;
+    return acc;
+  }, {});
   return {
     props: {
-      latestPosts: latestPosts || [],
+      latestPosts: published.slice(0, 9),
+      topics: Object.entries(counts).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count),
     },
-    revalidate: 3600, // Regenerate every hour (ISR)
+    revalidate: 3600,
   };
 };
