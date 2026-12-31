@@ -1,4 +1,3 @@
-import Head from "next/head";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -70,17 +69,6 @@ export default function ServicesPage() {
 
   return (
     <>
-      <Head>
-        <title>Cipher Trace Services | AML, Forensics, Threat Intelligence</title>
-        <meta name="description" content="Explore Cipher Trace's comprehensive suite of services: Cryptocurrency AML Compliance (Sentry, Traveler), Blockchain Forensics (Inspector), Threat Intelligence (Armada), De-Anonymization, and Ransomware Detection." />
-        <meta name="keywords" content="Cipher Trace services, AML Sentry, Traveler FATF, Blockchain Inspector, Armada threat intelligence, crypto de-anonymization, ransomware detection" />
-        <meta property="og:title" content="Cipher Trace Services | Advanced Blockchain Security Solutions" />
-        <meta property="og:description" content="Empowering businesses and individuals with cutting-edge tools for crypto AML, forensics, and threat intelligence." />
-        <meta property="og:url" content="https://cipherstracers.com/services" />
-        <meta property="og:site_name" content="Cipher Trace" />
-        <link rel="canonical" href="https://cipherstracers.com/services" />
-      </Head>
-
       <SEO
         title="Blockchain Investigation & Compliance Support | Cipher Trace"
         description="Explore blockchain transaction tracing, evidence organisation and compliance research support for individuals and businesses."

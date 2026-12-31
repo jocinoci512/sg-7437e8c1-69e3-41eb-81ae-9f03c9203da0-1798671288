@@ -24,13 +24,6 @@ export default function Document() {
         {/* SEO & Security - Enhanced for better Google indexing */}
         <meta name="author" content="Cipher Trace" />
         <meta name="language" content="English" />
-        
-        {/* Open Graph defaults */}
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Cipher Trace" />
-        
-        {/* Twitter Card defaults */}
-        <meta name="twitter:card" content="summary_large_image" />
       </Head>
       <body className="antialiased">
         <Main />

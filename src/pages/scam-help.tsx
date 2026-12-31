@@ -80,8 +80,11 @@ export default function ScamHelpPage({ newsSources, officialSources }: ScamHelpP
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
         <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content="https://cipherstracers.com/generated/report-crypto-fraud.png" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content="https://cipherstracers.com/generated/report-crypto-fraud.png" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }} />
       </Head>
 

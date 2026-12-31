@@ -11,7 +11,7 @@ position: 37
 ## Notes
 Audit existing public pages and shared SEO component. Fix missing or contradictory title, description, canonical, Open Graph and Twitter metadata, including valid social images. Keep private routes noindex and avoid unsupported claims or redundant changes.
 ## Checklist
-- [ ] Audit public page metadata and available social imagery.
+- [x] Audit public page metadata and available social imagery.
 - [ ] Fix confirmed metadata gaps on public pages using existing design and images.
 - [ ] Validate rendered tags and project checks.
 ## Acceptance

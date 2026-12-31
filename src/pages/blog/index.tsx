@@ -56,6 +56,12 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
         <meta name="description" content="Practical guides to spotting online fraud, protecting crypto wallets, preserving evidence and reporting scams to the appropriate authorities." />
         <meta property="og:title" content="Scam Prevention & Cryptocurrency Safety Guides | Cipher Trace" />
         <meta property="og:description" content="Learn to identify scams, safeguard accounts and preserve evidence with practical consumer-protection guides." />
+        <meta property="og:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
+        <meta property="og:url" content="https://cipherstracers.com/blog" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Scam Prevention & Cryptocurrency Safety Guides | Cipher Trace" />
+        <meta name="twitter:description" content="Learn to identify scams, safeguard accounts and preserve evidence with practical consumer-protection guides." />
+        <meta name="twitter:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
         <link rel="canonical" href="https://cipherstracers.com/blog" />
         
         {/* PERFORMANCE: Prefetch critical pages */}
