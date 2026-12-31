@@ -11,7 +11,7 @@ position: 46
 ## Notes
 Review the 15 held articles and the two existing Bitcoin ATM and older-relative drafts in Supabase. Never duplicate them or invent author attribution. Use only authorized synthetic test records; do not change customer data. Publication requires factual, image-rights, and technical verification. Keep holds until each article passes.
 ## Checklist
-- [ ] Inspect schema and current published/draft records without exposing private data.
+- [x] Inspect schema and current published/draft records without exposing private data.
 - [ ] Record specific factual, link, heading, image, and metadata findings for the 15 holds and two drafts.
 - [ ] Correct verified content safely, test private preview and public eligibility, and publish only if every required check passes.
 ## Acceptance
