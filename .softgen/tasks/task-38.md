@@ -1,6 +1,6 @@
 ---
 title: Blog post social and search metadata
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [seo, blog, social]
