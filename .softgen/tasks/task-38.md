@@ -1,6 +1,6 @@
 ---
 title: Blog post social and search metadata
-status: todo
+status: in_progress
 priority: high
 type: feature
 tags: [seo, blog, social]
@@ -11,7 +11,7 @@ position: 38
 ## Notes
 Audit the existing Supabase-powered published post page and shared SEO metadata for correctness, canonical safety, image fallbacks and social previews. Drafts must remain private and noindex.
 ## Checklist
-- [ ] Inspect published post SEO rendering and schema-backed fields.
+- [x] Inspect published post SEO rendering and schema-backed fields.
 - [ ] Fix confirmed gaps in metadata and image fallback handling.
 - [ ] Validate rendered tags, missing-post behavior and project checks.
 ## Acceptance
