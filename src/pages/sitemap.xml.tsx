@@ -6,7 +6,7 @@ const baseUrl = "https://cipherstracers.com";
 
 interface SitemapPage {
   url: string;
-  lastmod: string;
+  lastmod?: string;
   changefreq: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority: number;
 }
@@ -22,7 +22,7 @@ ${pages
   .map((page) => {
     return `  <url>
     <loc>${page.url}</loc>
-    <lastmod>${page.lastmod}</lastmod>
+    ${page.lastmod ? `<lastmod>${page.lastmod}</lastmod>` : ""}
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`;
@@ -59,7 +59,6 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
 
   const staticPages: SitemapPage[] = staticRoutes.map(([path, changefreq, priority]) => ({
     url: `${baseUrl}${path}`,
-    lastmod: staticLastmod,
     changefreq,
     priority,
   }));
@@ -73,14 +72,13 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
 
   const blogPages: SitemapPage[] = (blogPosts || []).map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastmod: post.updated_at || post.publish_date || currentDate,
+    lastmod: post.updated_at || post.publish_date || undefined,
     changefreq: "monthly" as const,
     priority: 0.7,
   }));
 
   const scamTypePages: SitemapPage[] = scamTypes.map((scam) => ({
     url: `${baseUrl}/scam-types/${scam.slug}`,
-    lastmod: staticLastmod,
     changefreq: "monthly" as const,
     priority: 0.8,
   }));
