@@ -155,7 +155,7 @@ Submitted: ${new Date().toLocaleString()}
           subject: "Confirmation: Your Message to Cipher Trace",
           from_name: "Cipher Trace Support",
           email: "support@cipherstracers.com",
-          message: `Dear ${name},\n\nThank you for contacting Cipher Trace. We have received your message and will respond within 24-48 hours.\n\nYour message details:\nSubject: ${subject}\n\nOur team is reviewing your inquiry and will get back to you at ${email} as soon as possible.\n\nBest regards,\nCipher Trace Team\nsupport@cipherstracers.com`,
+          message: `Dear ${name},\n\nThank you for contacting Cipher Trace. We have received your message.\n\nYour message details:\nSubject: ${subject}\n\nWe will review your inquiry. For urgent account protection, contact your payment provider using its official contact details.\n\nBest regards,\nCipher Trace Team\nsupport@cipherstracers.com`,
           to_email: email
         }),
       });
@@ -189,7 +189,7 @@ Submitted: ${new Date().toLocaleString()}
       
       toast({
         title: "Success!",
-        description: "Your message has been sent successfully. We'll respond within 24-48 hours.",
+        description: "Your message has been sent successfully.",
         variant: "default"
       });
 
@@ -302,7 +302,7 @@ Submitted: ${new Date().toLocaleString()}
                       <Alert className="mb-4 border-green-200 bg-green-50">
                         <CheckCircle2 className="h-4 w-4 text-green-600" />
                         <AlertDescription className="text-green-800">
-                          Thank you! Your message has been sent successfully. We will respond within 24-48 hours.
+                          Thank you! Your message has been sent.
                         </AlertDescription>
                       </Alert>
                     )}

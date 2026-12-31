@@ -50,21 +50,8 @@ export default function HomePage({ latestArticles, latestAlerts }: HomePageProps
     "name": "Cipher Trace",
     "url": "https://cipherstracers.com",
     "logo": "https://cipherstracers.com/favicon.ico",
-    "description": "Blockchain tracing and crypto scam reporting support. Cipher Trace helps people and businesses organise evidence, map where funds moved, and prepare reports for exchanges and authorities.",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": CONTACT_INFO.phoneE164,
-      "contactType": "Customer Service",
-      "email": "support@cipherstracers.com",
-      "availableLanguage": ["English"]
-    },
-    "areaServed": "Worldwide",
-    "serviceType": [
-      "Blockchain Transaction Tracing",
-      "Crypto Scam Reporting Support",
-      "Fraud Investigation",
-      "Compliance Research"
-    ]
+    "description": "Educational guidance on scam warning signs, blockchain transaction records and preserving evidence for reports.",
+    "areaServed": "Worldwide"
   };
 
   return (
