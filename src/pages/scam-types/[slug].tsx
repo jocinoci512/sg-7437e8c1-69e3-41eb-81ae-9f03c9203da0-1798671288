@@ -70,6 +70,12 @@ export default function ScamTypePage({ scam, related }: ScamTypePageProps) {
         <meta property="og:description" content={description} />
         <meta property="og:url" content={url} />
         <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Cipher Trace" />
+        <meta property="og:image" content={`${SITE}/generated/report-crypto-fraud.png`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={`${SITE}/generated/report-crypto-fraud.png`} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </Head>
 

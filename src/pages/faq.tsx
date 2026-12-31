@@ -1,5 +1,6 @@
 import { GetStaticProps } from "next";
 import Head from "next/head";
+import { SEO } from "@/components/SEO";
 import Link from "next/link";
 import { useState } from "react";
 import Header from "@/components/layout/Header";
@@ -39,24 +40,13 @@ export default function FAQPage({ faqs, categories }: FAQPageProps) {
 
   return (
     <>
+      <SEO
+        title="Crypto Scam &amp; Blockchain Tracing FAQ | Cipher Trace"
+        description="Answers to common questions about scam reporting, blockchain tracing, preserving evidence and cryptocurrency safety. Tracing does not guarantee recovery."
+        url="https://cipherstracers.com/faq"
+        image="/generated/report-crypto-fraud.png"
+      />
       <Head>
-        <title>Frequently Asked Questions | Cipher Trace Crypto Recovery & Investigation</title>
-        <meta
-          name="description"
-          content="Get answers to common questions about cryptocurrency recovery, blockchain forensics, scam investigation, AML compliance, and digital asset tracing with Cipher Trace."
-        />
-        <meta
-          name="keywords"
-          content="crypto recovery FAQ, blockchain forensics questions, cryptocurrency investigation, scam recovery help, AML compliance answers"
-        />
-        <meta property="og:title" content="Cipher Trace FAQ | Crypto Recovery Questions Answered" />
-        <meta
-          property="og:description"
-          content="Expert answers to cryptocurrency recovery, blockchain investigation, and fraud prevention questions."
-        />
-        <link rel="canonical" href="https://cipherstracers.com/faq" />
-
-        {/* PERFORMANCE: Prefetch critical pages */}
         <link rel="prefetch" href="/contact" />
         <link rel="prefetch" href="/report-scam" />
       </Head>

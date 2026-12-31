@@ -402,6 +402,11 @@ Reference ID: ${newReferenceId}
         <meta property="og:url" content="https://cipherstracers.com/report-scam" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Cipher Trace" />
+        <meta property="og:image" content="https://cipherstracers.com/generated/report-crypto-fraud.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Report a Crypto Scam | Cipher Trace" />
+        <meta name="twitter:description" content="Document a suspected crypto scam and learn what evidence to preserve. Blockchain tracing cannot guarantee recovery." />
+        <meta name="twitter:image" content="https://cipherstracers.com/generated/report-crypto-fraud.png" />
         <link rel="canonical" href="https://cipherstracers.com/report-scam" />
       </Head>
 

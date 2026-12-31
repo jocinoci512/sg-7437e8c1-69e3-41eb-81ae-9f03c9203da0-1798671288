@@ -15,6 +15,7 @@ import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { CONTACT_INFO, getWhatsAppUrl, getSmsUrl, getTelUrl } from "@/lib/contactConfig";
+import { SEO } from "@/components/SEO";
 
 export default function ContactPage() {
   const { toast } = useToast();
@@ -219,16 +220,12 @@ Submitted: ${new Date().toLocaleString()}
 
   return (
     <>
-      <Head>
-        <title>Contact Cipher Trace | Get in Touch for Crypto Security Solutions</title>
-        <meta name="description" content="Contact Cipher Trace for inquiries about our blockchain analytics, AML compliance, and crypto security services. Report scams and connect with our team." />
-        <meta name="keywords" content="contact Cipher Trace, crypto security support, blockchain analytics inquiry, report crypto scam, Cipher Trace email" />
-        <meta property="og:title" content="Contact Cipher Trace | Secure Your Crypto Future" />
-        <meta property="og:description" content="Reach out to our team for expert solutions in cryptocurrency intelligence and security." />
-        <meta property="og:url" content="https://cipherstracers.com/contact" />
-        <meta property="og:site_name" content="Cipher Trace" />
-        <link rel="canonical" href="https://cipherstracers.com/contact" />
-      </Head>
+      <SEO
+        title="Contact Cipher Trace | Blockchain Investigation Inquiries"
+        description="Contact Cipher Trace about blockchain transaction tracing, fraud evidence organisation or compliance research support."
+        url="https://cipherstracers.com/contact"
+        image="/generated/blockchain-investigation.png"
+      />
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
         <Header />
