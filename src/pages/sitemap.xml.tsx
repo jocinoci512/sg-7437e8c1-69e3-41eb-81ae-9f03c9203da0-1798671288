@@ -91,8 +91,8 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const sitemap = generateSiteMap(allPages);
 
   // Set response headers for caching and content type
-  res.setHeader("Content-Type", "text/xml; charset=utf-8");
-  res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+  res.setHeader("Content-Type", "application/xml; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store, max-age=0");
 
   // Send the XML to the browser
   res.write(sitemap);
