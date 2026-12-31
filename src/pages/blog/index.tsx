@@ -11,14 +11,14 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
-import { Search, Calendar, User, ArrowRight, BookOpen } from "lucide-react";
+import { Search, Calendar, ArrowRight, BookOpen } from "lucide-react";
 import { ImageWithShimmer } from "@/components/ui/image-with-shimmer";
 import { isEditorialHold } from "@/lib/editorialHolds";
 
 type BlogPost = Tables<"blog_posts">;
 
 interface BlogIndexProps {
-  posts: Pick<BlogPost, "id" | "title" | "slug" | "excerpt" | "category" | "author_name" | "publish_date" | "created_at" | "read_time" | "featured_image" | "featured_image_alt">[];
+  posts: Pick<BlogPost, "id" | "title" | "slug" | "excerpt" | "category" | "publish_date" | "created_at" | "read_time" | "featured_image" | "featured_image_alt">[];
   categories: string[];
 }
 
@@ -247,12 +247,6 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
                               day: "numeric",
                             })}
                           </span>
-                          {post.author_name && (
-                            <span className="flex items-center gap-1">
-                              <User className="h-3 w-3" />
-                              {post.author_name}
-                            </span>
-                          )}
                           {post.read_time && <span>{post.read_time} min</span>}
                         </CardDescription>
                       </CardHeader>
@@ -303,7 +297,7 @@ export const getStaticProps: GetStaticProps = async () => {
   // PERFORMANCE: Select only needed fields INCLUDING featured_image for image display
   const { data: posts, error } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, excerpt, category, author_name, publish_date, created_at, read_time, featured_image, featured_image_alt")
+    .select("id, title, slug, excerpt, category, publish_date, created_at, read_time, featured_image, featured_image_alt")
     .eq("status", "published")
     .order("publish_date", { ascending: false });
 
