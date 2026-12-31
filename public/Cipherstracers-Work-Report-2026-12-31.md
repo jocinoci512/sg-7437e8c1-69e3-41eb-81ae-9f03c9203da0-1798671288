@@ -88,7 +88,7 @@ No search volumes, difficulty scores or trend claims were invented; that data ne
 
 **Database:** no schema, policy or content changes were made in this session.
 
-**Recent commits:** `492f2f4` (document flagged claims in report), `493363c` (article noindex/canonical), `5cf5c05` (remove unverified attribution), `1b6a464` (validate and verify canonicals), `44e2b14` (research map and route validation).
+**Recent commits:** `3e03fea` (update commit reference in report), `492f2f4` (document flagged claims in report), `493363c` (article noindex/canonical), `5cf5c05` (remove unverified attribution), `1b6a464` (validate and verify canonicals).
 
 ---
 
