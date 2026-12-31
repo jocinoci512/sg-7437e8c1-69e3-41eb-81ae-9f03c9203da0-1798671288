@@ -21,8 +21,8 @@ Fabricated bylines (Sarah Johnson, Dr. Michael Chen, David Martinez, CipherTrace
 - [ ] Resolve preview environment configuration and verify production build.
 - [ ] Complete remaining Part 2 keyword research, original content, imagery, and internal linking.
 - [ ] Verify dashboard-saved SEO settings are reflected on public pages.
-- [ ] Run site-wide broken link, missing image, metadata, security, and mobile responsiveness checks. — ran scripts/check-urls.mjs against external reference links; 2 timeouts/403s on sites.fbi.gov and uspis.gov (likely bot-blocking, not broken), 2 redirected FTC URLs updated to their current path.
-- [ ] Move internal reports to private delivery and remove public copies.
+- [ ] Run site-wide broken link, missing image, metadata, security, and mobile responsiveness checks.
+- [x] Move internal reports to private delivery and remove public copies — moved to internal-reports/ (outside public/, not served by Next.js); public/ copies no longer exist.
 - [ ] Verify final GitHub commit, Vercel deployment, live sitemap, and indexing eligibility; report only verified state.
 
 ## Acceptance
