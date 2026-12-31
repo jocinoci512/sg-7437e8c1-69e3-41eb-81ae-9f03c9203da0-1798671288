@@ -30,6 +30,8 @@ export default function ResourcesPage({ latestPosts, topics }: ResourcesPageProp
         {/* PERFORMANCE: Prefetch critical pages */}
         <link rel="prefetch" href="/blog" />
         <link rel="prefetch" href="/contact" />
+        <meta property="og:image" content="https://cipherstracers.com/safety-card.webp" />
+        <meta property="og:image:alt" content="Pause payments, verify independently, save records and report fraud" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
@@ -50,6 +52,16 @@ export default function ResourcesPage({ latestPosts, topics }: ResourcesPageProp
                 Practical guides on cryptocurrency safety, fraud prevention and reporting suspected scams
               </p>
             </div>
+          </section>
+          <section id="official-reporting" aria-labelledby="reporting-title" className="mx-auto max-w-5xl px-6 py-12 scroll-mt-24">
+            <h2 id="reporting-title" className="text-3xl font-bold">Report fraud directly</h2>
+            <p className="my-4">If money moved, contact your provider through its official app or the number on your card now. Ask whether the payment can be stopped. You do not need to hire a private service to file a report.</p>
+            <ul className="space-y-3 list-disc pl-5">
+              <li>United States — <a className="underline" href="https://complaint.ic3.gov/">FBI Internet Crime Complaint Center</a> and <a className="underline" href="https://consumer.ftc.gov/articles/what-do-if-you-were-scammed">FTC steps by payment type</a></li>
+              <li>England, Wales and Northern Ireland — <a className="underline" href="https://www.reportfraud.police.uk/reporting-a-fraud/">Report Fraud</a></li>
+              <li>Australia — <a className="underline" href="https://www.cyber.gov.au/submit-a-report">Australian Cyber Security Centre reporting options</a></li>
+            </ul>
+            <p className="mt-4">Elsewhere, use your local police or national cybercrime reporting service. Keep original messages, timestamps, receipts and transaction IDs. Never provide a recovery phrase or one-time sign-in code.</p>
           </section>
 
           {/* Latest Articles */}

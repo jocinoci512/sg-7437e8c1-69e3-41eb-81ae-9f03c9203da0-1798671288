@@ -20,7 +20,7 @@ const steps = [
   {
     number: "04",
     title: "Prepare a report",
-    description: "Findings are organised into a written summary you can share with exchanges and authorities such as IC3 (US) or Action Fraud (UK)."
+    description: "Findings are organised into a written summary you can share with exchanges and authorities such as IC3 (US) or Report Fraud (England, Wales and Northern Ireland)."
   }
 ];
 

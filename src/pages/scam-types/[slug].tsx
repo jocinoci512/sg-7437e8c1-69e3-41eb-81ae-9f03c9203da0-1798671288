@@ -71,6 +71,8 @@ export default function ScamTypePage({ scam, related }: ScamTypePageProps) {
         <meta property="og:url" content={url} />
         <meta property="og:type" content="article" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        <meta property="og:image" content="https://cipherstracers.com/safety-card.webp" />
+        <meta property="og:image:alt" content="Pause payments, verify independently, save records and report fraud" />
       </Head>
 
       <div className="min-h-screen bg-background">

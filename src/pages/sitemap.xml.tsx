@@ -1,3 +1,4 @@
+import { held, articleUrl } from "@/lib/educationPolicy";
 import { GetServerSideProps } from "next";
 import { supabase } from "@/integrations/supabase/client";
 import { scamTypes } from "@/data/scamTypes";
@@ -67,7 +68,6 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     ["/about", "monthly", 0.7],
     ["/contact", "monthly", 0.7],
     ["/case-studies", "monthly", 0.6],
-    ["/reviews", "monthly", 0.5],
   ];
 
   const staticPages: SitemapPage[] = staticRoutes.map(([path, changefreq, priority]) => ({
@@ -92,8 +92,8 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     if (!data || data.length < POST_PAGE_SIZE) break;
   }
 
-  const blogPages: SitemapPage[] = blogPosts.map((post) => ({
-    url: `${baseUrl}/blog/${encodeURIComponent(post.slug)}`,
+  const blogPages: SitemapPage[] = blogPosts.filter(post => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug) && !held(post.slug)).map((post) => ({
+    url: articleUrl(post.slug),
     lastmod: post.updated_at || post.publish_date || undefined,
     changefreq: "monthly" as const,
     priority: 0.7,
@@ -109,7 +109,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const allPages = [...staticPages, ...scamTypePages, ...blogPages];
 
   // Generate the XML sitemap
-  const sitemap = generateSiteMap(allPages);
+  const sitemap = generateSiteMap(Array.from(new Map(allPages.map(page => [page.url, page] as const)).values()));
 
   // Set response headers for caching and content type
   res.setHeader("Content-Type", "application/xml; charset=utf-8");

@@ -83,6 +83,8 @@ export default function ScamHelpPage({ newsSources, officialSources }: ScamHelpP
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }} />
+        <meta property="og:image" content="https://cipherstracers.com/safety-card.webp" />
+        <meta property="og:image:alt" content="Pause payments, verify independently, save records and report fraud" />
       </Head>
 
       <div className="min-h-screen bg-background">

@@ -635,6 +635,21 @@ export default function AdminDashboard() {
                       </div>
 
                       <div className="flex items-center gap-2">
+                        <details className="w-full rounded border p-3 text-sm">
+                          <summary>Check this draft before publication</summary>
+                          <p className="mt-2 font-bold">{blogFormData.seo_title || blogFormData.title}</p>
+                          <p>{blogFormData.seo_description || "Missing description"}</p>
+                          <p className="break-all">https://cipherstracers.com/blog/{encodeURIComponent(blogFormData.slug)}</p>
+                          <ul className="list-disc pl-5">
+                            {/<h1\b/i.test(blogFormData.content) && <li>Start at H2. The template provides the H1.</li>}
+                            {!/<h2\b/i.test(blogFormData.content) && <li>Check section headings.</li>}
+                            {/<img\b(?![^>]*\balt\s*=)/i.test(blogFormData.content) && <li>Add missing image alternatives.</li>}
+                            {!/href=["']https:\/\//i.test(blogFormData.content) && <li>Check primary-source links.</li>}
+                            {/\d+%|guaranteed recovery|Action Fraud/i.test(blogFormData.content) && <li>Verify numerical claims and current reporting channels.</li>}
+                            {blogPosts.some(item => item.id !== selectedBlogPost?.id && item.seo_title && item.seo_title === blogFormData.seo_title) && <li>Another loaded post uses this SEO title.</li>}
+                          </ul>
+                          <p>Verify the author and consent before publishing. These checks are advisory.</p>
+                        </details>
                         <Label htmlFor="blog-status">Status:</Label>
                         <Select
                           value={blogFormData.status}

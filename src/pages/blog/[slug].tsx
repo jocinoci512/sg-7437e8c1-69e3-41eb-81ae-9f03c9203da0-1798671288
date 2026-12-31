@@ -1,3 +1,4 @@
+import { articleUrl, cleanup, held, jsonForScript, origin as siteUrl } from "@/lib/educationPolicy";
 import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
@@ -32,21 +33,22 @@ interface RelatedPost {
 }
 
 interface BlogPostProps {
-  post: BlogPost | null;
+  post: BlogPost;
   comments: Comment[];
   relatedPosts: RelatedPost[];
 }
 
-const siteUrl = "https://cipherstracers.com";
-const fallbackImage = `${siteUrl}/generated/crypto-recovery-hero.png`;
+const fallbackImage = `${siteUrl}/safety-card.webp`;
 
 const formatDate = (value: string) =>
   new Date(value).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostProps) {
-  const url = `${siteUrl}/blog/${post.slug}`;
-  const canonical = post.canonical_url?.startsWith(`${siteUrl}/`) ? post.canonical_url : url;
-  const description = post.seo_description || post.excerpt || post.content.replace(/<[^>]+>/g, "").substring(0, 160);
+  const url = articleUrl(post.slug);
+  const canonical = url;
+  const override = Object.prototype.hasOwnProperty.call(cleanup, post.slug) ? cleanup[post.slug] : undefined;
+  const title = override?.[0] || post.seo_title || post.title;
+  const description = override?.[1] || post.seo_description || post.excerpt || post.content.replace(/<[^>]+>/g, "").substring(0, 160);
   const imagePath = post.og_image || post.featured_image;
   const image = imagePath
     ? imagePath.startsWith("https://") ? imagePath : imagePath.startsWith("/") ? `${siteUrl}${imagePath}` : fallbackImage
@@ -66,7 +68,6 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
     image,
     datePublished: published,
     dateModified: modified,
-    author: { "@type": "Organization", name: post.author_name || "Cipher Trace" },
     publisher: { "@type": "Organization", name: "Cipher Trace", logo: { "@type": "ImageObject", url: `${siteUrl}/favicon.ico` } },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };
@@ -84,23 +85,24 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
   return (
     <>
       <Head>
-        <title>{post.seo_title || `${post.title} | Cipher Trace`}</title>
+        <title>{title}</title>
+        {held(post.slug) && <meta name="robots" content="noindex, follow" />}
         <meta name="description" content={description} />
         <link rel="canonical" href={canonical} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={post.og_title || post.seo_title || post.title} />
-        <meta property="og:description" content={post.og_description || description} />
+        <meta property="og:title" content={override?.[0] || post.og_title || title} />
+        <meta property="og:description" content={override?.[1] || post.og_description || description} />
         <meta property="og:image" content={image} />
         <meta property="og:url" content={canonical} />
         <meta property="og:site_name" content="Cipher Trace" />
         <meta property="article:published_time" content={published} />
         <meta property="article:modified_time" content={modified} />
         <meta name="twitter:card" content={post.twitter_card || "summary_large_image"} />
-        <meta name="twitter:title" content={post.twitter_title || post.og_title || post.seo_title || post.title} />
-        <meta name="twitter:description" content={post.twitter_description || post.og_description || description} />
+        <meta name="twitter:title" content={override?.[0] || post.twitter_title || post.og_title || title} />
+        <meta name="twitter:description" content={override?.[1] || post.twitter_description || post.og_description || description} />
         <meta name="twitter:image" content={twitterImage} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(articleSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(breadcrumbSchema) }} />
       </Head>
 
       <div className="min-h-screen bg-background">
@@ -162,29 +164,30 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
             )}
 
             <div className="mx-auto max-w-3xl py-12 md:py-16">
+              {held(post.slug) && <aside className="my-6 border-l-4 border-amber-600 p-4">This article is under review. Do not rely on quoted recovery rates or pay to release funds. <Link className="underline" href="/resources#official-reporting">Check current official reporting channels</Link>.</aside>}
               <div
                 className="blog-content prose prose-slate max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:mt-12 prose-h2:text-2xl md:prose-h2:text-3xl prose-h3:text-xl prose-p:leading-relaxed prose-p:text-foreground/90 prose-a:font-medium prose-a:text-primary prose-a:underline-offset-4 hover:prose-a:underline prose-strong:text-foreground prose-li:text-foreground/90"
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: post.content.replace(/<(\/?)h1(?=[\s>])/gi, "<$1h2") }}
               />
 
               <aside className="mt-12 flex gap-3 border-l-2 border-signal bg-muted px-5 py-4 text-sm leading-relaxed text-foreground">
                 <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
                 <p>
-                  Blockchain tracing can show where funds went, but no one can guarantee their return. Be cautious of anyone who promises recovery or asks for an upfront fee.
+                  Tracing can show transfers. Private investigators cannot issue seizure orders. No one can guarantee a refund or predict your chances from a transaction alone. Be cautious of anyone who promises recovery or asks for an upfront fee.
                 </p>
               </aside>
 
               <section className="mt-12 bg-ink p-8 text-ink-foreground md:p-10" aria-labelledby="article-cta">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-200">Need help with a case?</p>
                 <h2 id="article-cta" className="mt-3 text-2xl font-semibold tracking-tight">Start with the transaction records you have.</h2>
-                <p className="mt-3 text-slate-300">Share wallet addresses, transaction hashes and dates. Never include a seed phrase or private key.</p>
+                <p className="mt-3 text-slate-300">Keep copies of wallet addresses, transaction hashes and dates. Never include a seed phrase or private key.</p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                  <Link href="/report-scam" className="group inline-flex items-center justify-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
-                    Start a report
+                  <Link href="/resources#official-reporting" className="group inline-flex items-center justify-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
+                    Official reporting options
                     <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
-                  <Link href="/contact" className="inline-flex items-center justify-center border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10">
-                    Contact us
+                  <Link href="https://consumer.ftc.gov/articles/what-do-if-you-were-scammed" className="inline-flex items-center justify-center border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10">
+                    FTC safety steps
                   </Link>
                 </div>
               </section>

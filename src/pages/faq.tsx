@@ -59,6 +59,8 @@ export default function FAQPage({ faqs, categories }: FAQPageProps) {
         {/* PERFORMANCE: Prefetch critical pages */}
         <link rel="prefetch" href="/contact" />
         <link rel="prefetch" href="/report-scam" />
+        <meta property="og:image" content="https://cipherstracers.com/safety-card.webp" />
+        <meta property="og:image:alt" content="Pause payments, verify independently, save records and report fraud" />
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">

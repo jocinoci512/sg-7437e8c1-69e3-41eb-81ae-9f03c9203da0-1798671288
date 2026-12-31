@@ -9,15 +9,11 @@ import ServicesOverview from "@/components/home/ServicesOverview";
 import HowWeHelp from "@/components/home/HowWeHelp";
 import BlogPreview, { type PreviewArticle } from "@/components/home/BlogPreview";
 import { ScamAlertFeed, type ScamAlert } from "@/components/home/ScamAlertFeed";
-import { ClientStories, type ClientVideo, type CountryHelped } from "@/components/home/ClientStories";
-import { CONTACT_INFO } from "@/lib/contactConfig";
 import { supabase } from "@/integrations/supabase/client";
 
 interface HomePageProps {
   latestArticles: PreviewArticle[];
   latestAlerts: ScamAlert[];
-  videos: ClientVideo[];
-  countries: CountryHelped[];
 }
 
 export async function getStaticProps() {
@@ -35,52 +31,20 @@ export async function getStaticProps() {
     .order("published_at", { ascending: false })
     .limit(6);
 
-  const { data: videos } = await supabase
-    .from("client_videos")
-    .select("id, vimeo_id, title, scam_type, country, country_code, description")
-    .eq("is_published", true)
-    .order("sort_order", { ascending: true });
-
-  const { data: countries } = await supabase
-    .from("countries_helped")
-    .select("id, country, country_code, focus")
-    .eq("is_published", true)
-    .order("sort_order", { ascending: true });
-
   return {
     props: {
       latestArticles: data || [],
       latestAlerts: (alerts || []) as ScamAlert[],
-      videos: (videos || []) as ClientVideo[],
-      countries: (countries || []) as CountryHelped[],
     },
     revalidate: 300,
   };
 }
 
-export default function HomePage({ latestArticles, latestAlerts, videos, countries }: HomePageProps) {
+export default function HomePage({ latestArticles, latestAlerts }: HomePageProps) {
   // JSON-LD Structured Data for rich snippets in Google Search
   const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Cipher Trace",
-    "url": "https://cipherstracers.com",
-    "logo": "https://cipherstracers.com/favicon.ico",
-    "description": "Blockchain tracing and crypto scam reporting support. Cipher Trace helps people and businesses organise evidence, map where funds moved, and prepare reports for exchanges and authorities.",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": CONTACT_INFO.phoneE164,
-      "contactType": "Customer Service",
-      "email": "support@cipherstracers.com",
-      "availableLanguage": ["English"]
-    },
-    "areaServed": "Worldwide",
-    "serviceType": [
-      "Blockchain Transaction Tracing",
-      "Crypto Scam Reporting Support",
-      "Fraud Investigation",
-      "Compliance Research"
-    ]
+    "@context": "https://schema.org", "@type": "WebSite",
+    name: "Cipher Trace", url: "https://cipherstracers.com/"
   };
 
   return (
@@ -135,7 +99,7 @@ export default function HomePage({ latestArticles, latestAlerts, videos, countri
           {/* How We Help */}
           <HowWeHelp />
 
-          <ClientStories videos={videos} countries={countries} />
+          <div className="container py-8"><Link className="underline" href="/resources#official-reporting">Find official fraud reporting channels and protect your records</Link></div>
 
           {/* Services Overview */}
           <ServicesOverview />
