@@ -13,7 +13,7 @@ const image = "https://cipherstracers.com/generated/qr-code-scam-guide.png";
 const sources = [
   { label: "FTC: Scammers hide harmful links in QR codes", href: "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information" },
   { label: "FTC: How to recognize and avoid phishing scams", href: "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams" },
-  { label: "CISA: Recognize and report phishing", href: "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" },
+  { label: "CISA: Recognize and report phishing", href: "https://www.cisa.gov/audiences/individuals-and-families/recognize-and-report-phishing" },
 ];
 
 const breadcrumb = {
