@@ -11,8 +11,8 @@ position: 34
 ## Notes
 Use published Supabase blog fields for unique, server-rendered article metadata. Preserve canonical public URLs, never expose draft content in public article routes, and keep structured data aligned with visible content.
 ## Checklist
-- [ ] Inspect existing blog schema, article rendering, and metadata fields.
-- [ ] Render title, description, canonical, social image, and article metadata from the published Supabase row with safe fallbacks.
+- [x] Inspect existing blog schema, article rendering, and metadata fields.
+- [x] Render title, description, canonical, social image, and article metadata from the published Supabase row with safe fallbacks.
 - [ ] Validate published and missing-article responses and project checks.
 ## Acceptance
 Published article HTML contains its own Supabase-derived SEO tags; missing or unpublished posts do not render as public articles.
