@@ -1,7 +1,6 @@
 import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
-import { useRouter } from "next/router";
 import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Library } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -45,19 +44,6 @@ const formatDate = (value: string) =>
   new Date(value).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostProps) {
-  const router = useRouter();
-
-  if (router.isFallback || !post) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <div className="text-center">
-          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-          <p className="font-mono text-sm text-muted-foreground">Loading article…</p>
-        </div>
-      </div>
-    );
-  }
-
   const url = `${siteUrl}/blog/${post.slug}`;
   const canonical = post.canonical_url?.startsWith(`${siteUrl}/`) ? post.canonical_url : url;
   const description = post.seo_description || post.excerpt || post.content.replace(/<[^>]+>/g, "").substring(0, 160);
@@ -230,79 +216,6 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
     </>
   );
 }
-
-export const getStaticPaths: GetStaticPaths = async () => {
-  const { data: posts, error } = await supabase.from("blog_posts").select("slug").eq("status", "published");
-  if (error) throw error;
-
-  return {
-    paths: (posts || []).map((post) => ({ params: { slug: post.slug } })),
-    fallback: "blocking",
-  };
-};
-
-export const getStaticProps: GetStaticProps<BlogPostProps> = async ({ params }) => {
-  const slug = params?.slug as string;
-  if (!slug) return { notFound: true, revalidate: 60 };
-
-  const { data: post, error } = await supabase
-    .from("blog_posts")
-    .select("*")
-    .eq("slug", slug)
-    .eq("status", "published")
-    .maybeSingle();
-
-  if (error) throw error;
-  if (!post) {
-    return { notFound: true, revalidate: 60 };
-  }
-
-  const { data: comments } = await supabase
-    .from("blog_comments")
-    .select("id, author_name, comment_text, created_at")
-    .eq("blog_post_id", post.id)
-    .eq("is_approved", true)
-    .eq("is_spam", false)
-    .order("created_at", { ascending: false });
-
-  const postTags = (post.tags || []) as string[];
-  const orFilters = [`category.eq.${post.category}`];
-  if (postTags.length > 0) {
-    orFilters.push(`tags.ov.{${postTags.join(",")}}`);
-  }
-
-  const { data: candidatePosts } = await supabase
-    .from("blog_posts")
-    .select("id, title, slug, excerpt, category, featured_image, read_time, publish_date, tags")
-    .eq("status", "published")
-    .neq("id", post.id)
-    .or(orFilters.join(","))
-    .order("publish_date", { ascending: false })
-    .limit(10);
-
-  const relatedPosts = (candidatePosts || [])
-    .map((candidate) => {
-      const candidateTags = (candidate.tags || []) as string[];
-      const sharedTagCount = candidateTags.filter((t) => postTags.includes(t)).length;
-      const categoryMatch = candidate.category === post.category ? 2 : 0;
-      return { ...candidate, _score: categoryMatch + sharedTagCount };
-    })
-    .sort((a, b) => b._score - a._score)
-    .slice(0, 3)
-    .map(({ _score, tags, publish_date, ...rest }) => ({
-      ...rest,
-      published_at: publish_date,
-    })) as unknown as RelatedPost[];
-
-  return {
-    props: {
-      post,
-      comments: comments || [],
-      relatedPosts,
-    },
-    revalidate: 3600,
-  };
-};
 
 export const getServerSideProps: GetServerSideProps<BlogPostProps> = async ({ params, res }) => {
   res.setHeader("Cache-Control", "no-store, max-age=0");
