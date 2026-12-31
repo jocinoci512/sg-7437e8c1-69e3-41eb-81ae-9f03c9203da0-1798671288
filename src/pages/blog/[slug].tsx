@@ -33,7 +33,7 @@ interface RelatedPost {
 }
 
 interface BlogPostProps {
-  post: BlogPost | null;
+  post: BlogPost;
   comments: Comment[];
   relatedPosts: RelatedPost[];
 }
@@ -67,7 +67,6 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
     image,
     datePublished: published,
     dateModified: modified,
-    author: { "@type": "Organization", name: post.author_name || "Cipher Trace" },
     publisher: { "@type": "Organization", name: "Cipher Trace", logo: { "@type": "ImageObject", url: `${siteUrl}/favicon.ico` } },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };
@@ -245,19 +244,15 @@ export const getServerSideProps: GetServerSideProps<BlogPostProps> = async ({ pa
     .order("created_at", { ascending: false });
 
   const postTags = (post.tags || []) as string[];
-  const orFilters = [`category.eq.${post.category}`];
-  if (postTags.length > 0) {
-    orFilters.push(`tags.ov.{${postTags.join(",")}}`);
-  }
-
-  const { data: candidatePosts } = await supabase
+  const { data: candidatePosts, error: relatedError } = await supabase
     .from("blog_posts")
     .select("id, title, slug, excerpt, category, featured_image, read_time, publish_date, tags")
     .eq("status", "published")
     .neq("id", post.id)
-    .or(orFilters.join(","))
     .order("publish_date", { ascending: false })
-    .limit(10);
+    .limit(100);
+
+  if (relatedError) throw relatedError;
 
   const relatedPosts: RelatedPost[] = (candidatePosts || [])
     .filter((candidate) => !isEditorialHold(candidate.slug))
