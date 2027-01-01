@@ -11,12 +11,15 @@ import BlogPreview, { type PreviewArticle } from "@/components/home/BlogPreview"
 import { ScamAlertFeed, type ScamAlert } from "@/components/home/ScamAlertFeed";
 import { CaseMetrics } from "@/components/home/CaseMetrics";
 import { TrustBadges } from "@/components/home/TrustBadges";
+import { ClientStories, type ClientVideo, type CountryHelped } from "@/components/home/ClientStories";
 import { supabase } from "@/integrations/supabase/client";
 import { isEditorialHold } from "@/lib/editorialHolds";
 
 interface HomePageProps {
   latestArticles: PreviewArticle[];
   latestAlerts: ScamAlert[];
+  clientVideos: ClientVideo[];
+  countriesHelped: CountryHelped[];
 }
 
 export async function getStaticProps() {
@@ -34,16 +37,41 @@ export async function getStaticProps() {
     .order("published_at", { ascending: false })
     .limit(6);
 
+  const { data: videos } = await supabase
+    .from("client_videos")
+    .select("id, vimeo_id, title, scam_type, country, country_code, description")
+    .eq("is_published", true)
+    .order("sort_order", { ascending: true });
+
+  const clientVideos = (videos || []) as ClientVideo[];
+  const countriesHelped: CountryHelped[] = Array.from(
+    new Map(
+      clientVideos
+        .filter((v) => v.country && v.country_code)
+        .map((v) => [
+          v.country_code as string,
+          {
+            id: v.country_code as string,
+            country: v.country as string,
+            country_code: v.country_code as string,
+            focus: v.scam_type,
+          },
+        ])
+    ).values()
+  );
+
   return {
     props: {
       latestArticles: (data || []).filter((post) => !isEditorialHold(post.slug)).slice(0, 3),
       latestAlerts: (alerts || []) as ScamAlert[],
+      clientVideos,
+      countriesHelped,
     },
     revalidate: 300,
   };
 }
 
-export default function HomePage({ latestArticles, latestAlerts }: HomePageProps) {
+export default function HomePage({ latestArticles, latestAlerts, clientVideos, countriesHelped }: HomePageProps) {
   // JSON-LD Structured Data for rich snippets in Google Search
   const structuredData = {
     "@context": "https://schema.org",
@@ -105,6 +133,8 @@ export default function HomePage({ latestArticles, latestAlerts }: HomePageProps
           <TrustSignals />
 
           <CaseMetrics />
+
+          <ClientStories videos={clientVideos} countries={countriesHelped} />
 
           {/* How We Help */}
           <HowWeHelp />
