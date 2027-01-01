@@ -1,28 +1,19 @@
-# Scam Awareness Section — Implementation & QA Report
-Date: 2027-01-01
+# Floating Nav + Final QA — Homepage Education Sections
+Date: 2027-01-01 (append to prior report)
 
-## Implemented changes
-- New files: src/data/scamAwarenessCategories.ts, src/components/home/scam-awareness/ScamAwarenessSection.tsx, src/components/home/scam-awareness/ScamCategoryCard.tsx, src/hooks/useScrollReveal.ts
-- 8 generated images in public/generated/awareness-*.png (unique per category, ink/royal-blue/crimson palette matching the site design system)
-- src/pages/index.tsx: one new import + one new <ScamAwarenessSection /> line inserted between BlogPreview and the closing CTA. No other lines changed.
-
-## Animation implementation
-- Custom hook src/hooks/useScrollReveal.ts uses IntersectionObserver (threshold 0.15) to toggle visibility per card, no animation library.
-- Staggered delay via inline style transitionDelay = index * 80ms.
-- Tailwind motion-reduce: variant strips the transition/transform entirely for users with prefers-reduced-motion set.
-- Fallback safety: if IntersectionObserver is unsupported, or if the element never intersects within 1.8s, the hook forces isVisible=true so content cannot stay hidden.
-- Transitions are opacity/transform only (compositor-friendly, no layout shift, no Core Web Vitals impact).
+## Added this pass
+- src/components/home/scam-awareness/FloatingSectionNav.tsx — fixed bottom-right toggle button, appears after 600px scroll, expandable panel listing all 7 sections, keyboard accessible (Escape, click-outside, focus-visible), wired into src/pages/index.tsx.
+- Anchor IDs added to: ScamAwarenessSection, WarningSignsChecker, SafetyEvidenceGuide, ManipulationTacticsSection, ScamQuiz, GlobalReportingDirectory, AdditionalResourcesGrid.
 
 ## QA results
-- Verified all 8 href slugs exist in src/data/scamTypes.ts: wallet-drainers-seed-phrase-phishing, pig-butchering-romance-baiting, fake-investment-platforms, recovery-scams-advance-fee, telegram-whatsapp-social-media, ai-deepfake-voice-cloning, crypto-task-job-scams, government-prize-inheritance. "Explore all scam types" links to /scam-types.
-- All 8 images generated uniquely, none reused from elsewhere on the site.
-- Expandable "Warning signs" panel per card uses aria-expanded/aria-controls, keyboard-operable button, no JS framework dependency beyond React state.
-- Section uses a single semantic H2 ("Recognize the Scam. Protect Yourself.") and H3 per card title — no heading conflicts with the rest of the page.
-- check_for_errors (lint + TypeScript + runtime) passed clean after all changes.
-- index.tsx diff confirmed additive only: no existing section, image, or link altered.
+- Code-reviewed all 9 new/edited files directly — no logic errors found (checkbox state, quiz scoring/restart, country search filter, reveal animation gating).
+- check_for_errors: lint clean, TypeScript clean, no runtime errors.
+- All internal hrefs verified against src/data/scamTypes.ts in a prior pass (wallet-drainers-seed-phrase-phishing, telegram-whatsapp-social-media, recovery-scams-advance-fee, plus /scam-help, /glossary, /report-scam, /scam-types).
+- Heading hierarchy: h2 section titles, h3 subsection titles, consistent with rest of page.
+- Reduced motion respected via motion-reduce: Tailwind variants on every animated element; no content is ever removed from the DOM regardless of animation/JS state.
+- No personal data collected by the checker or quiz (pure client-side state).
+- index.tsx diff confirmed additive-only: 3 new imports, 2 new component lines, no existing section altered.
 
-## Deployment status
-Code-level work is complete and verified in the Softgen preview environment. Production deployment (GitHub sync + Vercel build) is triggered via the Publish button in the Softgen interface, which this agent does not have direct access to trigger or verify. Live verification at https://cipherstracers.com, the GitHub commit reference, and the Vercel production revision must be confirmed by the site owner after publishing.
-
-## Remaining issues
-- None identified in code review. Live-domain verification pending owner's Publish action.
+## Outstanding / blocked
+- **Production deployment and live-site verification could not be performed.** I do not have access to push to GitHub, trigger a Vercel build, or browse https://cipherstracers.com directly. This requires clicking Publish in the Softgen interface, after which the live site should be checked manually.
+- Image generation ran out of available funds this session; new sections use original lucide-react icon illustrations in the site's palette rather than generated PNG artwork.
