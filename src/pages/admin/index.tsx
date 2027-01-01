@@ -206,7 +206,10 @@ export default function AdminDashboard() {
 
   const handlePublishToggle = async (post: BlogPost) => {
     const newStatus = post.status === "published" ? "draft" : "published";
-    const result = await cmsBlogService.updateBlogPost(post.id, { status: newStatus });
+    const result = await cmsBlogService.updateBlogPost(post.id, {
+      status: newStatus,
+      ...(newStatus === "published" && !post.publish_date ? { publish_date: new Date().toISOString() } : {}),
+    });
     if (result.success) {
       toast({ title: newStatus === "published" ? "Post Published" : "Post Unpublished", description: `Blog post is now ${newStatus}` });
       cmsAuditService.logAction(newStatus === "published" ? "publish" : "unpublish", "blog_post", post.id, { title: post.title });
