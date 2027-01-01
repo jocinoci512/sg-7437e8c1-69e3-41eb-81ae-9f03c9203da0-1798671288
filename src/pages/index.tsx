@@ -14,6 +14,7 @@ import { TrustBadges } from "@/components/home/TrustBadges";
 import { ClientStories, type ClientVideo, type CountryHelped } from "@/components/home/ClientStories";
 import TestimonialsSection, { type ClientTestimonial } from "@/components/home/TestimonialsSection";
 import { ScamAwarenessSection } from "@/components/home/scam-awareness/ScamAwarenessSection";
+import { ScamAwarenessToolsSection } from "@/components/home/scam-awareness/ScamAwarenessToolsSection";
 import { supabase } from "@/integrations/supabase/client";
 import { isEditorialHold } from "@/lib/editorialHolds";
 
@@ -158,6 +159,8 @@ export default function HomePage({ latestArticles, latestAlerts, clientVideos, c
           <BlogPreview articles={latestArticles} />
 
           <ScamAwarenessSection />
+
+          <ScamAwarenessToolsSection />
 
           <section className="bg-ink text-ink-foreground" aria-labelledby="closing-title">
             <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 md:flex-row md:items-center md:justify-between md:px-6 md:py-20 lg:px-8">
