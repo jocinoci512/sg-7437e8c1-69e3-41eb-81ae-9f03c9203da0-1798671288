@@ -5,7 +5,7 @@ import { ScamCategoryCard } from "@/components/home/scam-awareness/ScamCategoryC
 
 export function ScamAwarenessSection() {
   return (
-    <section className="border-t border-border bg-background" aria-labelledby="scam-awareness-title">
+    <section id="scam-awareness-categories" className="border-t border-border bg-background" aria-labelledby="scam-awareness-title">
       <div className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20 lg:px-8">
         <div className="max-w-2xl">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">Scam awareness</p>

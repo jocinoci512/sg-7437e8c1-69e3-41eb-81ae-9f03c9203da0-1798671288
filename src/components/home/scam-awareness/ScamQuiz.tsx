@@ -44,7 +44,7 @@ export function ScamQuiz() {
   };
 
   return (
-    <section aria-labelledby="scam-quiz-title" className="border border-border bg-card p-6 sm:p-8">
+    <section id="scam-quiz" aria-labelledby="scam-quiz-title" className="border border-border bg-card p-6 sm:p-8">
       <div className="flex items-start gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-ink text-primary">
           <HelpCircle aria-hidden="true" className="h-5 w-5" />

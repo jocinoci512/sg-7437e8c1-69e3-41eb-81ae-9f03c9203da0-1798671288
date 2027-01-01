@@ -3,7 +3,7 @@ import { safetySteps } from "@/data/safetySteps";
 
 export function SafetyEvidenceGuide() {
   return (
-    <section aria-labelledby="safety-guide-title" className="border border-border bg-card p-6 sm:p-8">
+    <section id="safety-evidence-guide" aria-labelledby="safety-guide-title" className="border border-border bg-card p-6 sm:p-8">
       <div className="flex items-start gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-ink text-primary">
           <ShieldCheck aria-hidden="true" className="h-5 w-5" />

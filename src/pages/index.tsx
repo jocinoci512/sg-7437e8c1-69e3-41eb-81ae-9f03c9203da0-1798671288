@@ -15,6 +15,7 @@ import { ClientStories, type ClientVideo, type CountryHelped } from "@/component
 import TestimonialsSection, { type ClientTestimonial } from "@/components/home/TestimonialsSection";
 import { ScamAwarenessSection } from "@/components/home/scam-awareness/ScamAwarenessSection";
 import { ScamAwarenessToolsSection } from "@/components/home/scam-awareness/ScamAwarenessToolsSection";
+import { FloatingSectionNav } from "@/components/home/scam-awareness/FloatingSectionNav";
 import { supabase } from "@/integrations/supabase/client";
 import { isEditorialHold } from "@/lib/editorialHolds";
 
@@ -192,6 +193,8 @@ export default function HomePage({ latestArticles, latestAlerts, clientVideos, c
 
           <TrustBadges />
         </main>
+
+        <FloatingSectionNav />
 
         <Footer />
       </div>
