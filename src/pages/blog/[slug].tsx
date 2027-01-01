@@ -47,7 +47,9 @@ const formatDate = (value: string) =>
 export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostProps) {
   const url = `${siteUrl}/blog/${encodeURIComponent(post.slug)}`;
   const canonical = url;
-  const description = post.seo_description || post.excerpt || post.content.replace(/<[^>]+>/g, "").substring(0, 160);
+  const held = isEditorialHold(post.slug);
+  const summary = held ? post.seo_description : post.excerpt;
+  const description = post.seo_description || summary || post.content.replace(/<[^>]+>/g, "").substring(0, 160);
   const imagePath = post.og_image || post.featured_image;
   const image = imagePath
     ? imagePath.startsWith("https://") ? imagePath : imagePath.startsWith("/") ? `${siteUrl}${imagePath}` : fallbackImage
@@ -84,21 +86,21 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
   return (
     <>
       <Head>
-        {isEditorialHold(post.slug) && <meta name="robots" content="noindex, follow" />}
+        {held && <meta name="robots" content="noindex, follow" />}
         <title>{post.seo_title || `${post.title} | Cipher Trace`}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonical} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={post.og_title || post.seo_title || post.title} />
-        <meta property="og:description" content={post.og_description || description} />
+        <meta property="og:title" content={held ? post.title : post.og_title || post.seo_title || post.title} />
+        <meta property="og:description" content={held ? description : post.og_description || description} />
         <meta property="og:image" content={image} />
         <meta property="og:url" content={canonical} />
         <meta property="og:site_name" content="Cipher Trace" />
         <meta property="article:published_time" content={published} />
         <meta property="article:modified_time" content={modified} />
         <meta name="twitter:card" content={post.twitter_card || "summary_large_image"} />
-        <meta name="twitter:title" content={post.twitter_title || post.og_title || post.seo_title || post.title} />
-        <meta name="twitter:description" content={post.twitter_description || post.og_description || description} />
+        <meta name="twitter:title" content={held ? post.title : post.twitter_title || post.og_title || post.seo_title || post.title} />
+        <meta name="twitter:description" content={held ? description : post.twitter_description || post.og_description || description} />
         <meta name="twitter:image" content={twitterImage} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
@@ -127,7 +129,7 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
 
               <h1 className="mt-8 text-3xl font-semibold leading-[1.1] tracking-tight text-balance md:text-5xl">{post.title}</h1>
 
-              {post.excerpt && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{post.excerpt}</p>}
+              {summary && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{summary}</p>}
 
               <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-6 font-mono text-xs uppercase tracking-wider">
                 <div>
@@ -174,7 +176,7 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
               <section className="mt-12 bg-ink p-8 text-ink-foreground md:p-10" aria-labelledby="article-cta">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-200">Need help with a case?</p>
                 <h2 id="article-cta" className="mt-3 text-2xl font-semibold tracking-tight">Start with the transaction records you have.</h2>
-                <p className="mt-3 text-slate-300">Share wallet addresses, transaction hashes and dates. Never include a seed phrase or private key.</p>
+                <p className="mt-3 text-slate-300">Keep transaction records private. Contact your payment provider directly and use official reporting channels. Never share passwords, recovery phrases or private keys.</p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <Link href="/report-scam" className="group inline-flex items-center justify-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
                     Start a report
