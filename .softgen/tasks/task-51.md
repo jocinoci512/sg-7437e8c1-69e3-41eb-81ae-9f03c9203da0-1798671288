@@ -26,11 +26,11 @@ Heading: "Recognize the Scam. Protect Yourself." Subtitle per user brief.
 No fabricated stats/testimonials/guarantees. Semantic h2/h3. Keyboard-accessible expand/collapse. Isolated component, scoped styling, no global CSS changes.
 
 ## Checklist
-- [ ] Create src/data/scamAwarenessCategories.ts: 8 categories with id, title, image, summary, examples[], warningSigns[], prevention, href
-- [ ] Generate 8 category images matching site palette (ink/royal blue/crimson), consistent aspect ratio
-- [ ] Create src/components/home/scam-awareness/ScamCategoryCard.tsx: expandable card, keyboard accessible
-- [ ] Create src/components/home/scam-awareness/ScamAwarenessSection.tsx: heading, subtitle, grid of 8 cards, Explore All Scam Types link
-- [ ] Wire isolated section into src/pages/index.tsx additively (no other changes to file)
+- [x] Create src/data/scamAwarenessCategories.ts: 8 categories with id, title, image, summary, examples[], warningSigns[], prevention, href
+- [x] Generate 8 category images matching site palette (ink/royal blue/crimson), consistent aspect ratio
+- [x] Create src/components/home/scam-awareness/ScamCategoryCard.tsx: expandable card, keyboard accessible
+- [x] Create src/components/home/scam-awareness/ScamAwarenessSection.tsx: heading, subtitle, grid of 8 cards, Explore All Scam Types link
+- [x] Wire isolated section into src/pages/index.tsx additively (no other changes to file)
 - [ ] Run check_for_errors and confirm no other homepage section changed
 
 ## Acceptance
