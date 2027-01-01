@@ -9,6 +9,8 @@ import ServicesOverview from "@/components/home/ServicesOverview";
 import HowWeHelp from "@/components/home/HowWeHelp";
 import BlogPreview, { type PreviewArticle } from "@/components/home/BlogPreview";
 import { ScamAlertFeed, type ScamAlert } from "@/components/home/ScamAlertFeed";
+import { CaseMetrics } from "@/components/home/CaseMetrics";
+import { TrustBadges } from "@/components/home/TrustBadges";
 import { supabase } from "@/integrations/supabase/client";
 import { isEditorialHold } from "@/lib/editorialHolds";
 
@@ -102,6 +104,8 @@ export default function HomePage({ latestArticles, latestAlerts }: HomePageProps
           {/* Trust Signals */}
           <TrustSignals />
 
+          <CaseMetrics />
+
           {/* How We Help */}
           <HowWeHelp />
 
@@ -138,6 +142,8 @@ export default function HomePage({ latestArticles, latestAlerts }: HomePageProps
               </div>
             </div>
           </section>
+
+          <TrustBadges />
         </main>
 
         <Footer />
