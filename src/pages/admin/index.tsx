@@ -15,7 +15,8 @@ import AnalyticsSection from "@/components/admin/AnalyticsSection";
 import { MessagesSection } from "@/components/admin/MessagesSection";
 import AuditLogSection from "@/components/admin/AuditLogSection";
 import { SiteManager } from "@/components/admin/SiteManager";
-import { Shield, FileText, Image as ImageIcon, Search, BarChart3, Plus, Edit, Trash2, Save, Upload, Inbox, Loader2, History, Eye, Radio } from "lucide-react";
+import { RecordManager } from "@/components/admin/RecordManager";
+import { Shield, FileText, Image as ImageIcon, Search, BarChart3, Plus, Edit, Trash2, Save, Upload, Inbox, Loader2, History, Eye, Radio, Video } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import * as cmsContentService from "@/services/cmsContentService";
 import * as cmsBlogService from "@/services/cmsBlogService";
@@ -423,6 +424,10 @@ export default function AdminDashboard() {
               <TabsTrigger value="site" className="flex items-center gap-2">
                 <Radio className="h-4 w-4" />
                 Site
+              </TabsTrigger>
+              <TabsTrigger value="videos" className="flex items-center gap-2">
+                <Video className="h-4 w-4" />
+                Client Videos
               </TabsTrigger>
               <TabsTrigger value="blog" className="flex items-center gap-2">
                 <Edit className="h-4 w-4" />
@@ -936,6 +941,30 @@ export default function AdminDashboard() {
 
             <TabsContent value="site">
               <SiteManager canEdit={!isViewer} />
+            </TabsContent>
+
+            <TabsContent value="videos">
+              <RecordManager
+                table="client_videos"
+                title="Client Video Testimonials"
+                description="Add real, consented video testimonials from clients. Each entry needs a Vimeo video ID. New entries are hidden from the homepage until you publish them."
+                fields={[
+                  { name: "title", label: "Title", type: "text", required: true, placeholder: "How we helped recover a pig-butchering loss" },
+                  { name: "vimeo_id", label: "Vimeo video ID", type: "text", required: true, placeholder: "e.g. 824804225", help: "The numeric ID from the Vimeo video URL, not the full link." },
+                  { name: "scam_type", label: "Scam type", type: "text", placeholder: "Pig-butchering, romance scam, fake exchange..." },
+                  { name: "country", label: "Client country", type: "text", placeholder: "Kenya" },
+                  { name: "country_code", label: "Country code (ISO 2-letter)", type: "text", placeholder: "KE" },
+                  { name: "description", label: "Description", type: "textarea", placeholder: "Brief, factual context for this story" },
+                  { name: "sort_order", label: "Sort order", type: "number", placeholder: "0" }
+                ]}
+                orderBy={{ column: "sort_order", ascending: true }}
+                defaults={{ sort_order: "0" }}
+                summarize={(row) => ({
+                  primary: String(row.title ?? ""),
+                  secondary: [row.country, row.vimeo_id].filter(Boolean).join(" · ")
+                })}
+                canEdit={!isViewer}
+              />
             </TabsContent>
           </Tabs>
         </div>
