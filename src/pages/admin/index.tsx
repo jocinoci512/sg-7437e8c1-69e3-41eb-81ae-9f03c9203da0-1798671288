@@ -429,6 +429,10 @@ export default function AdminDashboard() {
                 <Video className="h-4 w-4" />
                 Client Videos
               </TabsTrigger>
+              <TabsTrigger value="testimonials" className="flex items-center gap-2">
+                <FileText className="h-4 w-4" />
+                Testimonials
+              </TabsTrigger>
               <TabsTrigger value="blog" className="flex items-center gap-2">
                 <Edit className="h-4 w-4" />
                 Blog
@@ -962,6 +966,28 @@ export default function AdminDashboard() {
                 summarize={(row) => ({
                   primary: String(row.title ?? ""),
                   secondary: [row.country, row.vimeo_id].filter(Boolean).join(" · ")
+                })}
+                canEdit={!isViewer}
+              />
+            </TabsContent>
+
+            <TabsContent value="testimonials">
+              <RecordManager
+                table="client_testimonials"
+                title="Client Testimonials"
+                description="Add real, consented written testimonials. Use a first name and last initial or a country label instead of a full name unless the client agreed to be fully named. New entries are hidden from the homepage until you publish them."
+                fields={[
+                  { name: "client_label", label: "Client label", type: "text", required: true, placeholder: "Amara K., Lagos" },
+                  { name: "quote", label: "Quote", type: "textarea", required: true, placeholder: "What the client actually said, verified by you" },
+                  { name: "country", label: "Country", type: "text", placeholder: "Nigeria" },
+                  { name: "scam_type", label: "Scam type", type: "text", placeholder: "Fake exchange, romance scam, pig-butchering..." },
+                  { name: "sort_order", label: "Sort order", type: "number", placeholder: "0" }
+                ]}
+                orderBy={{ column: "sort_order", ascending: true }}
+                defaults={{ sort_order: "0" }}
+                summarize={(row) => ({
+                  primary: String(row.client_label ?? ""),
+                  secondary: [row.country, row.scam_type].filter(Boolean).join(" · ")
                 })}
                 canEdit={!isViewer}
               />

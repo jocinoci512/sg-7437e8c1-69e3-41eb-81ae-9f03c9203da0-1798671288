@@ -1,4 +1,4 @@
- 
+/* eslint-disable @typescript-eslint/no-empty-object-type */
 export type Json =
   | string
   | number
@@ -446,6 +446,40 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      client_testimonials: {
+        Row: {
+          client_label: string
+          country: string | null
+          created_at: string
+          id: string
+          is_published: boolean
+          quote: string
+          scam_type: string | null
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          client_label: string
+          country?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          quote: string
+          scam_type?: string | null
+          sort_order?: number
+        }
+        Update: {
+          client_label?: string
+          country?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          quote?: string
+          scam_type?: string | null
+          sort_order?: number
+        }
+        Relationships: []
       }
       client_videos: {
         Row: {
@@ -1185,6 +1219,18 @@ export type Database = {
           p_details?: Json
           p_entity_id?: string
           p_entity_type: string
+        }
+        Returns: undefined
+      }
+      log_server_error: {
+        Args: {
+          p_context?: Json
+          p_digest?: string
+          p_message: string
+          p_method?: string
+          p_path?: string
+          p_source: string
+          p_stack?: string
         }
         Returns: undefined
       }
