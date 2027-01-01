@@ -46,6 +46,7 @@ export default function AdminDashboard() {
 
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(null);
+  const [publicationEdit, setPublicationEdit] = useState("");
   const [blogFormData, setBlogFormData] = useState({
     title: "",
     slug: "",
@@ -180,7 +181,21 @@ export default function AdminDashboard() {
 
   const handleUpdateBlogPost = async () => {
     if (!selectedBlogPost) return;
-    const result = await cmsBlogService.updateBlogPost(selectedBlogPost.id, blogFormData);
+    const changes: typeof blogFormData & { publish_date?: string; last_updated?: string; excerpt?: string } = { ...blogFormData };
+    if (publicationEdit && selectedBlogPost.status === "published" && blogFormData.status === "published") {
+      const iso = publicationEdit.trim();
+      const time = Date.parse(iso);
+      if (!Number.isFinite(time) || new Date(time).toISOString() !== iso || time > Date.now() || time < Date.parse(selectedBlogPost.created_at || "")) {
+        toast({ title: "Check publication time", description: "Use the actual UTC publication time between creation and now, including milliseconds and Z.", variant: "destructive" });
+        return;
+      }
+      changes.publish_date = iso;
+    }
+    if (blogFormData.content !== selectedBlogPost.content || changes.publish_date) {
+      changes.last_updated = new Date().toISOString();
+      if (blogFormData.seo_description.trim() && !selectedBlogPost.excerpt) changes.excerpt = blogFormData.seo_description.trim();
+    }
+    const result = await cmsBlogService.updateBlogPost(selectedBlogPost.id, changes);
     if (result.success) {
       toast({ title: "Blog Post Updated", description: "Changes saved successfully" });
       cmsAuditService.logAction("update", "blog_post", selectedBlogPost.id, { title: blogFormData.title });
@@ -234,6 +249,7 @@ export default function AdminDashboard() {
 
   const selectBlogPostForEdit = (post: BlogPost) => {
     setSelectedBlogPost(post);
+    setPublicationEdit("");
     setBlogFormData({
       title: post.title,
       slug: post.slug,
@@ -592,6 +608,15 @@ export default function AdminDashboard() {
                         </div>
                       </div>
 
+                      {selectedBlogPost?.status === "published" && blogFormData.status === "published" && (
+                        <div>
+                          <Label htmlFor="publication-correction">Correct first publication time (UTC)</Label>
+                          <Input id="publication-correction" value={publicationEdit}
+                            onChange={(e) => setPublicationEdit(e.target.value)}
+                            placeholder="YYYY-MM-DDTHH:mm:ss.sssZ" />
+                          <p className="text-sm text-muted-foreground">Leave blank to keep the recorded date. This does not schedule a post.</p>
+                        </div>
+                      )}
                       <div>
                         <Label htmlFor="blog-image">Featured Image URL</Label>
                         <Input
