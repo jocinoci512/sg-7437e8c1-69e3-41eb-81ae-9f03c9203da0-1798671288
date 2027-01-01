@@ -19,8 +19,8 @@ export function ScamAwarenessSection() {
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {scamAwarenessCategories.map((category) => (
-            <ScamCategoryCard key={category.id} category={category} />
+          {scamAwarenessCategories.map((category, index) => (
+            <ScamCategoryCard key={category.id} category={category} index={index} />
           ))}
         </div>
 
