@@ -88,7 +88,7 @@ const baseScamTypes: ScamType[] = [
       "Deepfake videos of celebrities, politicians or business leaders appear in ads and livestreams endorsing trading platforms. Cloned voices of relatives or executives call asking for urgent transfers. The technology makes the impersonation convincing, but the request stays the same: send money quickly, outside normal channels.",
     warningSigns: [
       "A famous person endorsing a platform in an ad or livestream",
-      "Small mismatches in lip movement, lighting or voice tone",
+      "A speaker discourages you from checking through a separate channel",
       "An urgent money request from a family member on a new number",
       "Pressure to act before you can call back on a number you know",
     ],

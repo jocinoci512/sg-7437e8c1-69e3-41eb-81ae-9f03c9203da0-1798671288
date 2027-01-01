@@ -9,7 +9,7 @@ export const additionalScamTypes: ScamType[] = [
     aliases: ["Bank fraud", "Banking scam", "Bank transfer scam", "Wire transfer fraud", "Credit card fraud", "Debit card fraud", "Payment fraud", "Unauthorized transaction", "Bank impersonation", "Bank phishing", "Mobile banking scam", "Money transfer scam", "Contactless payment fraud", "Financial transaction fraud", "Authorized push payment fraud", "APP fraud", "Payment redirection fraud", "Gift card scam"],
     summary: "Scams that get money out of bank accounts and cards, either by stealing access or by tricking you into sending it.",
     howItWorks:
-      "Criminals call or text pretending to be your bank's fraud team and talk you into moving money to a 'safe account', reading out a one-time code, or approving a payment in your banking app. Others steal card details through fake checkout pages. Because you authorised the transfer, getting it back depends on your bank's rules, which is why speed matters.",
+      "Criminals call or text pretending to be your bank's fraud team and talk you into moving money to a 'safe account', reading out a one-time code, or approving a payment in your banking app. Others steal card details through fake checkout pages. Report a suspicious transfer promptly. Your options depend on what happened, the payment method and applicable rules.",
     warningSigns: [
       "Your 'bank' asks you to move money to protect it",
       "Requests to read out a one-time passcode or approve an in-app prompt you did not start",
@@ -89,7 +89,7 @@ export const additionalScamTypes: ScamType[] = [
     aliases: ["Business fraud", "Corporate fraud", "Business email compromise", "CEO fraud", "Invoice fraud", "Vendor fraud", "Payroll fraud", "Supplier impersonation", "Fake invoice scam", "Corporate identity theft", "Business identity theft"],
     summary: "Fraud aimed at companies, their finance teams and their suppliers.",
     howItWorks:
-      "Criminals compromise or spoof an executive's or supplier's email, then request an urgent payment or announce new bank details. Fake invoices, payroll diversion and deepfake video calls with a fake CFO follow the same pattern. Business email compromise is one of the costliest categories in FBI IC3 reporting.",
+      "Criminals compromise or spoof an executive's or supplier's email, then request an urgent payment or announce new bank details. Fake invoices, payroll diversion and deepfake video calls with a fake CFO follow the same pattern. A familiar sender name alone cannot confirm who authorized a change.",
     warningSigns: [
       "Changed bank details for an existing supplier",
       "Urgent, confidential payment requests from executives",

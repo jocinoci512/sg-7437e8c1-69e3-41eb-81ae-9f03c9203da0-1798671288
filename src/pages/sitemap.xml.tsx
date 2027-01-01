@@ -1,3 +1,4 @@
+import { checksBySlug } from "@/data/consumerChecks";
 import { GetServerSideProps } from "next";
 import { supabase } from "@/integrations/supabase/client";
 import { scamTypes } from "@/data/scamTypes";
@@ -103,6 +104,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
 
   const scamTypePages: SitemapPage[] = scamTypes.map((scam) => ({
     url: `${baseUrl}/scam-types/${scam.slug}`,
+    ...(checksBySlug[scam.slug] ? { lastmod: "2027-01-01" } : {}),
     changefreq: "monthly" as const,
     priority: 0.8,
   }));

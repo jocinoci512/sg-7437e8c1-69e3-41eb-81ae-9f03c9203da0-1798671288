@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { checksBySlug, type SafetyChecks } from "@/data/consumerChecks";
 import Head from "next/head";
 import Link from "next/link";
 import type { GetStaticPaths, GetStaticProps } from "next";
@@ -9,6 +11,7 @@ import { scamTypes, type ScamType } from "@/data/scamTypes";
 
 interface ScamTypePageProps {
   scam: ScamType;
+  checks: SafetyChecks | null;
   related: Pick<ScamType, "code" | "slug" | "name" | "summary">[];
 }
 
@@ -28,15 +31,16 @@ export const getStaticProps: GetStaticProps<ScamTypePageProps> = async ({ params
     name: s.name,
     summary: s.summary,
   }));
-  return { props: { scam: JSON.parse(JSON.stringify(scamTypes[index])) as ScamType, related } };
+  return { props: { checks: checksBySlug[scamTypes[index].slug] ?? null, scam: JSON.parse(JSON.stringify(scamTypes[index])) as ScamType, related } };
 };
 
 const guideHref = (guide: string) => (guide.startsWith("/") ? guide : "/blog/" + guide);
 
-export default function ScamTypePage({ scam, related }: ScamTypePageProps) {
+export default function ScamTypePage({ scam, related, checks }: ScamTypePageProps) {
   const url = SITE + "/scam-types/" + scam.slug;
-  const title = scam.name + ": How It Works & Warning Signs | Cipher Trace";
-  const description = scam.summary;
+  const title = checks ? `${checks.title} | Cipher Trace` : scam.name + ": How It Works & Warning Signs | Cipher Trace";
+  const description = checks?.description ?? scam.summary;
+  const shareImage = SITE + (checks?.blocks[0]?.image ?? "/generated/report-crypto-fraud.png");
 
   const structuredData = [
     {
@@ -51,7 +55,9 @@ export default function ScamTypePage({ scam, related }: ScamTypePageProps) {
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: scam.name + ": how it works and warning signs",
+      headline: scam.name,
+      image: shareImage,
+      ...(checks ? { dateModified: "2027-01-01", articleSection: checks.blocks.map((block) => block.heading) } : {}),
       description,
       url,
       about: scam.aliases.slice(0, 10),
@@ -71,11 +77,11 @@ export default function ScamTypePage({ scam, related }: ScamTypePageProps) {
         <meta property="og:url" content={url} />
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="Cipher Trace" />
-        <meta property="og:image" content={`${SITE}/generated/report-crypto-fraud.png`} />
+        <meta property="og:image" content={shareImage} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={`${SITE}/generated/report-crypto-fraud.png`} />
+        <meta name="twitter:image" content={shareImage} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </Head>
 
@@ -127,6 +133,28 @@ export default function ScamTypePage({ scam, related }: ScamTypePageProps) {
                 ))}
               </ul>
             </section>
+
+            {checks?.blocks.map((block) => (
+              <section key={block.image} className="grid gap-4 border-t border-border pt-12 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10">
+                <div>
+                  <h2 className="text-xl font-semibold leading-snug text-foreground">{block.heading}</h2>
+                </div>
+                <div className="min-w-0 space-y-5">
+                  <Image src={block.image} alt={block.alt} width={1080} height={550} unoptimized loading="lazy" className="h-auto w-full max-w-2xl" />
+                  {block.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="text-lg leading-relaxed text-foreground">{paragraph}</p>
+                  ))}
+                  <h3 className="font-semibold">Sources and related reading</h3>
+                  <ul className="space-y-2">
+                    {block.links.map(({ href, label }) => (
+                      <li key={href}>
+                        <Link href={href} className="font-medium text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            ))}
 
             <section aria-labelledby="next-title" className="grid gap-4 border-t border-border pt-12 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10">
               <h2 id="next-title" className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground md:pt-1">If it happened to you</h2>
