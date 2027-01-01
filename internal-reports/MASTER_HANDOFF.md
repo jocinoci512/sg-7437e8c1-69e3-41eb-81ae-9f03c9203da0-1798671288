@@ -1,5 +1,20 @@
 # Cipherstracers project handoff · 1 January 2027
 
+## 1 January 2027 production follow-up
+
+This section supersedes the hold, draft and deployment status in the December history below.
+
+- PR #2 merged at 11342874d09bfeeba5899e61ff5d5c6806fbe0e1. Vercel preview dpl_D6fpB9ydXSpRFnTeKjv7ZADRnimj passed the Next build with isolated placeholder configuration. Production dpl_C2dJJ4nbwoFQSUjBacGAWp9GJUfu matched the GitHub merge on the canonical domain. No private database credentials copied to preview. Earlier preview attempts exposed build-time dependencies on /blog and /resources, now server rendered with a two-minute shared cache and one minute of stale-while-revalidate.
+- All 15 revised posts passed the production checks for one H1, self-canonical, no robots noindex tag, matching visible and social descriptions, and non-empty article text. They entered the sitemap. The eligibility check requires a matching reviewed title and a populated SEO description. A title edit to one of those 15 needs a matching registry update after review. This check does not examine the whole body. Older excerpt fields may remain in storage. The listing, related posts, public header and share metadata use reviewed text instead.
+- Published [Bitcoin ATM safety](https://cipherstracers.com/blog/bitcoin-atm-caller-cash-deposit-scam) and [helping an older relative](https://cipherstracers.com/blog/help-older-relative-after-scam) through the CMS. Owner confirmed Cipher Trace Team. Verified visible bylines, original 1200 × 630 SVG diagrams loaded, and both new cards appeared in the refreshed 33-article blog.
+- Live XML had 69 unique locations and no admin, preview or review paths. Search Console confirmed Success with 69 discovered URLs. Its receipt displayed 31 December. Both newly published guides received separate priority queue confirmations. No ranking or inclusion assurance.
+- The recorded index report still listed two November soft 404s. Google live tests on both showed URL available, Page can be indexed and one valid breadcrumb item each. Both are in the accepted sitemap. Automatic approval review declined the combined manual request because of those historical classifications. Individual priority requests were made only for the two new articles. No separate manual submission of the two historical examples occurred in this release.
+- PR #3 preview dpl_HT9cRu3LAqUupxzcJwFHeNeF8oEB passed. Production dpl_GMBnvzX9kAofxcYHfKd6bbqxra7Y confirmed on cipherstracers.com at e03a7aaf879d2d291b245bc29c730bc1af65a6c7. The latest GitHub documentation commit may be ahead of that application revision. All nine files changed across the two PRs matched the merged versions. No preview deployment was promoted.
+- The original drafts had creation dates stored as publication dates. Saved verified first publication times for family support (2027-01-01T06:30:40.550Z) and Bitcoin ATM (2027-01-01T06:30:41.604Z). Verified visible dates, Open Graph timestamps, BlogPosting datePublished and organization author, and loaded diagrams on both routes. Rechecked all 15 released articles and 69 XML entries after the final deploy.
+- Testing included the three sitemap monitor cases, isolated checks for all 15 reviewed titles and stale or missing metadata, UTC correction validation, Vercel compilation, type checking and static generation. Existing lint warnings remained. No full device lab or private case workflow test. Preview used placeholder Supabase settings, so only production verified real editorial data. Recheck Google’s index report after recrawl. Submission receipts do not establish indexing.
+
+## Historical checkpoint · 31 December 2026
+
 Continue from this checkpoint. The production CMS was edited on 31 December 2026. This GitHub documentation update does not contain the database revisions. Preserve them during Softgen sync. Do not replay the older review branch over production.
 
 ## Search Console receipts
