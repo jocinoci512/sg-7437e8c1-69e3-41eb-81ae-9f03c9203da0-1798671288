@@ -7,6 +7,8 @@ const baseUrl = "https://cipherstracers.com";
 const POST_PAGE_SIZE = 500;
 
 interface PublishedPost {
+  title: string;
+  seo_description: string | null;
   slug: string;
   updated_at: string | null;
   publish_date: string | null;
@@ -82,7 +84,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   for (let offset = 0; ; offset += POST_PAGE_SIZE) {
     const { data, error } = await supabase
       .from("blog_posts")
-      .select("slug, updated_at, publish_date")
+      .select("slug, title, seo_description, updated_at, publish_date")
       .eq("status", "published")
       .order("slug", { ascending: true })
       .range(offset, offset + POST_PAGE_SIZE - 1);
@@ -92,7 +94,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     if (!data || data.length < POST_PAGE_SIZE) break;
   }
 
-  const blogPages: SitemapPage[] = blogPosts.filter((post) => !isEditorialHold(post.slug)).map((post) => ({
+  const blogPages: SitemapPage[] = blogPosts.filter((post) => !isEditorialHold(post.slug, post.title, post.seo_description)).map((post) => ({
     url: `${baseUrl}/blog/${encodeURIComponent(post.slug)}`,
     lastmod: post.updated_at || post.publish_date || undefined,
     changefreq: "monthly" as const,
