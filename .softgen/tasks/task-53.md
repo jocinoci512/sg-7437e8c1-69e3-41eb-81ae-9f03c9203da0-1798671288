@@ -1,6 +1,6 @@
 ---
 title: Interactive warning-sign checker and scam quiz
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [homepage, interactive, education]
@@ -15,11 +15,11 @@ Addition-only homepage features, no persistence, no case/sales workflow connecti
 2) Scam awareness quiz: 8-10 MCQ questions across crypto, romance, investment, banking, phishing, AI impersonation, online shopping. Immediate explanation per answer, prevention tip, end summary, restart option. No data stored.
 
 ## Checklist
-- [ ] Create src/data/warningSignsChecker.ts: 10 signs with id, label, tip, category
-- [ ] Create src/components/home/scam-awareness/WarningSignsChecker.tsx: checkbox list, dynamic tips panel, reset, disclaimer
-- [ ] Create src/data/scamQuiz.ts: 9 MCQ questions with options, correct index, explanation, tip
-- [ ] Create src/components/home/scam-awareness/ScamQuiz.tsx: question flow, immediate feedback, summary screen, restart
-- [ ] Wire both into src/pages/index.tsx additively
+- [x] Create src/data/warningSignsChecker.ts: 10 signs with id, label, tip, category
+- [x] Create src/components/home/scam-awareness/WarningSignsChecker.tsx: checkbox list, dynamic tips panel, reset, disclaimer
+- [x] Create src/data/scamQuiz.ts: 9 MCQ questions with options, correct index, explanation, tip
+- [x] Create src/components/home/scam-awareness/ScamQuiz.tsx: question flow, immediate feedback, summary screen, restart
+- [x] Wire both into src/pages/index.tsx additively
 
 ## Acceptance
 - Visitor can check warning signs and see relevant tips update live, with a working reset.

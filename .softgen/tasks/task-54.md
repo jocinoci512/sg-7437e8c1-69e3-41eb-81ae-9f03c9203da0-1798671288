@@ -1,6 +1,6 @@
 ---
 title: Safety/evidence guide and manipulation tactics sections
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [homepage, education]
@@ -15,11 +15,11 @@ Two static educational panels, addition-only, no duplication of existing initial
 2) Manipulation tactics section: urgency/fear, emotional manipulation, false authority, fake relationships, unrealistic promises, fabricated social proof, secrecy pressure, repeated money requests, AI impersonation. Short practical examples + independent verification tip per item.
 
 ## Checklist
-- [ ] Review existing homepage initial-response section to avoid duplication
-- [ ] Create src/data/safetySteps.ts and src/data/manipulationTactics.ts
-- [ ] Create src/components/home/scam-awareness/SafetyEvidenceGuide.tsx
-- [ ] Create src/components/home/scam-awareness/ManipulationTacticsSection.tsx
-- [ ] Wire both into src/pages/index.tsx additively
+- [x] Review existing homepage initial-response section to avoid duplication
+- [x] Create src/data/safetySteps.ts and src/data/manipulationTactics.ts
+- [x] Create src/components/home/scam-awareness/SafetyEvidenceGuide.tsx
+- [x] Create src/components/home/scam-awareness/ManipulationTacticsSection.tsx
+- [x] Wire both into src/pages/index.tsx additively
 
 ## Acceptance
 - Both sections appear on homepage with distinct content from the existing response guidance, each item has a practical example/tip.
