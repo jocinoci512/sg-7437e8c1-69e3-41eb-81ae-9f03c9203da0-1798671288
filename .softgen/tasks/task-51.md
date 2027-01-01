@@ -1,6 +1,6 @@
 ---
 title: Homepage scam awareness education section
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [homepage, education, scam-types]
@@ -31,7 +31,7 @@ No fabricated stats/testimonials/guarantees. Semantic h2/h3. Keyboard-accessible
 - [x] Create src/components/home/scam-awareness/ScamCategoryCard.tsx: expandable card, keyboard accessible
 - [x] Create src/components/home/scam-awareness/ScamAwarenessSection.tsx: heading, subtitle, grid of 8 cards, Explore All Scam Types link
 - [x] Wire isolated section into src/pages/index.tsx additively (no other changes to file)
-- [ ] Run check_for_errors and confirm no other homepage section changed
+- [x] Run check_for_errors and confirm no other homepage section changed
 
 ## Acceptance
 - New "Recognize the Scam. Protect Yourself." section appears on the homepage with 8 expandable categories, each linking to a real existing page.
