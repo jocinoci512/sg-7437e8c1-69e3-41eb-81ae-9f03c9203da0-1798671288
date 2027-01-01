@@ -12,6 +12,7 @@ import { ScamAlertFeed, type ScamAlert } from "@/components/home/ScamAlertFeed";
 import { CaseMetrics } from "@/components/home/CaseMetrics";
 import { TrustBadges } from "@/components/home/TrustBadges";
 import { ClientStories, type ClientVideo, type CountryHelped } from "@/components/home/ClientStories";
+import TestimonialsSection, { type ClientTestimonial } from "@/components/home/TestimonialsSection";
 import { supabase } from "@/integrations/supabase/client";
 import { isEditorialHold } from "@/lib/editorialHolds";
 
@@ -20,6 +21,7 @@ interface HomePageProps {
   latestAlerts: ScamAlert[];
   clientVideos: ClientVideo[];
   countriesHelped: CountryHelped[];
+  testimonials: ClientTestimonial[];
 }
 
 export async function getStaticProps() {
@@ -40,6 +42,12 @@ export async function getStaticProps() {
   const { data: videos } = await supabase
     .from("client_videos")
     .select("id, vimeo_id, title, scam_type, country, country_code, description")
+    .eq("is_published", true)
+    .order("sort_order", { ascending: true });
+
+  const { data: testimonialRows } = await supabase
+    .from("client_testimonials")
+    .select("id, client_label, quote, country, scam_type")
     .eq("is_published", true)
     .order("sort_order", { ascending: true });
 
@@ -66,12 +74,13 @@ export async function getStaticProps() {
       latestAlerts: (alerts || []) as ScamAlert[],
       clientVideos,
       countriesHelped,
+      testimonials: (testimonialRows || []) as ClientTestimonial[],
     },
     revalidate: 300,
   };
 }
 
-export default function HomePage({ latestArticles, latestAlerts, clientVideos, countriesHelped }: HomePageProps) {
+export default function HomePage({ latestArticles, latestAlerts, clientVideos, countriesHelped, testimonials }: HomePageProps) {
   // JSON-LD Structured Data for rich snippets in Google Search
   const structuredData = {
     "@context": "https://schema.org",
@@ -135,6 +144,8 @@ export default function HomePage({ latestArticles, latestAlerts, clientVideos, c
           <CaseMetrics />
 
           <ClientStories videos={clientVideos} countries={countriesHelped} />
+
+          <TestimonialsSection testimonials={testimonials} />
 
           {/* How We Help */}
           <HowWeHelp />
