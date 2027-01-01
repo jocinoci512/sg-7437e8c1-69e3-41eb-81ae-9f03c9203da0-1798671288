@@ -32,6 +32,9 @@ No fabricated stats/testimonials/guarantees. Semantic h2/h3. Keyboard-accessible
 - [x] Create src/components/home/scam-awareness/ScamAwarenessSection.tsx: heading, subtitle, grid of 8 cards, Explore All Scam Types link
 - [x] Wire isolated section into src/pages/index.tsx additively (no other changes to file)
 - [x] Run check_for_errors and confirm no other homepage section changed
+- [x] Add IntersectionObserver-based staggered scroll-reveal animation, motion-reduce safe, with JS-failure fallback
+- [x] Verify all 8 Learn More hrefs against src/data/scamTypes.ts
+- [x] Write QA/handoff report to internal-reports/
 
 ## Acceptance
 - New "Recognize the Scam. Protect Yourself." section appears on the homepage with 8 expandable categories, each linking to a real existing page.
