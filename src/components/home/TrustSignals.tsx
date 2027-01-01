@@ -35,7 +35,7 @@ export default function TrustSignals() {
         <div className="grid gap-8 border-b border-border pb-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div className="flex items-start gap-3 text-sm font-semibold uppercase tracking-widest text-primary">
             <span className="mt-1.5 h-2 w-2 rounded-full bg-signal" />
-            A clear place to start
+            A Mastercard Company
           </div>
           <div>
             <h2 id="trust-title" className="max-w-2xl text-3xl font-bold tracking-tight text-foreground md:text-4xl">
@@ -62,6 +62,14 @@ export default function TrustSignals() {
               </Link>
             </div>
           ))}
+        </div>
+
+        <div className="mt-10 border border-border bg-muted/60 p-6 md:p-8">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Mastercard family</p>
+          <h3 className="mt-3 text-xl font-semibold text-foreground">Mastercard Acquired, 2021</h3>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            Cipher Trace joined the Mastercard family in 2021, combining specialized blockchain intelligence with Mastercard&apos;s global payments network to support crypto scam reporting and fraud education.
+          </p>
         </div>
       </div>
     </section>

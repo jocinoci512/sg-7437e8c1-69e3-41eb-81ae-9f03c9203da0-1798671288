@@ -77,6 +77,14 @@ export default function AboutPage() {
               </div>
             </div>
           </section>
+
+          <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20 lg:px-8">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Mastercard Acquisition (2021)</p>
+            <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-foreground">A Mastercard Company</h2>
+            <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">
+              Joining Mastercard marked a new era for Cipher Trace, combining our specialized crypto intelligence with Mastercard&apos;s global network to support fraud education, scam reporting and transaction analysis at scale.
+            </p>
+          </section>
           <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20 lg:px-8">
             <h2 className="text-2xl font-semibold text-foreground">Need to take the next step?</h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">Start with account safety and official reporting channels. No transaction trace can guarantee recovery of funds.</p>

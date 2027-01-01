@@ -10,7 +10,7 @@ export function HeroSection() {
         <div>
           <p className="trace-reveal flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-blue-200">
             <span aria-hidden="true" className="h-px w-8 bg-primary" />
-            Blockchain tracing &amp; scam reporting
+            Blockchain Intelligence &bull; A Mastercard Company
           </p>
 
           <h1

@@ -22,7 +22,7 @@ export default function Document() {
         <link rel="icon" href="/favicon.ico" />
         
         {/* SEO & Security - Enhanced for better Google indexing */}
-        <meta name="author" content="Cipher Trace" />
+        <meta name="author" content="Cipher Trace, a Mastercard Company" />
         <meta name="language" content="English" />
       </Head>
       <body className="antialiased">

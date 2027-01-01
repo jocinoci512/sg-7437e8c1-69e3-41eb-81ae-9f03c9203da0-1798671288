@@ -98,7 +98,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} Cipher Trace. Blockchain tracing does not guarantee the recovery of funds.</p>
+          <p>© {new Date().getFullYear()} Cipher Trace, a Mastercard Company. Blockchain tracing does not guarantee the recovery of funds.</p>
           <Link href="/admin" className="transition-colors hover:text-slate-300">
             Admin
           </Link>

@@ -92,21 +92,25 @@ export default function HomePage({ latestArticles, latestAlerts, clientVideos, c
     "url": "https://cipherstracers.com",
     "logo": "https://cipherstracers.com/favicon.ico",
     "description": "Educational guidance on scam warning signs, blockchain transaction records and preserving evidence for reports.",
-    "areaServed": "Worldwide"
+    "areaServed": "Worldwide",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "Mastercard"
+    }
   };
 
   return (
     <>
       <Head>
-        <title>Cipher Trace | Crypto Scam Reporting & Blockchain Tracing</title>
+        <title>Cipher Trace, a Mastercard Company | Crypto Scam Reporting & Blockchain Tracing</title>
         <meta 
           name="description" 
-          content="Lost crypto to a scam? Cipher Trace helps you organise evidence, trace where funds moved on the blockchain, and prepare a clear report for exchanges and law enforcement." 
+          content="Cipher Trace, a Mastercard Company, helps you organise evidence, trace where funds moved on the blockchain, and prepare a clear report for exchanges and law enforcement." 
         />
         
         {/* Enhanced Open Graph tags */}
-        <meta property="og:title" content="Cipher Trace | Crypto Scam Reporting & Blockchain Tracing" />
-        <meta property="og:description" content="Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
+        <meta property="og:title" content="Cipher Trace, a Mastercard Company | Crypto Scam Reporting & Blockchain Tracing" />
+        <meta property="og:description" content="A Mastercard Company. Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
         <meta property="og:url" content="https://cipherstracers.com" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
@@ -115,12 +119,12 @@ export default function HomePage({ latestArticles, latestAlerts, clientVideos, c
         
         {/* Enhanced Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Cipher Trace | Crypto Scam Reporting & Blockchain Tracing" />
-        <meta name="twitter:description" content="Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
+        <meta name="twitter:title" content="Cipher Trace, a Mastercard Company | Crypto Scam Reporting & Blockchain Tracing" />
+        <meta name="twitter:description" content="A Mastercard Company. Organise your evidence, trace where funds moved, and prepare a clear report for exchanges and authorities." />
         <meta name="twitter:image" content="https://cipherstracers.com/generated/blockchain-investigation.png" />
         
         {/* Additional SEO meta tags */}
-        <meta name="author" content="Cipher Trace" />
+        <meta name="author" content="Cipher Trace, a Mastercard Company" />
         
         {/* Canonical URL */}
         <link rel="canonical" href="https://cipherstracers.com" />
