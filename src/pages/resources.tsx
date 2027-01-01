@@ -1,4 +1,4 @@
-import { GetStaticProps } from "next";
+import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ import { BookOpen, ArrowRight, Calendar, User } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { SEO } from "@/components/SEO";
-import { isEditorialHold } from "@/lib/editorialHolds";
+import { isEditorialHold, articleSummary } from "@/lib/editorialHolds";
 
 type BlogPost = Pick<Tables<"blog_posts">, "id" | "title" | "slug" | "excerpt" | "category" | "author_name" | "publish_date" | "created_at" | "read_time">;
 
@@ -173,17 +173,18 @@ export default function ResourcesPage({ latestPosts, topics }: ResourcesPageProp
   );
 }
 
-// PERFORMANCE: Use ISR instead of SSR - 100x faster
-export const getStaticProps: GetStaticProps<ResourcesPageProps> = async () => {
+export const getServerSideProps: GetServerSideProps<ResourcesPageProps> = async ({ res }) => {
   const { data: posts, error } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, excerpt, category, author_name, publish_date, created_at, read_time")
+    .select("id, title, slug, excerpt, seo_description, category, author_name, publish_date, created_at, read_time")
     .eq("status", "published")
     .order("publish_date", { ascending: false });
 
   if (error) throw error;
 
-  const published = (posts || []).filter((post) => !isEditorialHold(post.slug));
+  res.setHeader("Cache-Control", "public, s-maxage=120, stale-while-revalidate=60");
+  const published = (posts || []).filter((post) => !isEditorialHold(post.slug, post.title, post.seo_description))
+    .map((post) => ({ ...post, excerpt: articleSummary(post) }));
   const counts = published.reduce<Record<string, number>>((acc, post) => {
     if (post.category) acc[post.category] = (acc[post.category] || 0) + 1;
     return acc;
@@ -193,6 +194,5 @@ export const getStaticProps: GetStaticProps<ResourcesPageProps> = async () => {
       latestPosts: published.slice(0, 9),
       topics: Object.entries(counts).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count),
     },
-    revalidate: 3600,
   };
 };

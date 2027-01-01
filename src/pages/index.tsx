@@ -10,7 +10,7 @@ import HowWeHelp from "@/components/home/HowWeHelp";
 import BlogPreview, { type PreviewArticle } from "@/components/home/BlogPreview";
 import { ScamAlertFeed, type ScamAlert } from "@/components/home/ScamAlertFeed";
 import { supabase } from "@/integrations/supabase/client";
-import { isEditorialHold } from "@/lib/editorialHolds";
+import { isEditorialHold, articleSummary } from "@/lib/editorialHolds";
 
 interface HomePageProps {
   latestArticles: PreviewArticle[];
@@ -20,7 +20,7 @@ interface HomePageProps {
 export async function getStaticProps() {
   const { data } = await supabase
     .from("blog_posts")
-    .select("slug, title, category, excerpt, read_time, publish_date, featured_image")
+    .select("slug, title, category, excerpt, seo_description, read_time, publish_date, featured_image")
     .eq("status", "published")
     .order("publish_date", { ascending: false })
     .limit(30);
@@ -34,7 +34,7 @@ export async function getStaticProps() {
 
   return {
     props: {
-      latestArticles: (data || []).filter((post) => !isEditorialHold(post.slug)).slice(0, 3),
+      latestArticles: (data || []).filter((post) => !isEditorialHold(post.slug, post.title, post.seo_description)).slice(0, 3).map((post) => ({ ...post, excerpt: articleSummary(post) })),
       latestAlerts: (alerts || []) as ScamAlert[],
     },
     revalidate: 300,

@@ -10,7 +10,7 @@ import { StarRating } from "@/components/feedback/StarRating";
 import { ImageWithShimmer } from "@/components/ui/image-with-shimmer";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
-import { isEditorialHold } from "@/lib/editorialHolds";
+import { isEditorialHold, articleSummary, usesReviewedCopy } from "@/lib/editorialHolds";
 
 type BlogPost = Tables<"blog_posts">;
 
@@ -47,7 +47,12 @@ const formatDate = (value: string) =>
 export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostProps) {
   const url = `${siteUrl}/blog/${encodeURIComponent(post.slug)}`;
   const canonical = url;
-  const description = post.seo_description || post.excerpt || post.content.replace(/<[^>]+>/g, "").substring(0, 160);
+  const held = isEditorialHold(post.slug, post.title, post.seo_description);
+  const reviewed = usesReviewedCopy(post.slug);
+  const summary = articleSummary(post);
+  const teamByline = ["bitcoin-atm-caller-cash-deposit-scam", "help-older-relative-after-scam"].includes(post.slug)
+    && post.author_name === "Cipher Trace Team";
+  const description = post.seo_description || summary || post.content.replace(/<[^>]+>/g, "").substring(0, 160);
   const imagePath = post.og_image || post.featured_image;
   const image = imagePath
     ? imagePath.startsWith("https://") ? imagePath : imagePath.startsWith("/") ? `${siteUrl}${imagePath}` : fallbackImage
@@ -63,6 +68,7 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
+    ...(teamByline ? { author: { "@type": "Organization", name: "Cipher Trace Team" } } : {}),
     description,
     image,
     datePublished: published,
@@ -84,21 +90,21 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
   return (
     <>
       <Head>
-        {isEditorialHold(post.slug) && <meta name="robots" content="noindex, follow" />}
+        {held && <meta name="robots" content="noindex, follow" />}
         <title>{post.seo_title || `${post.title} | Cipher Trace`}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonical} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={post.og_title || post.seo_title || post.title} />
-        <meta property="og:description" content={post.og_description || description} />
+        <meta property="og:title" content={reviewed ? post.title : post.og_title || post.seo_title || post.title} />
+        <meta property="og:description" content={reviewed ? description : post.og_description || description} />
         <meta property="og:image" content={image} />
         <meta property="og:url" content={canonical} />
         <meta property="og:site_name" content="Cipher Trace" />
         <meta property="article:published_time" content={published} />
         <meta property="article:modified_time" content={modified} />
         <meta name="twitter:card" content={post.twitter_card || "summary_large_image"} />
-        <meta name="twitter:title" content={post.twitter_title || post.og_title || post.seo_title || post.title} />
-        <meta name="twitter:description" content={post.twitter_description || post.og_description || description} />
+        <meta name="twitter:title" content={reviewed ? post.title : post.twitter_title || post.og_title || post.seo_title || post.title} />
+        <meta name="twitter:description" content={reviewed ? description : post.twitter_description || post.og_description || description} />
         <meta name="twitter:image" content={twitterImage} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
@@ -127,8 +133,9 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
 
               <h1 className="mt-8 text-3xl font-semibold leading-[1.1] tracking-tight text-balance md:text-5xl">{post.title}</h1>
 
-              {post.excerpt && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{post.excerpt}</p>}
+              {summary && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{summary}</p>}
 
+              {teamByline && <p className="mt-4 text-slate-200">By Cipher Trace Team</p>}
               <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-6 font-mono text-xs uppercase tracking-wider">
                 <div>
                   <dt className="text-slate-500">Published</dt>
@@ -174,7 +181,7 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
               <section className="mt-12 bg-ink p-8 text-ink-foreground md:p-10" aria-labelledby="article-cta">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-200">Need help with a case?</p>
                 <h2 id="article-cta" className="mt-3 text-2xl font-semibold tracking-tight">Start with the transaction records you have.</h2>
-                <p className="mt-3 text-slate-300">Share wallet addresses, transaction hashes and dates. Never include a seed phrase or private key.</p>
+                <p className="mt-3 text-slate-300">Keep transaction records private. Contact your payment provider directly and use official reporting channels. Never share passwords, recovery phrases or private keys.</p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <Link href="/report-scam" className="group inline-flex items-center justify-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
                     Start a report
@@ -240,7 +247,7 @@ export const getServerSideProps: GetServerSideProps<BlogPostProps> = async ({ pa
   const postTags = (post.tags || []) as string[];
   const { data: candidatePosts, error: relatedError } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, excerpt, category, featured_image, read_time, publish_date, tags")
+    .select("id, title, slug, excerpt, seo_description, category, featured_image, read_time, publish_date, tags")
     .eq("status", "published")
     .neq("id", post.id)
     .order("publish_date", { ascending: false })
@@ -249,7 +256,7 @@ export const getServerSideProps: GetServerSideProps<BlogPostProps> = async ({ pa
   if (relatedError) throw relatedError;
 
   const relatedPosts: RelatedPost[] = (candidatePosts || [])
-    .filter((candidate) => !isEditorialHold(candidate.slug))
+    .filter((candidate) => !isEditorialHold(candidate.slug, candidate.title, candidate.seo_description))
     .map((candidate) => {
       const candidateTags = (candidate.tags || []) as string[];
       const sharedTagCount = candidateTags.filter((t) => postTags.includes(t)).length;
@@ -262,7 +269,7 @@ export const getServerSideProps: GetServerSideProps<BlogPostProps> = async ({ pa
       id: candidate.id,
       title: candidate.title,
       slug: candidate.slug,
-      excerpt: candidate.excerpt || "",
+      excerpt: articleSummary(candidate) || "",
       category: candidate.category || "",
       featured_image: candidate.featured_image,
       read_time: candidate.read_time || 5,

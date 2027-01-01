@@ -1,4 +1,4 @@
-import { GetStaticProps } from "next";
+import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import { useState, useEffect } from "react";
@@ -13,7 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { Search, Calendar, ArrowRight, BookOpen } from "lucide-react";
 import { ImageWithShimmer } from "@/components/ui/image-with-shimmer";
-import { isEditorialHold } from "@/lib/editorialHolds";
+import { isEditorialHold, articleSummary } from "@/lib/editorialHolds";
 
 type BlogPost = Tables<"blog_posts">;
 
@@ -292,18 +292,19 @@ export default function BlogIndexPage({ posts, categories }: BlogIndexProps) {
   );
 }
 
-// PERFORMANCE: Use ISR instead of SSR - 100x faster page loads
-export const getStaticProps: GetStaticProps = async () => {
+export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   // PERFORMANCE: Select only needed fields INCLUDING featured_image for image display
   const { data: posts, error } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, excerpt, category, publish_date, created_at, read_time, featured_image, featured_image_alt")
+    .select("id, title, slug, excerpt, seo_description, category, publish_date, created_at, read_time, featured_image, featured_image_alt")
     .eq("status", "published")
     .order("publish_date", { ascending: false });
 
   if (error) throw error;
 
-  const eligiblePosts = (posts || []).filter((post) => !isEditorialHold(post.slug));
+  res.setHeader("Cache-Control", "public, s-maxage=120, stale-while-revalidate=60");
+  const eligiblePosts = (posts || []).filter((post) => !isEditorialHold(post.slug, post.title, post.seo_description))
+    .map((post) => ({ ...post, excerpt: articleSummary(post) }));
   const categories = [...new Set(eligiblePosts.map((p) => p.category).filter((c): c is string => c !== null))];
 
   return {
@@ -311,6 +312,5 @@ export const getStaticProps: GetStaticProps = async () => {
       posts: eligiblePosts,
       categories,
     },
-    revalidate: 3600, // Regenerate every hour (ISR)
   };
 };
