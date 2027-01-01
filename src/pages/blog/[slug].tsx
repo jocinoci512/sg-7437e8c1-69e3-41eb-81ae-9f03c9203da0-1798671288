@@ -67,6 +67,7 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
     image,
     datePublished: published,
     dateModified: modified,
+    author: { "@type": "Organization", name: "Cipher Trace" },
     publisher: { "@type": "Organization", name: "Cipher Trace", logo: { "@type": "ImageObject", url: `${siteUrl}/favicon.ico` } },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };
@@ -215,7 +216,7 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
 }
 
 export const getServerSideProps: GetServerSideProps<BlogPostProps> = async ({ params, res }) => {
-  res.setHeader("Cache-Control", "no-store, max-age=0");
+  res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
   const slug = params?.slug as string;
   if (!slug) return { notFound: true };
 

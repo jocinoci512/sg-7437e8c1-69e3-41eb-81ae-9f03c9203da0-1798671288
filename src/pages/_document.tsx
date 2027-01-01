@@ -1,4 +1,5 @@
 import { Html, Head, Main, NextScript } from "next/document";
+import Script from "next/script";
 
 export default function Document() {
   return (
@@ -11,13 +12,6 @@ export default function Document() {
         <link rel="preconnect" href="https://analytics.ahrefs.com" />
         <link rel="dns-prefetch" href="https://player.vimeo.com" />
         
-        {/* Ahrefs Analytics */}
-        <script 
-          src="https://analytics.ahrefs.com/analytics.js" 
-          data-key="ENpH7DTlHJ9NJ4qAA0w+nw" 
-          async
-        />
-
         {/* Favicon */}
         <link rel="icon" href="/favicon.ico" />
         
@@ -28,6 +22,11 @@ export default function Document() {
       <body className="antialiased">
         <Main />
         <NextScript />
+        <Script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="ENpH7DTlHJ9NJ4qAA0w+nw"
+          strategy="lazyOnload"
+        />
       </body>
     </Html>
   );
