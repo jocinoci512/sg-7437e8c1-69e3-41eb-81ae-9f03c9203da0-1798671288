@@ -17,14 +17,21 @@ const reviewedTitles = new Map<string, string>([
   ["who-can-recover-stolen-crypto-legitimate-experts", "How to check a cryptocurrency recovery offer"],
 ]);
 
-export const editorialHoldSlugs = new Set(reviewedTitles.keys());
+// Stored HTML contains literal omissions and broken tags. Preserve rows and URLs for review.
+const incompleteBodies = new Set([
+  "cryptocurrency-wallet-security-best-practices",
+  "pig-butchering-scams-complete-guide",
+  "telegram-whatsapp-crypto-scam-awareness",
+  "usdt-stablecoin-scams-security"
+]);
+export const editorialHoldSlugs = new Set([...Array.from(reviewedTitles.keys()), ...Array.from(incompleteBodies)]);
 
 export function isEditorialHold(slug: string, title?: string, description?: string | null): boolean {
-  return editorialHoldSlugs.has(slug) && (reviewedTitles.get(slug) !== title || !description?.trim());
+  return incompleteBodies.has(slug) || reviewedTitles.has(slug) && (reviewedTitles.get(slug) !== title || !description?.trim());
 }
 
 export function usesReviewedCopy(slug: string): boolean {
-  return editorialHoldSlugs.has(slug) || ["blockchain-forensics-explained", "how-to-spot-crypto-scams",
+  return reviewedTitles.has(slug) || ["blockchain-forensics-explained", "how-to-spot-crypto-scams",
     "bitcoin-atm-caller-cash-deposit-scam", "help-older-relative-after-scam"].includes(slug);
 }
 

@@ -13,10 +13,11 @@ try {
 for(let width of [375,1440]){
 let page=await browser.newPage({viewport:{width,height:width===375?812:960},javaScriptEnabled:true})
 await page.route('**/*',async r=>{let u=new URL(r.request().url()),p=u.pathname
+if(u.origin!=='https://cipherstracers.com')return r.abort()
 if(p.endsWith('.css'))return r.fulfill({path:css+p.split('/').pop(),contentType:'text/css'})
 if(p.startsWith('/guides/check-'))return r.fulfill({path:'public'+p,contentType:'image/webp'})
 if(p.startsWith('/scam-types/')&&r.request().resourceType()==='document')return r.fulfill({path:dir+p.slice(12)+'.html',contentType:'text/html'})
-if(p.startsWith('/_next/static/') && p.endsWith('.js')) return r.fulfill({path:'.next/static/'+p.slice('/_next/static/'.length),contentType:'application/javascript'})
+if(p.startsWith('/_next/static/') && p.endsWith('.js')) return r.fulfill({path:'.next/static/'+p.slice('/_next/static/'.length).replace(/%5B/gi,'[').replace(/%5D/gi,']'),contentType:'application/javascript'})
 return r.abort()})
 for(let [slug,d] of Object.entries(checks)){
 let url='https://cipherstracers.com/scam-types/'+slug
