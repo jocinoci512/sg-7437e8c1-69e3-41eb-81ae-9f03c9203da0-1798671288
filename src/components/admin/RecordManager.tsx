@@ -20,6 +20,12 @@ export interface FieldConfig {
   options?: string[];
   placeholder?: string;
   help?: string;
+  minLength?: number;
+  maxLength?: number;
+  min?: number;
+  max?: number;
+  pattern?: RegExp;
+  patternMessage?: string;
 }
 
 export type RecordRow = Record<string, unknown> & { id: string; is_published?: boolean };
@@ -36,8 +42,38 @@ interface RecordManagerProps {
 }
 
 type FormState = Record<string, string>;
+type FormErrors = Record<string, string>;
 
 const db = supabase as unknown as SupabaseClient;
+
+const validateField = (field: FieldConfig, rawValue: string): string | null => {
+  const value = rawValue.trim();
+  if (field.required && value === "") return `${field.label} is required`;
+  if (value === "") return null;
+  if (field.minLength !== undefined && value.length < field.minLength) {
+    return `${field.label} needs at least ${field.minLength} characters`;
+  }
+  if (field.maxLength !== undefined && value.length > field.maxLength) {
+    return `${field.label} must be ${field.maxLength} characters or fewer`;
+  }
+  if (field.pattern && !field.pattern.test(value)) {
+    return field.patternMessage || `${field.label} is not in the expected format`;
+  }
+  if (field.type === "number") {
+    const num = Number(value);
+    if (Number.isNaN(num)) return `${field.label} must be a number`;
+    if (field.min !== undefined && num < field.min) return `${field.label} must be ${field.min} or more`;
+    if (field.max !== undefined && num > field.max) return `${field.label} must be ${field.max} or less`;
+  }
+  if (field.type === "url") {
+    try {
+      new URL(value);
+    } catch {
+      return `${field.label} must be a valid URL`;
+    }
+  }
+  return null;
+};
 
 const toInputValue = (field: FieldConfig, value: unknown): string => {
   if (value === null || value === undefined) return "";
@@ -65,6 +101,7 @@ export function RecordManager({ table, title, description, fields, orderBy, defa
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>({});
+  const [errors, setErrors] = useState<FormErrors>({});
   const [saving, setSaving] = useState(false);
 
   const load = useCallback(async () => {
@@ -82,12 +119,18 @@ export function RecordManager({ table, title, description, fields, orderBy, defa
     load();
   }, [load]);
 
+  const setFieldValue = (name: string, value: string) => {
+    setForm((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: "" }));
+  };
+
   const openCreate = () => {
     const initial: FormState = {};
     fields.forEach((f) => {
       initial[f.name] = defaults[f.name] ?? (f.type === "select" && f.options ? f.options[0] : "");
     });
     setForm(initial);
+    setErrors({});
     setEditingId(null);
     setOpen(true);
   };
@@ -98,15 +141,22 @@ export function RecordManager({ table, title, description, fields, orderBy, defa
       initial[f.name] = toInputValue(f, row[f.name]);
     });
     setForm(initial);
+    setErrors({});
     setEditingId(row.id);
     setOpen(true);
   };
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
-    const missing = fields.find((f) => f.required && !form[f.name]?.trim());
-    if (missing) {
-      toast({ title: `${missing.label} is required`, variant: "destructive" });
+    const nextErrors: FormErrors = {};
+    fields.forEach((f) => {
+      const message = validateField(f, form[f.name] ?? "");
+      if (message) nextErrors[f.name] = message;
+    });
+    setErrors(nextErrors);
+    const firstError = Object.values(nextErrors)[0];
+    if (firstError) {
+      toast({ title: firstError, variant: "destructive" });
       return;
     }
     setSaving(true);
@@ -222,13 +272,15 @@ export function RecordManager({ table, title, description, fields, orderBy, defa
                     value={form[field.name] ?? ""}
                     placeholder={field.placeholder}
                     rows={4}
-                    onChange={(e) => setForm((prev) => ({ ...prev, [field.name]: e.target.value }))}
+                    maxLength={field.maxLength}
+                    onChange={(e) => setFieldValue(field.name, e.target.value)}
+                    aria-invalid={!!errors[field.name]}
                   />
                 ) : field.type === "select" ? (
                   <select
                     id={`${table}-${field.name}`}
                     value={form[field.name] ?? ""}
-                    onChange={(e) => setForm((prev) => ({ ...prev, [field.name]: e.target.value }))}
+                    onChange={(e) => setFieldValue(field.name, e.target.value)}
                     className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
                   >
                     {(field.options || []).map((option) => (
@@ -241,10 +293,15 @@ export function RecordManager({ table, title, description, fields, orderBy, defa
                     type={field.type === "datetime" ? "datetime-local" : field.type === "number" ? "number" : field.type === "url" ? "url" : "text"}
                     value={form[field.name] ?? ""}
                     placeholder={field.placeholder}
-                    onChange={(e) => setForm((prev) => ({ ...prev, [field.name]: e.target.value }))}
+                    maxLength={field.maxLength}
+                    min={field.min}
+                    max={field.max}
+                    onChange={(e) => setFieldValue(field.name, e.target.value)}
+                    aria-invalid={!!errors[field.name]}
                   />
                 )}
-                {field.help && <p className="text-xs text-slate-500">{field.help}</p>}
+                {errors[field.name] && <p className="text-xs text-red-600">{errors[field.name]}</p>}
+                {!errors[field.name] && field.help && <p className="text-xs text-slate-500">{field.help}</p>}
               </div>
             ))}
             <DialogFooter>

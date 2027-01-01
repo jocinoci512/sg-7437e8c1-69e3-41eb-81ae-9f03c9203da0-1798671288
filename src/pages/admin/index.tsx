@@ -953,13 +953,13 @@ export default function AdminDashboard() {
                 title="Client Video Testimonials"
                 description="Add real, consented video testimonials from clients. Each entry needs a Vimeo video ID. New entries are hidden from the homepage until you publish them."
                 fields={[
-                  { name: "title", label: "Title", type: "text", required: true, placeholder: "How we helped recover a pig-butchering loss" },
-                  { name: "vimeo_id", label: "Vimeo video ID", type: "text", required: true, placeholder: "e.g. 824804225", help: "The numeric ID from the Vimeo video URL, not the full link." },
-                  { name: "scam_type", label: "Scam type", type: "text", placeholder: "Pig-butchering, romance scam, fake exchange..." },
-                  { name: "country", label: "Client country", type: "text", placeholder: "Kenya" },
-                  { name: "country_code", label: "Country code (ISO 2-letter)", type: "text", placeholder: "KE" },
-                  { name: "description", label: "Description", type: "textarea", placeholder: "Brief, factual context for this story" },
-                  { name: "sort_order", label: "Sort order", type: "number", placeholder: "0" }
+                  { name: "title", label: "Title", type: "text", required: true, maxLength: 120, placeholder: "How we helped recover a pig-butchering loss" },
+                  { name: "vimeo_id", label: "Vimeo video ID", type: "text", required: true, pattern: /^[0-9]+$/, patternMessage: "Enter the numeric Vimeo ID only, e.g. 824804225 — not the full link.", placeholder: "e.g. 824804225", help: "The numeric ID from the Vimeo video URL, not the full link." },
+                  { name: "scam_type", label: "Scam type", type: "text", maxLength: 80, placeholder: "Pig-butchering, romance scam, fake exchange..." },
+                  { name: "country", label: "Client country", type: "text", maxLength: 60, placeholder: "Kenya" },
+                  { name: "country_code", label: "Country code (ISO 2-letter)", type: "text", pattern: /^[A-Za-z]{2}$/, patternMessage: "Use a 2-letter ISO country code, e.g. KE.", maxLength: 2, placeholder: "KE" },
+                  { name: "description", label: "Description", type: "textarea", maxLength: 500, placeholder: "Brief, factual context for this story" },
+                  { name: "sort_order", label: "Sort order", type: "number", min: 0, max: 999, placeholder: "0" }
                 ]}
                 orderBy={{ column: "sort_order", ascending: true }}
                 defaults={{ sort_order: "0" }}
@@ -977,11 +977,11 @@ export default function AdminDashboard() {
                 title="Client Testimonials"
                 description="Add real, consented written testimonials. Use a first name and last initial or a country label instead of a full name unless the client agreed to be fully named. New entries are hidden from the homepage until you publish them."
                 fields={[
-                  { name: "client_label", label: "Client label", type: "text", required: true, placeholder: "Amara K., Lagos" },
-                  { name: "quote", label: "Quote", type: "textarea", required: true, placeholder: "What the client actually said, verified by you" },
-                  { name: "country", label: "Country", type: "text", placeholder: "Nigeria" },
-                  { name: "scam_type", label: "Scam type", type: "text", placeholder: "Fake exchange, romance scam, pig-butchering..." },
-                  { name: "sort_order", label: "Sort order", type: "number", placeholder: "0" }
+                  { name: "client_label", label: "Client label", type: "text", required: true, minLength: 2, maxLength: 80, placeholder: "Amara K., Lagos" },
+                  { name: "quote", label: "Quote", type: "textarea", required: true, minLength: 20, maxLength: 600, placeholder: "What the client actually said, verified by you" },
+                  { name: "country", label: "Country", type: "text", maxLength: 60, placeholder: "Nigeria" },
+                  { name: "scam_type", label: "Scam type", type: "text", maxLength: 80, placeholder: "Fake exchange, romance scam, pig-butchering..." },
+                  { name: "sort_order", label: "Sort order", type: "number", min: 0, max: 999, placeholder: "0" }
                 ]}
                 orderBy={{ column: "sort_order", ascending: true }}
                 defaults={{ sort_order: "0" }}
