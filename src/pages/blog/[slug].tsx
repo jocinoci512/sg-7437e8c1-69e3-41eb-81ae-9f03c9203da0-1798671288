@@ -62,7 +62,8 @@ export default function BlogPostPage({ post, comments, relatedPosts }: BlogPostP
     ? twitterPath.startsWith("https://") ? twitterPath : twitterPath.startsWith("/") ? `${siteUrl}${twitterPath}` : image
     : image;
   const published = post.publish_date || post.created_at;
-  const modified = post.last_updated || post.updated_at || published;
+  const modified = [published, post.updated_at, post.last_updated].reduce<string>((latest, date) =>
+    date && Date.parse(date) > Date.parse(latest) ? date : latest, published);
 
   const articleSchema = {
     "@context": "https://schema.org",
