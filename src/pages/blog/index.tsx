@@ -1,3 +1,4 @@
+import { restoreArticle } from "@/lib/articleRepairs";
 import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
@@ -296,14 +297,14 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   // PERFORMANCE: Select only needed fields INCLUDING featured_image for image display
   const { data: posts, error } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, excerpt, seo_description, category, publish_date, created_at, read_time, featured_image, featured_image_alt")
+    .select("id, title, slug, excerpt, seo_description, category, publish_date, created_at, read_time, featured_image, featured_image_alt, updated_at")
     .eq("status", "published")
     .order("publish_date", { ascending: false });
 
   if (error) throw error;
 
   res.setHeader("Cache-Control", "public, s-maxage=120, stale-while-revalidate=60");
-  const eligiblePosts = (posts || []).filter((post) => !isEditorialHold(post.slug, post.title, post.seo_description))
+  const eligiblePosts = (posts || []).map(post => restoreArticle(post)).filter((post) => !isEditorialHold(post.slug, post.title, post.seo_description))
     .map((post) => ({ ...post, excerpt: articleSummary(post) }));
   const categories = [...new Set(eligiblePosts.map((p) => p.category).filter((c): c is string => c !== null))];
 

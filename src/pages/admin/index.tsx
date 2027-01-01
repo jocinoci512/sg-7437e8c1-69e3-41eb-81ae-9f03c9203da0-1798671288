@@ -1,3 +1,4 @@
+import { restoreArticle } from "@/lib/articleRepairs";
 import Head from "next/head";
 import Link from "next/link";
 import { useState, useEffect } from "react";
@@ -249,6 +250,9 @@ export default function AdminDashboard() {
 
   const selectBlogPostForEdit = (post: BlogPost) => {
     setSelectedBlogPost(post);
+    const original = post;
+    post = restoreArticle(post);
+    if (original !== post) toast({ title: "Repaired article loaded", description: "Review the restored text and SEO fields before saving this replacement." });
     setPublicationEdit("");
     setBlogFormData({
       title: post.title,

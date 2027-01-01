@@ -1,3 +1,4 @@
+import { restoreArticle } from "@/lib/articleRepairs";
 import { checksBySlug } from "@/data/consumerChecks";
 import { GetServerSideProps } from "next";
 import { supabase } from "@/integrations/supabase/client";
@@ -95,7 +96,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     if (!data || data.length < POST_PAGE_SIZE) break;
   }
 
-  const blogPages: SitemapPage[] = blogPosts.filter((post) => !isEditorialHold(post.slug, post.title, post.seo_description)).map((post) => ({
+  const blogPages: SitemapPage[] = blogPosts.map(post => restoreArticle(post)).filter((post) => !isEditorialHold(post.slug, post.title, post.seo_description)).map((post) => ({
     url: `${baseUrl}/blog/${encodeURIComponent(post.slug)}`,
     lastmod: post.updated_at || post.publish_date || undefined,
     changefreq: "monthly" as const,

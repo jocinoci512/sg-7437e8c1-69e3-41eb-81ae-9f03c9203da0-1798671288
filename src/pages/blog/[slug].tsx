@@ -1,3 +1,4 @@
+import { restoreArticle } from "@/lib/articleRepairs";
 import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
@@ -248,7 +249,7 @@ export const getServerSideProps: GetServerSideProps<BlogPostProps> = async ({ pa
   const postTags = (post.tags || []) as string[];
   const { data: candidatePosts, error: relatedError } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, excerpt, seo_description, category, featured_image, read_time, publish_date, tags")
+    .select("id, title, slug, excerpt, seo_description, category, featured_image, read_time, publish_date, tags, updated_at")
     .eq("status", "published")
     .neq("id", post.id)
     .order("publish_date", { ascending: false })
@@ -256,7 +257,7 @@ export const getServerSideProps: GetServerSideProps<BlogPostProps> = async ({ pa
 
   if (relatedError) throw relatedError;
 
-  const relatedPosts: RelatedPost[] = (candidatePosts || [])
+  const relatedPosts: RelatedPost[] = (candidatePosts || []).map(post => restoreArticle(post))
     .filter((candidate) => !isEditorialHold(candidate.slug, candidate.title, candidate.seo_description))
     .map((candidate) => {
       const candidateTags = (candidate.tags || []) as string[];
@@ -279,7 +280,7 @@ export const getServerSideProps: GetServerSideProps<BlogPostProps> = async ({ pa
 
   return {
     props: {
-      post,
+      post: restoreArticle(post),
       comments: comments || [],
       relatedPosts,
     },

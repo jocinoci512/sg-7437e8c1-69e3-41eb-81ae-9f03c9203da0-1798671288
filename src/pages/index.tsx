@@ -1,3 +1,4 @@
+import { restoreArticle } from "@/lib/articleRepairs";
 import Head from "next/head";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -20,7 +21,7 @@ interface HomePageProps {
 export async function getStaticProps() {
   const { data } = await supabase
     .from("blog_posts")
-    .select("slug, title, category, excerpt, seo_description, read_time, publish_date, featured_image")
+    .select("slug, title, category, excerpt, seo_description, read_time, publish_date, featured_image, updated_at")
     .eq("status", "published")
     .order("publish_date", { ascending: false })
     .limit(30);
@@ -34,7 +35,7 @@ export async function getStaticProps() {
 
   return {
     props: {
-      latestArticles: (data || []).filter((post) => !isEditorialHold(post.slug, post.title, post.seo_description)).slice(0, 3).map((post) => ({ ...post, excerpt: articleSummary(post) })),
+      latestArticles: (data || []).map(post => restoreArticle(post)).filter((post) => !isEditorialHold(post.slug, post.title, post.seo_description)).slice(0, 3).map((post) => ({ ...post, excerpt: articleSummary(post) })),
       latestAlerts: (alerts || []) as ScamAlert[],
     },
     revalidate: 300,

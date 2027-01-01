@@ -1,3 +1,4 @@
+import { restoreArticle } from "@/lib/articleRepairs";
 import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
@@ -176,14 +177,14 @@ export default function ResourcesPage({ latestPosts, topics }: ResourcesPageProp
 export const getServerSideProps: GetServerSideProps<ResourcesPageProps> = async ({ res }) => {
   const { data: posts, error } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, excerpt, seo_description, category, author_name, publish_date, created_at, read_time")
+    .select("id, title, slug, excerpt, seo_description, category, author_name, publish_date, created_at, read_time, updated_at")
     .eq("status", "published")
     .order("publish_date", { ascending: false });
 
   if (error) throw error;
 
   res.setHeader("Cache-Control", "public, s-maxage=120, stale-while-revalidate=60");
-  const published = (posts || []).filter((post) => !isEditorialHold(post.slug, post.title, post.seo_description))
+  const published = (posts || []).map(post => restoreArticle(post)).filter((post) => !isEditorialHold(post.slug, post.title, post.seo_description))
     .map((post) => ({ ...post, excerpt: articleSummary(post) }));
   const counts = published.reduce<Record<string, number>>((acc, post) => {
     if (post.category) acc[post.category] = (acc[post.category] || 0) + 1;
