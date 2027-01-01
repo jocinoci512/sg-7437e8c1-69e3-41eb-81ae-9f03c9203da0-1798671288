@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-empty-object-type */
+ 
 export type Json =
   | string
   | number
@@ -1109,6 +1109,7 @@ export type Database = {
           description: string
           id: string
           ip_address: string | null
+          is_published: boolean
           scam_name: string
           status: string
           submitter_email: string | null
@@ -1120,6 +1121,7 @@ export type Database = {
           description: string
           id?: string
           ip_address?: string | null
+          is_published?: boolean
           scam_name: string
           status?: string
           submitter_email?: string | null
@@ -1130,6 +1132,7 @@ export type Database = {
           description?: string
           id?: string
           ip_address?: string | null
+          is_published?: boolean
           scam_name?: string
           status?: string
           submitter_email?: string | null

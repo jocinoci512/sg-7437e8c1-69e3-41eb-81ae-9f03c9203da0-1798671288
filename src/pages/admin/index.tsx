@@ -433,6 +433,10 @@ export default function AdminDashboard() {
                 <FileText className="h-4 w-4" />
                 Testimonials
               </TabsTrigger>
+              <TabsTrigger value="scam-reports" className="flex items-center gap-2">
+                <Inbox className="h-4 w-4" />
+                Scam Reports
+              </TabsTrigger>
               <TabsTrigger value="blog" className="flex items-center gap-2">
                 <Edit className="h-4 w-4" />
                 Blog
@@ -988,6 +992,30 @@ export default function AdminDashboard() {
                 summarize={(row) => ({
                   primary: String(row.client_label ?? ""),
                   secondary: [row.country, row.scam_type].filter(Boolean).join(" · ")
+                })}
+                canEdit={!isViewer}
+              />
+            </TabsContent>
+
+            <TabsContent value="scam-reports">
+              <RecordManager
+                table="scam_type_submissions"
+                title="New Scam Type Reports"
+                description="Scam types visitors have reported that aren't covered yet. Update status as you review and add them to the scam-types page."
+                fields={[
+                  { name: "scam_name", label: "Scam name", type: "text", required: true, maxLength: 120, placeholder: "e.g. Fake rental deposit scam" },
+                  { name: "description", label: "Description", type: "textarea", required: true, minLength: 10, maxLength: 1000, placeholder: "What the visitor described" },
+                  { name: "how_it_works", label: "How it works", type: "textarea", maxLength: 1000, placeholder: "The mechanics as reported" },
+                  { name: "warning_signs", label: "Warning signs", type: "textarea", maxLength: 1000, placeholder: "Red flags mentioned" },
+                  { name: "category_guess", label: "Category", type: "text", maxLength: 80, placeholder: "Crypto, romance, banking..." },
+                  { name: "submitter_email", label: "Submitter email", type: "text", maxLength: 200, placeholder: "Optional" },
+                  { name: "status", label: "Status", type: "select", options: ["new", "reviewing", "added", "rejected"] }
+                ]}
+                orderBy={{ column: "created_at", ascending: false }}
+                defaults={{ status: "new" }}
+                summarize={(row) => ({
+                  primary: String(row.scam_name ?? ""),
+                  secondary: [row.status, row.category_guess].filter(Boolean).join(" · ")
                 })}
                 canEdit={!isViewer}
               />

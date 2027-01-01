@@ -137,6 +137,12 @@ export default function ScamTypesPage({ publishedGuides }: ScamTypesPageProps) {
                 >
                   Look up a term
                 </Link>
+                <Link
+                  href="/report-new-scam-type"
+                  className="inline-flex items-center justify-center border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                >
+                  Suggest a scam type we're missing
+                </Link>
               </div>
             </div>
           </section>
