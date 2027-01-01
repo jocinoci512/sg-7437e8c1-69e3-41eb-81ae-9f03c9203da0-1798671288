@@ -22,7 +22,7 @@ export const checksBySlug: Partial<Record<string, SafetyChecks>> = {
         "paragraphs": [
           "The invitation might include a cancellation number or a link to a sign-in page. Seeing it in your calendar tells you only that an event was added. Open the subscription service yourself to check billing. For a meeting from a colleague, start a fresh conversation using your work directory.",
           "In Google Calendar on a computer, open Settings, then Event settings and “Add invitations to my calendar”. Choose the option for known senders if it suits your work. Check email for genuine invitations from new contacts. Google’s spam control applies to invitations sent through Google Calendar. For other invitations, follow your mail provider’s or workplace’s reporting process.",
-          "Calendar phishing and AI-generated phishing emails can both lead to convincing copies of familiar sites. Viewing an event alone does not prove someone signed in. If you typed a password into a linked page, change it from the real service on a trusted device and review signed-in sessions."
+          "Calendar phishing and AI-generated phishing emails can both lead to convincing copies of familiar sites. With AI-generated scam websites, a polished design tells you little about who controls the page. Viewing an event alone does not prove someone signed in. If you typed a password into a linked page, change it on the real service from a trusted device and review signed-in sessions."
         ],
         "links": [
           {
@@ -55,7 +55,7 @@ export const checksBySlug: Partial<Record<string, SafetyChecks>> = {
         "heading": "You declined a sign-in. What should you check next?",
         "paragraphs": [
           "Suppose you get three approval prompts while eating lunch. Decline requests you did not start. A caller asking you to approve one “to cancel the others” is a warning sign of MFA phishing. Never read out a code. Open the service directly on a trusted device.",
-          "A session lets a browser or app stay signed in. With session hijacking, someone may use an existing session without a fresh password prompt. Review device names, times and activity together. One device can have several sessions. Sign out of anything you cannot account for and change exposed or reused passwords.",
+          "A session lets a browser or app stay signed in. Some MFA bypass phishing attempts target that signed-in access. With session hijacking, someone may use an existing session without a fresh password prompt. Review device names, times and activity together. One device can have several sessions. Sign out of anything you cannot account for and change exposed or reused passwords.",
           "Check recovery addresses, phone numbers and connected apps for changes. If phone service disappeared unexpectedly, contact your carrier from another phone. Report suspicious work sign-ins to IT promptly. Where supported, set up a passkey or security key and check your backup access before you need it."
         ],
         "links": [
@@ -64,8 +64,8 @@ export const checksBySlug: Partial<Record<string, SafetyChecks>> = {
             "label": "Google’s guide to reviewing sessions"
           },
           {
-            "href": "https://www.cisa.gov/sites/default/files/2024-12/guidance-mobile-communications-best-practices.pdf#page=2",
-            "label": "CISA mobile authentication guidance (PDF)"
+            "href": "https://support.google.com/accounts/answer/13548313?hl=en",
+            "label": "Google’s guide to setting up passkeys"
           },
           {
             "href": "/scam-types/phishing-fake-websites",
@@ -82,7 +82,7 @@ export const checksBySlug: Partial<Record<string, SafetyChecks>> = {
       {
         "image": "/guides/check-video.webp",
         "alt": "A live video request is checked on a separate call to a number already on file.",
-        "heading": "Use two checks for a convincing video",
+        "heading": "Live video deepfake scams and fake celebrity investment ads",
         "paragraphs": [
           "Imagine a manager joins a live video call and asks you to send a deposit before the meeting ends. Even a smooth picture and familiar voice cannot authorize a transfer. Poor audio or uneven lip movement can also occur on genuine calls.",
           "First, check the person. End the call and use a number you already have. If a relative claims to be in danger and cannot be reached, call someone nearby who can check on them. For a workplace request, contact the manager through your usual directory.",
@@ -124,7 +124,7 @@ export const checksBySlug: Partial<Record<string, SafetyChecks>> = {
       {
         "image": "/guides/check-bank.webp",
         "alt": "Compare a credit alert on a phone with the transaction history at your bank.",
-        "heading": "A credit alert arrives before the money does",
+        "heading": "Fake bank credit messages and requests to pay money back",
         "paragraphs": [
           "A text says a buyer paid you twice. A second message asks for the extra amount back. Ignore the balance shown in the message. Open your banking app directly and check the amount, date, status and sender. If there is no matching credit, do not send money. If a credit is visible but unexpected, ask the bank to investigate it.",
           "A fake bank security alert may turn into a call asking you to move funds to a “safe account”. Hang up. Call the number on your card. Do not approve a transfer, disclose your PIN or give a caller a verification code.",
@@ -150,7 +150,7 @@ export const checksBySlug: Partial<Record<string, SafetyChecks>> = {
       {
         "image": "/guides/check-supplier.webp",
         "alt": "A change request in an invoice email is verified using the supplier number on file.",
-        "heading": "Verify a supplier’s new bank details",
+        "heading": "How to verify changed payment instructions",
         "paragraphs": [
           "An invoice arrives in a familiar email thread. The amount is right, but a note asks you to use a different account. A spoofed sender name or a compromised mailbox can make a reply appear reassuring. Pause the payment and leave the saved payee unchanged.",
           "Call an authorized contact using the number recorded before the request. Ask “Did you request a change for invoice 417? Who authorized it, and when should it take effect?” Confirm the destination through the agreed secure process. Never use the new phone number or attachment as the only check.",
@@ -184,9 +184,9 @@ export const checksBySlug: Partial<Record<string, SafetyChecks>> = {
       {
         "image": "/guides/check-payment.webp",
         "alt": "A payment notice is compared with the seller’s own account activity before goods change hands.",
-        "heading": "The buyer sent a screenshot. Can you ship?",
+        "heading": "How to recognize a fake payment confirmation",
         "paragraphs": [
-          "A buyer says a courier is waiting and sends a payment confirmation. Open the service from your own device. For a PayPal sale, look in your account for the transaction. For Zelle, check with your bank or credit union. For Cash App, check your activity in the app. Match the amount, recipient and status to the sale. A screenshot or a fake PayPal payment confirmation is easy to mistake for a receipt.",
+          "A buyer says a courier is waiting and sends a payment confirmation. Open the service from your own device. For a PayPal sale, look in your account for the transaction. For Zelle, check with your bank or credit union. For Cash App, check your activity in the app. Match the amount, recipient and status to the sale. A fake PayPal payment confirmation can look like a receipt even if the buyer sent nothing.",
           "If a payment is missing, pending or unclear, hold the item and ask the provider through its own support channel. Check the service’s rules for the type of sale. Never pay a stranger to upgrade an account or unlock a payment.",
           "If someone claims they paid twice, do not send a separate refund transfer. Ask the provider to review the original transaction. Save the messages, report suspicious activity and contact your bank if a linked account is affected. Explain whether you approved the transfer yourself.",
           "If the buyer appears to be a friend, call them separately. A copied profile or a hijacked account can have familiar photos and a long history. Report a fake profile through the platform."
@@ -223,7 +223,7 @@ export const checksBySlug: Partial<Record<string, SafetyChecks>> = {
       {
         "image": "/guides/check-toll.webp",
         "alt": "A toll payment message leads to an independent search of the official toll account.",
-        "heading": "Check a toll or parcel text against your own records",
+        "heading": "What to do if you receive a fake toll text",
         "paragraphs": [
           "An unpaid toll text arrives the day after a road trip. Check the route and date in your toll account or contact the authority using its published number. An amount small enough to pay without thinking can still lead to a page asking for card details.",
           "For a delivery notice, open the original order and use its tracking number. During a holiday rush, compare the carrier and delivery date for that specific package. Avoid links, phone numbers and address forms in an unexpected text.",
@@ -255,7 +255,7 @@ export const checksBySlug: Partial<Record<string, SafetyChecks>> = {
       {
         "image": "/guides/check-shopping.webp",
         "alt": "A discounted shopping cart is compared with the seller’s full purchase and return terms.",
-        "heading": "A holiday deal needs a second price check",
+        "heading": "Holiday shopping scams and fake holiday giveaways",
         "paragraphs": [
           "For Black Friday and Cyber Monday sales, compare the same model and condition at another retailer. Add shipping, taxes and return charges. A cheaper listing can cost more if you have to ship a return overseas. Look for independent reviews, a working contact method and a clear return address. HTTPS alone cannot tell you whether a store will deliver.",
           "Save the listing, promised arrival date, confirmation and receipt. If a Christmas giveaway demands a fee to collect your prize, stop. Check the organizer’s own site without using the message. If goods fail to arrive, contact the merchant and payment provider through verified channels."
@@ -284,7 +284,7 @@ export const checksBySlug: Partial<Record<string, SafetyChecks>> = {
       {
         "image": "/guides/check-notice.webp",
         "alt": "A loan or tax notice is verified through a separate official account.",
-        "heading": "Which US account should you check?",
+        "heading": "Student loan scams and fake tax refund messages",
         "paragraphs": [
           "A message says you have until midnight to pay a processing fee for student loan forgiveness. Open StudentAid.gov yourself. Check your federal loan information and contact the listed servicer about the claimed deadline. Do not share your Federal Student Aid login or pay a caller to submit a promised cancellation.",
           "A text says your tax refund is waiting for new bank details. Check the IRS refund tracker directly. A genuine refund being due does not authenticate the message. If the tracker does not show the status you expect, use the IRS website to find help instead of replying.",
@@ -322,7 +322,7 @@ export const checksBySlug: Partial<Record<string, SafetyChecks>> = {
       {
         "image": "/guides/check-booking.webp",
         "alt": "A rental listing is checked against the property address and independent booking records.",
-        "heading": "The same vacation home has two different hosts",
+        "heading": "Vacation booking scams when two hosts list the same home",
         "paragraphs": [
           "Search the street address separately. Compare the host, dates and price across listings. Two agents might legitimately manage one property, but matching photographs alone cannot establish that either can take your deposit.",
           "Contact the property manager through a number you find independently. Ask whether the named host can accept payment for your dates. If a host requests payment outside the booking platform, check the platform’s rules and ask its support team which protections would still apply. Pause if you cannot confirm the booking.",
