@@ -1,5 +1,9 @@
 # Cipherstracers project handoff · 1 January 2027
 
+## Latest release · Consumer education
+
+[Read the implementation report, complete keyword map, source register and image credits](./Consumer-education-2027-01-01.md). This supersedes earlier sitemap and listing totals. Nine guides expanded in place. The CMS retains all 33 posts, 29 are listed, and four truncated articles remain on editorial hold. XML now contains 65 unique URLs. Search Console live tests passed for all nine updated guides. Only one was recorded as indexed at inspection. Production application revision f9ebd059a46626d0073e34b2000e2528def4239c.
+
 ## 1 January 2027 production follow-up
 
 This section supersedes the hold, draft and deployment status in the December history below.
